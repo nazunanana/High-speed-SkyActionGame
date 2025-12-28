@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b99e56ab3f302614ba6141d3df2f2add, type: 3}
+  m_Name: ColurnParam
+  m_EditorClassIdentifier: 
+  initPosZ: 200
+  initPosY: -48
+  initPosXRange: 2.5
+  initMaxSpeed: -40
+  returnPosZ: 1
+  minInterval: 4
+  maxInterval: 8
+  maxActive: 3
