@@ -124,7 +124,7 @@ Material:
     - _groundOffset: 0.03
     - _sunHeloSize: 0.03
     - _sunSize: 0.01
-    - _underCloudFade: 0.4
+    - _underCloudFade: 0.35
     - _underCloudFadeDistance: 25
     - _underCloudScale: 9
     - _underCloudThreshold: 0.07
@@ -135,18 +135,18 @@ Material:
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _bottomColor: {r: 0.92156863, g: 0.9538877, b: 1, a: 1}
     - _cloudColor: {r: 1, g: 0.9289959, b: 0.60784316, a: 1}
-    - _cloudOffset: {r: 0, g: 3.3669615, b: 0, a: 0}
+    - _cloudOffset: {r: 0, g: 33.753883, b: 0, a: 0}
     - _cloudShadowColor: {r: 0.38993704, g: 0.33381367, b: 0.096871085, a: 1}
     - _cloudTiling: {r: 1, g: 1, b: 0, a: 0}
     - _cloudTilling: {r: 0, g: 0, b: 0, a: 0}
     - _eyeRay: {r: 0, g: 0, b: 0, a: 0}
-    - _groundColor: {r: 0.42767292, g: 0.15649688, b: 0, a: 1}
+    - _groundColor: {r: 0.45911938, g: 0.16848418, b: 0, a: 1}
     - _sunColor: {r: 1, g: 0.9505111, b: 0.90880495, a: 1}
     - _sunHeloColor: {r: 1, g: 0.85254294, b: 0.7012578, a: 1}
     - _sunPosition: {r: 0, g: 0.1, b: 1, a: 0}
     - _topColor: {r: 0.05148118, g: 0.65795517, b: 0.8616352, a: 1}
-    - _underCloudColor: {r: 0.7490196, g: 0.7177242, b: 0.63529414, a: 1}
-    - _underCloudOffset: {r: 0, g: -3.3669615, b: 0, a: 0}
+    - _underCloudColor: {r: 0.72327036, g: 0.6808014, b: 0.6391162, a: 1}
+    - _underCloudOffset: {r: 0, g: -33.753883, b: 0, a: 0}
     - _underCloudShadowColor: {r: 0.16352195, g: 0.0659487, b: 0.033424284, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

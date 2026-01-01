@@ -16,4 +16,12 @@ public static class EasingCul
         else
             return 1f - Mathf.Pow(-2f * t + 2f, 3f) / 2f;
     }
+
+    public static float EaseInOutQuad(float t)
+    {
+        if (t < 0.5f)
+            return 2f * t * t;
+        else
+            return 1f - Mathf.Pow(-2f * t + 2f, 2f) / 2f;
+    }
 }

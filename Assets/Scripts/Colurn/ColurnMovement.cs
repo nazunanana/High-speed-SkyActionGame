@@ -27,7 +27,6 @@ public class ColurnMovement : MonoBehaviour
         // 物理をリセット
         _rb.linearVelocity = Vector3.zero;
         _rb.Sleep();
-        _rb.isKinematic = false;
     }
 
     public void OnReturn()
@@ -35,7 +34,6 @@ public class ColurnMovement : MonoBehaviour
         // 物理を停止して無効化する
         _rb.linearVelocity = Vector3.zero;
         _rb.Sleep();
-        _rb.isKinematic = true;
     }
 
     void FixedUpdate()

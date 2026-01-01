@@ -18,9 +18,7 @@ public class SkyBoxScroller : MonoBehaviour
     {
         // 時間経過に合わせてオフセット値を計算
         currentOffset += _scrollSpeed * Time.deltaTime;
-
-        Debug.Log(currentOffset);
-
+        
         // 3. マテリアルの「メインテクスチャ」のオフセットを更新
         skyboxMaterial.SetVector("_cloudOffset", new Vector4(0, currentOffset, 0, 0));
         skyboxMaterial.SetVector("_underCloudOffset",  new Vector4(0, -1 * currentOffset, 0, 0));

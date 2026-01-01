@@ -13,6 +13,8 @@ public class PlayerMovement : MonoBehaviour
     private float _maxSpeedX; // X座標方向の最大スピード(可変)
     private float _rotAngleY;
     //private float _rotAngleX;
+    private Vector2 lastPos;
+    private Vector2 delta;
 
     public void Initialize()
     {
@@ -20,11 +22,6 @@ public class PlayerMovement : MonoBehaviour
         _rb = GetComponent<Rigidbody>();
 
         PositionInit();
-    }
-
-    void Start()
-    {
-
     }
 
     void FixedUpdate()
@@ -63,10 +60,14 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // 移動スピード設定
-        Vector3 force = new Vector3(_speed.x, _speed.y , 0.0f);
+        Vector3 force = new Vector3(_speed.x, _speed.y, 0.0f);
         // 移動させる
-        _rb.AddForce(force); // ForceMode.Force
-        //Debug.Log("speed : " + _speed);
+        _rb.linearVelocity = force * Time.fixedDeltaTime;
+
+        Vector2 plPos = _rb.position;
+        delta = new Vector2(plPos.x - lastPos.x, plPos.y - lastPos.y);
+        //Debug.Log("_speedX : " + _speed.x + ", transform : " + plPos.x);
+        lastPos = plPos;
     }
 
     private void Rotate()
@@ -87,13 +88,30 @@ public class PlayerMovement : MonoBehaviour
             // targetAngle = -5 * Mathf.Abs(InputHandler.Instance.plMoveX);
             // _rotAngleX = EasingCul.FloatCubicEasing(_rotAngleX, targetAngle, _param.RotLerpRate);
         }
-        
+
         _rb.transform.rotation = Quaternion.Euler(_param.RotAngleX, _rotAngleY, 0f);
     }
 
-    public Vector2 GetPlSpeed()
+    public Vector2 GetPlMaxSpeed()
     {
-        return _speed;
+        //return new Vector2(_maxSpeedX, _param.MaxSpeedY);
+        //return _rb.linearVelocity * Time.fixedDeltaTime;
+        return delta;
+    }
+
+    public Vector3 GetPosition()
+    {
+        return _rb.position;
+    }
+
+    public Vector3 GetRotation()
+    {
+        return _rb.transform.eulerAngles;
+    }
+
+    public float GetDirection()
+    {
+        return _param.Direction;
     }
 
     private void PositionInit()
@@ -104,6 +122,8 @@ public class PlayerMovement : MonoBehaviour
         _rb.angularVelocity = Vector3.zero; // いらなかったら消す
 
         //plPos = _rb.transform.position;
+        lastPos = GetPosition();
+        delta = Vector2.zero;
         _speed.x = 0.0f;
         _speed.y = 0.0f;
         _maxSpeedX = _param.MaxSpeedX;

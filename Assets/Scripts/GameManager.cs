@@ -4,8 +4,8 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public GameObject playerObj;
-    // public CameraMovement _camera;
-    // public GazePointController _gaze;
+    public CameraMovement _camera;
+    public GazeMovement _gaze;
     private PlayerMovement _player;
 
     public void Awake()
@@ -23,8 +23,8 @@ public class GameManager : MonoBehaviour
         // コンポーネントの初期化
         _player = Instantiate(playerObj).GetComponent<PlayerMovement>();
         _player.Initialize();
-        // _gaze.Initialize(_player);
-        // _camera.Initialize(_player);
+        _gaze.Initialize(_player);
+        _camera.Initialize(_player);
 
         // inputの初期化
         // InputHandler.Instance.Initialize();

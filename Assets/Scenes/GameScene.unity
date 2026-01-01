@@ -479,6 +479,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerObj: {fileID: 7398774026120135999, guid: 6deaffa67cd16d3458a98a110c1d1267,
     type: 3}
+  _camera: {fileID: 1391029259}
+  _gaze: {fileID: 926340741}
 --- !u!4 &532515552
 Transform:
   m_ObjectHideFlags: 0
@@ -594,6 +596,7 @@ GameObject:
   - component: {fileID: 926340739}
   - component: {fileID: 926340738}
   - component: {fileID: 926340737}
+  - component: {fileID: 926340741}
   m_Layer: 0
   m_Name: Gaze
   m_TagString: Untagged
@@ -690,6 +693,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &926340741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926340736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b36b9770b03d244a9b1c483aa24af72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _param: {fileID: 11400000, guid: 94e1f2de96599574fbdfcffbb16c5329, type: 2}
 --- !u!1 &1354925528
 GameObject:
   m_ObjectHideFlags: 0
@@ -747,6 +763,7 @@ GameObject:
   - component: {fileID: 1391029256}
   - component: {fileID: 1391029255}
   - component: {fileID: 1391029258}
+  - component: {fileID: 1391029259}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -872,6 +889,20 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+--- !u!114 &1391029259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1391029254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d3e1ef295232354f81ab251570be299, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _param: {fileID: 11400000, guid: 290897ce216502b4d8853a410b9a6f0d, type: 2}
+  _gaze: {fileID: 926340741}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

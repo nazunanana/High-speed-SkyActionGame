@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: PlayerParam
   m_EditorClassIdentifier: 
   rotAngleX: -35
-  maxSpeedX: 150
-  maxSpeedY: 90
+  direction: 145
+  maxSpeedX: 180
+  maxSpeedY: 40
   movLerpRate: 0.3
-  rotLerpRate: 0.3
+  rotLerpRate: 0.2
   maxRotAngleY: 20

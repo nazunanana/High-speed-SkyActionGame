@@ -7,6 +7,10 @@ public class PlayerParam : ScriptableObject
     [SerializeField] private float rotAngleX;
     public float RotAngleX => rotAngleX;
 
+    // アバタの向き
+    [SerializeField] private float direction;
+    public float Direction => direction;
+
     // X軸方向の初期最大スピード
     [SerializeField] private float maxSpeedX;
     public float MaxSpeedX => maxSpeedX;
