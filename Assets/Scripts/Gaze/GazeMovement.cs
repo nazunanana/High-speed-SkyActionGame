@@ -24,10 +24,9 @@ public class GazeMovement : MonoBehaviour
 
         Vector2 diff = new Vector2(Mathf.Abs(transform.position.x - target.x), Mathf.Abs(transform.position.y - target.y));
         //if(diff.x <= 0.05f && diff.y <= 0.05f) return;
-        _speed = diff / maxDiff * _player.GetPlMaxSpeed();
+        //_speed = diff / maxDiff * _player.GetPlMaxSpeed();
 
     }
-
     void Update()
     {
         transform.position = this.transform.position + new Vector3(_speed.x, _speed.y, 0);

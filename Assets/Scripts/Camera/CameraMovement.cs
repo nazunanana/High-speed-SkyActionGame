@@ -3,16 +3,14 @@ using UnityEngine;
 public class CameraMovement : MonoBehaviour
 {
     [SerializeField] private CameraParam _param;
-    [SerializeField] private GazeMovement _gaze;
     private PlayerMovement _player;
     private Vector3 plPos;
     private Vector3 plRot;
-    //private Vector2 _speed;
     private float camAngle;
-    private Vector2 nextPos;
-    private bool isMoveX;
-    private bool isMoveY;
-    private Vector2 maxSpeed;
+    private float _speed;
+    private float maxSpeed;
+    private float diff;
+    private float height;
     public void Initialize(PlayerMovement playerMovement)
     {
         _player = playerMovement;
@@ -21,59 +19,44 @@ public class CameraMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        Vector2 input = new Vector2(InputHandler.Instance.plMoveX, InputHandler.Instance.plMoveY);
-        //if(input == Vector2.zero)
+        float input = InputHandler.Instance.plMoveX;
 
         plPos = _player.GetPosition();
         plRot = _player.GetRotation();
+        float plPosX = plPos.x;
 
-        Vector2 maxDiff = new Vector2(_param.Distance * Mathf.Tan(_param.MaxAngleX * Mathf.Deg2Rad), _param.Distance * Mathf.Tan(_param.MaxAngleY * Mathf.Deg2Rad));
-        Vector2 target = new Vector2(plPos.x, plPos.y + _param.Height);
+        float maxDiff = _param.Distance * Mathf.Tan(_param.MaxAngleX * Mathf.Deg2Rad);
+        float target = plPosX;
 
-        Vector2 diff = new Vector2(Mathf.Abs(transform.position.x - target.x), Mathf.Abs(transform.position.y - target.y));
-        Vector2 clampedDiff = new Vector2(Mathf.Clamp(diff.x, 0, maxDiff.x), Mathf.Clamp(diff.y, 0, maxDiff.y));
-        Vector2 t = clampedDiff / maxDiff;
+        diff = transform.position.x - target;
+        float clampedDiff = Mathf.Clamp(Mathf.Abs(diff), 0, maxDiff);
+        float t = clampedDiff / maxDiff;
 
-        // nextPos.x = Mathf.Lerp(transform.position.x, target.x - (clampedDiff.x * input.x), EasingCul.EaseInOutCubic(t.x));
-        // nextPos.y = Mathf.Lerp(transform.position.y, target.y - (clampedDiff.y * input.y), EasingCul.EaseInOutCubic(t.y));
-
-        if (input.x == 0 && isMoveX)
+        if (input == 0 && Mathf.Abs(diff) < 0.005f)
         {
-            maxSpeed.x = _player.GetPlMaxSpeed().x;
-            isMoveX = false;
-        }
-        else if (input.x != 0)
-        {
-            if(!isMoveX) isMoveX = true;
-            maxSpeed.x = _player.GetPlMaxSpeed().x;
+            _speed = 0;
+            transform.position = new Vector3(plPosX, height, -1 * _param.Distance);
+            return;
         }
 
-        if (input.y == 0 && isMoveY)
+        float plSpeedX = _player.GetPlSpeed().x;
+        if (input != 0 && diff * plSpeedX < 0)
         {
-            maxSpeed.y = _player.GetPlMaxSpeed().y;
-            isMoveY = false;
-        }
-        else if (input.y != 0)
-        {
-            if(!isMoveY) isMoveY = true;
-            maxSpeed.y = _player.GetPlMaxSpeed().y;
+            //if (input.x * plSpeed.x < 0) maxSpeed.x = 0;
+            maxSpeed = plSpeedX;
         }
 
-        nextPos.x = Mathf.Lerp(0, maxSpeed.x, EasingCul.EaseInOutQuad(t.x));
-        nextPos.y = Mathf.Lerp(0, maxSpeed.y, EasingCul.EaseInOutQuad(t.y));
+        // if (input.y != 0 && diff.y * plSpeed.y < 0)
+        // {
+        //     //if (input.y * plSpeed.y < 0) maxSpeed.y = 0;
+        //     maxSpeed.y = plSpeed.y;
+        // }
 
-        Debug.Log("------------------------");
-        // Debug.Log("diff : " + diff + ", clampedDiff : " + clampedDiff);
-        Debug.Log("nextPosX : " + nextPos.x + ", maxSpeedX : " + maxSpeed.x);
-        Debug.Log("isMoveX : " + isMoveX + ", isMoveY : " + isMoveY);
-        Debug.Log("t : " + t);
+        _speed = Mathf.Lerp(0, maxSpeed, EasingCul.EaseInOutSine(t));
+        //_speed.y = Mathf.Lerp(0, maxSpeed.y, EasingCul.EaseInOutSine(t.y));
 
-        transform.position += new Vector3(nextPos.x, nextPos.y, 0);
-    }
-
-    void Update()
-    {
-        //transform.position = new Vector3(nextPos.x, nextPos.y, transform.position.z);
+        transform.position += new Vector3(_speed, 0, 0);
+        transform.rotation = Quaternion.Euler(camAngle, 0, 0f); // GetRotation()/2
     }
 
     void LateUpdate()
@@ -81,16 +64,28 @@ public class CameraMovement : MonoBehaviour
         //transform.LookAt(_gaze.transform.position);
     }
 
+    public float GetCamSpeedX()
+    {
+        return _speed;
+    }
+
+    public float GetRotation()
+    {
+        return Mathf.Atan2(diff, _param.Distance) * Mathf.Rad2Deg / 6;
+    }
+
     private void PositionInit()
     {
         plPos = _player.GetPosition();
         plRot = _player.GetRotation();
         //_speed = Vector2.zero;
-        camAngle = _player.GetDirection() - Quaternion.Euler(plRot).x - 90;
-        nextPos = transform.position = plPos + new Vector3(0, _param.Height, -1 * _param.Distance);
-        isMoveX = false;
-        isMoveY = false;
-        maxSpeed = Vector2.zero;
+        camAngle = _player.GetDirection() + (Mathf.Repeat(plRot.x + 180, 360) - 180) - 90;
+        height = _param.Height + plPos.y;
+        transform.position = new Vector3(plPos.x, height, -1 * _param.Distance);
+        _speed = 0;
+        maxSpeed = 0;
+        diff = 0;
         //transform.LookAt(_gaze.transform.position);
+        transform.rotation = Quaternion.Euler(camAngle, 0f, 0f);
     }
 }

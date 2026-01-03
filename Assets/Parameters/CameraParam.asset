@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c7cef34d7f0d3b44a0751263d49f977, type: 3}
   m_Name: CameraParam
   m_EditorClassIdentifier: 
-  distance: 3.5
+  distance: 2.5
   height: 1.5
-  maxAngleX: 40
-  maxAngleY: 15
+  maxAngleX: 20
+  maxAngleY: 10

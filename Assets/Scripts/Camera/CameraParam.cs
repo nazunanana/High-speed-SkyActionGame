@@ -14,8 +14,4 @@ public class CameraParam : ScriptableObject
     // X軸方向の初期最大ずれ角度
     [SerializeField] private float maxAngleX;
     public float MaxAngleX => maxAngleX;
-
-    // Y軸方向の最大ずれ角度
-    [SerializeField] private float maxAngleY;
-    public float MaxAngleY => maxAngleY;
 }

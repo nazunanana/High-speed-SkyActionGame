@@ -24,4 +24,9 @@ public static class EasingCul
         else
             return 1f - Mathf.Pow(-2f * t + 2f, 2f) / 2f;
     }
+
+    public static float EaseInOutSine(float t)
+    {
+        return -(Mathf.Cos(Mathf.PI * t) - 1) / 2;
+    }
 }

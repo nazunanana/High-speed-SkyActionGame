@@ -16,7 +16,7 @@ MonoBehaviour:
   initPosY: -48
   initPosXRange: 2.5
   initMaxSpeed: -40
-  returnPosZ: 1
+  returnPosZ: 2
   minInterval: 4
   maxInterval: 8
   maxActive: 3

@@ -22,7 +22,7 @@ public class GameManager : MonoBehaviour
 
         // コンポーネントの初期化
         _player = Instantiate(playerObj).GetComponent<PlayerMovement>();
-        _player.Initialize();
+        _player.Initialize(_camera);
         _gaze.Initialize(_player);
         _camera.Initialize(_player);
 

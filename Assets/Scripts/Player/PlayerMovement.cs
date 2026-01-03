@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private PlayerParam _param;
+    private CameraMovement _camera;
     private Rigidbody _rb; // リジットボディコンポーネント
     //private Vector3 plPos; // プレイヤーの位置座標
     private Vector2 _speed; // X座標方向, Y座標方向の現在スピード
@@ -16,10 +17,11 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 lastPos;
     private Vector2 delta;
 
-    public void Initialize()
+    public void Initialize(CameraMovement cameraMovement)
     {
         // コンポーネント取得
         _rb = GetComponent<Rigidbody>();
+        _camera = cameraMovement;
 
         PositionInit();
     }
@@ -72,30 +74,30 @@ public class PlayerMovement : MonoBehaviour
 
     private void Rotate()
     {
-        float targetAngle;
-        // X方向のスピード算出
-        if (InputHandler.Instance.plMoveX == 0)
-        {
-            if (Mathf.Abs(_rotAngleY) <= 0.05f) _rotAngleY = 0.0f;
-            //if (Mathf.Abs(_rotAngleX) <= 0.05f) _rotAngleX = 0.0f;
-            _rotAngleY = EasingCul.FloatCubicEasing(_rotAngleY, 0, _param.RotLerpRate);
-            //_rotAngleX = EasingCul.FloatCubicEasing(_rotAngleX, 0, _param.RotLerpRate);
-        }
-        else
-        {
-            targetAngle = _param.MaxRotAngleY * InputHandler.Instance.plMoveX;
-            _rotAngleY = EasingCul.FloatCubicEasing(_rotAngleY, targetAngle, _param.RotLerpRate);
-            // targetAngle = -5 * Mathf.Abs(InputHandler.Instance.plMoveX);
-            // _rotAngleX = EasingCul.FloatCubicEasing(_rotAngleX, targetAngle, _param.RotLerpRate);
-        }
+        // float targetAngle;
+        // // X方向のスピード算出
+        // if (InputHandler.Instance.plMoveX == 0)
+        // {
+        //     if (Mathf.Abs(_rotAngleY) <= 0.05f) _rotAngleY = 0.0f;
+        //     //if (Mathf.Abs(_rotAngleX) <= 0.05f) _rotAngleX = 0.0f;
+        //     _rotAngleY = EasingCul.FloatCubicEasing(_rotAngleY, 0, _param.RotLerpRate);
+        //     //_rotAngleX = EasingCul.FloatCubicEasing(_rotAngleX, 0, _param.RotLerpRate);
+        // }
+        // else
+        // {
+        //     targetAngle = _param.MaxRotAngleY * InputHandler.Instance.plMoveX;
+        //     _rotAngleY = EasingCul.FloatCubicEasing(_rotAngleY, targetAngle, _param.RotLerpRate);
+        //     // targetAngle = -5 * Mathf.Abs(InputHandler.Instance.plMoveX);
+        //     // _rotAngleX = EasingCul.FloatCubicEasing(_rotAngleX, targetAngle, _param.RotLerpRate);
+        // }
 
-        _rb.transform.rotation = Quaternion.Euler(_param.RotAngleX, _rotAngleY, 0f);
+        //_rb.transform.rotation = Quaternion.Euler(_param.RotAngleX, _rotAngleY, 0f);
+
+        _rb.transform.rotation = Quaternion.Euler(_param.RotAngleX, _camera.GetRotation(), 0f);
     }
 
-    public Vector2 GetPlMaxSpeed()
+    public Vector2 GetPlSpeed()
     {
-        //return new Vector2(_maxSpeedX, _param.MaxSpeedY);
-        //return _rb.linearVelocity * Time.fixedDeltaTime;
         return delta;
     }
 
@@ -116,8 +118,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void PositionInit()
     {
-        _rb.MovePosition(Vector3.zero);
-        _rb.MoveRotation(Quaternion.Euler(_param.RotAngleX, 0, 0));
+        _rb.transform.position = Vector3.zero;
+        _rb.transform.rotation = Quaternion.Euler(_param.RotAngleX, 0, 0);
         _rb.linearVelocity = Vector3.zero; // いらなかったら消す
         _rb.angularVelocity = Vector3.zero; // いらなかったら消す
 
