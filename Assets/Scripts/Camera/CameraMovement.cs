@@ -30,7 +30,7 @@ public class CameraMovement : MonoBehaviour
 
         diff = transform.position.x - target;
         float clampedDiff = Mathf.Clamp(Mathf.Abs(diff), 0, maxDiff);
-        float t = clampedDiff / maxDiff;
+        float t = EasingCul.EaseInOutSine(clampedDiff / maxDiff);
 
         if (input == 0 && Mathf.Abs(diff) < 0.005f)
         {
@@ -52,7 +52,7 @@ public class CameraMovement : MonoBehaviour
         //     maxSpeed.y = plSpeed.y;
         // }
 
-        _speed = Mathf.Lerp(0, maxSpeed, EasingCul.EaseInOutSine(t));
+        _speed = Mathf.Lerp(0, maxSpeed, Mathf.Clamp(t, _param.MinEasingRate, 1));
         //_speed.y = Mathf.Lerp(0, maxSpeed.y, EasingCul.EaseInOutSine(t.y));
 
         transform.position += new Vector3(_speed, 0, 0);

@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b99e56ab3f302614ba6141d3df2f2add, type: 3}
   m_Name: ColurnParam
   m_EditorClassIdentifier: 
-  initPosZ: 200
+  initPosZ: 300
   initPosY: -48
-  initPosXRange: 2.5
-  initMaxSpeed: -40
+  initPosXRange: 9
+  initMaxSpeed: 2
   returnPosZ: 2
-  minInterval: 4
-  maxInterval: 8
-  maxActive: 3
+  minInterval: 1
+  maxInterval: 2.5
+  maxActive: 4

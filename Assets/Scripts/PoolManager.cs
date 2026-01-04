@@ -31,7 +31,6 @@ public class PoolManager : MonoBehaviour
         }
     }
 
-    // 
     public GameObject Get(GameObject prefab)
     {
         if (prefab == null) return null;

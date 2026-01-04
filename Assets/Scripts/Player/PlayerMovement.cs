@@ -74,26 +74,16 @@ public class PlayerMovement : MonoBehaviour
 
     private void Rotate()
     {
-        // float targetAngle;
-        // // X方向のスピード算出
-        // if (InputHandler.Instance.plMoveX == 0)
-        // {
-        //     if (Mathf.Abs(_rotAngleY) <= 0.05f) _rotAngleY = 0.0f;
-        //     //if (Mathf.Abs(_rotAngleX) <= 0.05f) _rotAngleX = 0.0f;
-        //     _rotAngleY = EasingCul.FloatCubicEasing(_rotAngleY, 0, _param.RotLerpRate);
-        //     //_rotAngleX = EasingCul.FloatCubicEasing(_rotAngleX, 0, _param.RotLerpRate);
-        // }
-        // else
-        // {
-        //     targetAngle = _param.MaxRotAngleY * InputHandler.Instance.plMoveX;
-        //     _rotAngleY = EasingCul.FloatCubicEasing(_rotAngleY, targetAngle, _param.RotLerpRate);
-        //     // targetAngle = -5 * Mathf.Abs(InputHandler.Instance.plMoveX);
-        //     // _rotAngleX = EasingCul.FloatCubicEasing(_rotAngleX, targetAngle, _param.RotLerpRate);
-        // }
-
-        //_rb.transform.rotation = Quaternion.Euler(_param.RotAngleX, _rotAngleY, 0f);
-
         _rb.transform.rotation = Quaternion.Euler(_param.RotAngleX, _camera.GetRotation(), 0f);
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("column"))
+        {
+            Debug.Log("障害物と衝突");
+            GameManager.Instance.ChangeSpeed(-0.2f);
+        }
     }
 
     public Vector2 GetPlSpeed()

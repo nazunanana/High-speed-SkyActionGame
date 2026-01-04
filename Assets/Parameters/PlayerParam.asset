@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rotAngleX: -35
   direction: 145
-  maxSpeedX: 180
+  maxSpeedX: 240
   maxSpeedY: 40
   movLerpRate: 0.3
   rotLerpRate: 0.2

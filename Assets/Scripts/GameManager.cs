@@ -3,10 +3,13 @@ using UnityEngine;
 // ゲームシーン全体のマネージャー
 public class GameManager : MonoBehaviour
 {
+    public static GameManager Instance { get; private set; }
+    [SerializeField] GameParam _param;
     public GameObject playerObj;
     public CameraMovement _camera;
     public GazeMovement _gaze;
     private PlayerMovement _player;
+    public float Speed { get; private set; } // 前進スピード
 
     public void Awake()
     {
@@ -15,6 +18,15 @@ public class GameManager : MonoBehaviour
 
     public void Initialize()
     {
+        // インスタンス生成
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(this.gameObject);
+
         // プレイヤーオブジェクトの生成
         var isExistObj = GameObject.FindWithTag("Player");
         if (isExistObj != null) // 既に存在する場合は削除して生成しなおす
@@ -26,6 +38,8 @@ public class GameManager : MonoBehaviour
         _gaze.Initialize(_player);
         _camera.Initialize(_player);
 
+        Speed = _param.ForwardSpeed;
+
         // inputの初期化
         // InputHandler.Instance.Initialize();
     }
@@ -35,6 +49,9 @@ public class GameManager : MonoBehaviour
         Application.targetFrameRate = 60;
         InputHandler.Instance.SetInGameInput();
     }
+
+    // 前進スピード変更
+    public void ChangeSpeed(float amount) => Speed += amount;
 
     // public void PositionInit()
     // {

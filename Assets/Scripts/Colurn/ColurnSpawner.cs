@@ -67,7 +67,7 @@ public class ColurnSpawner : MonoBehaviour
         {
             pr.ownerSpawner = this;
             pr.originalPrefab = colurnPrefab;
-            pr.OnSpawn();
+            //pr.OnSpawn();
         }
 
         obj.SetActive(true);

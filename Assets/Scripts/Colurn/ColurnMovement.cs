@@ -3,16 +3,17 @@ using UnityEngine;
 
 public class ColurnMovement : MonoBehaviour
 {
-    Rigidbody _rb;
+    //Rigidbody _rb;
     [SerializeField] private ColurnParam _param;
     [System.NonSerialized] public ColurnSpawner ownerSpawner;
     [System.NonSerialized] public GameObject originalPrefab;
     private float _speed;
+    //private Collider col;
 
     void Awake()
     {
-        _rb = GetComponent<Rigidbody>();
-        //colliders = GetComponentsInChildren<Collider>(includeInactive: true);
+        //_rb = GetComponent<Rigidbody>();
+        //col = GetComponent<Collider>();
 
         Initialize();
     }
@@ -25,41 +26,37 @@ public class ColurnMovement : MonoBehaviour
     public void OnSpawn()
     {
         // 物理をリセット
-        _rb.linearVelocity = Vector3.zero;
-        _rb.Sleep();
+        // _rb.linearVelocity = Vector3.zero;
+        // _rb.Sleep();
     }
 
     public void OnReturn()
     {
         // 物理を停止して無効化する
-        _rb.linearVelocity = Vector3.zero;
-        _rb.Sleep();
+        // _rb.linearVelocity = Vector3.zero;
+        // _rb.Sleep();
     }
 
     void FixedUpdate()
     {
-        if(transform.position.z <= _param.ReturnPosZ)
+        if (transform.position.z <= _param.ReturnPosZ)
         {
-            OnReturn();
+            //OnReturn();
             ownerSpawner?.Despawn(gameObject);
             return;
         }
-        Move();
+        _speed = _param.InitMaxSpeed * GameManager.Instance.Speed;
+        transform.Translate(0, 0, _speed * -1);
     }
 
-    private void Move()
+    // 衝突したら即Return
+    private void OnTriggerEnter(Collider other)
     {
-        Vector3 force = new Vector3(0, 0, _speed);
-        _rb.AddForce(force);
+        if (other.CompareTag("Player"))
+        {
+            Debug.Log("プレイヤーと衝突");
+            //OnReturn();
+            ownerSpawner?.Despawn(gameObject);
+        }
     }
-
-    // 外部（寿命や衝突で）から返却する時に呼ぶ
-    // public void ReturnToPool()
-    // {
-    //     // ownerSpawner に通知して管理リストから除去してもらう（あれば）
-    //     ownerSpawner?.NotifyReturned(gameObject);
-
-    //     // Pool に戻す（originalPrefab を指定しているならそれを渡す）
-    //     SimplePool.Instance?.Return(gameObject, originalPrefab);
-    // }
 }

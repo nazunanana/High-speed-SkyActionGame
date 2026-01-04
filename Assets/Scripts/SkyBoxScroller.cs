@@ -3,7 +3,8 @@ using UnityEngine;
 // スカイボックスをZ軸方向に動かす
 public class SkyBoxScroller : MonoBehaviour
 {
-    [SerializeField] private float _scrollSpeed;
+    [SerializeField] private float _scrollSpeedY;
+    [SerializeField] private float _scrollSpeedX;
     [SerializeField] private CameraMovement _camera;
     private Material skyboxMaterial;
     private float offsetX;
@@ -20,8 +21,8 @@ public class SkyBoxScroller : MonoBehaviour
     void Update()
     {
         // オフセット計算
-        offsetX += _camera.GetCamSpeedX() * 0.5f;
-        offsetY += _scrollSpeed * Time.deltaTime;
+        offsetX += _camera.GetCamSpeedX() * _scrollSpeedX * GameManager.Instance.Speed;
+        offsetY += _scrollSpeedY * Time.deltaTime;
         
         // 3. マテリアルの「メインテクスチャ」のオフセットを更新
         skyboxMaterial.SetVector("_cloudOffset", new Vector4(offsetX, offsetY, 0, 0));

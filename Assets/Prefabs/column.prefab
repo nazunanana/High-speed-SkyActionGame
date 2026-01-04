@@ -91,7 +91,7 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: a4c891745ef88c64f8c2d942495d7845,
         type: 3}
       propertyPath: m_TagString
-      value: Undefined
+      value: column
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -101,10 +101,6 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: -7222012250534527321}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a4c891745ef88c64f8c2d942495d7845,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5642945234761752400}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a4c891745ef88c64f8c2d942495d7845,
         type: 3}
       insertIndex: -1
@@ -129,33 +125,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _param: {fileID: 11400000, guid: b4da54cdb235e50488acf650a7ed5988, type: 2}
---- !u!54 &5642945234761752400
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1826013974688410632}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 112
-  m_CollisionDetection: 0
 --- !u!136 &-4087670129200177039
 CapsuleCollider:
   m_ObjectHideFlags: 0
