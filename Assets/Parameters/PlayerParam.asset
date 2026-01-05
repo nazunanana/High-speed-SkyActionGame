@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9524397dcb42e16418c047c175ec407d, type: 3}
   m_Name: PlayerParam
   m_EditorClassIdentifier: 
-  rotAngleX: -35
-  direction: 145
+  rotAngleX: -45
+  direction: 155
   maxSpeedX: 240
   maxSpeedY: 40
   movLerpRate: 0.3
