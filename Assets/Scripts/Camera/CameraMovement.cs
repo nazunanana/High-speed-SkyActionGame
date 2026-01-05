@@ -71,7 +71,7 @@ public class CameraMovement : MonoBehaviour
 
     public float GetRotation()
     {
-        return Mathf.Atan2(diff, _param.Distance) * Mathf.Rad2Deg / 6;
+        return Mathf.Atan2(diff, _param.Distance) * Mathf.Rad2Deg / 4;
     }
 
     private void PositionInit()
