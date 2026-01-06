@@ -15,4 +15,4 @@ MonoBehaviour:
   distance: 2.5
   height: 1.5
   maxAngleX: 10
-  minEasingRate: 0
+  decelerationRate: 0.8

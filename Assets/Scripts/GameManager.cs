@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameParam _param;
     public GameObject playerObj;
     public CameraMovement _camera;
-    public GazeMovement _gaze;
+    //public GazeMovement _gaze;
     private PlayerMovement _player;
     public float Speed { get; private set; } // 前進スピード
 
@@ -35,7 +35,7 @@ public class GameManager : MonoBehaviour
         // コンポーネントの初期化
         _player = Instantiate(playerObj).GetComponent<PlayerMovement>();
         _player.Initialize(_camera);
-        _gaze.Initialize(_player);
+        //_gaze.Initialize(_player);
         _camera.Initialize(_player);
 
         Speed = _param.ForwardSpeed;

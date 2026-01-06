@@ -15,6 +15,10 @@ public class ColurnParam : ScriptableObject
     [SerializeField] private float initPosXRange;
     public float InitPosXRange => initPosXRange;
 
+    // X軸方向の初期位置の除外範囲
+    [SerializeField] private float exceptionRange;
+    public float ExceptionRange => exceptionRange;
+
     // 初期最大スピード
     [SerializeField] private float initMaxSpeed;
     public float InitMaxSpeed => initMaxSpeed;

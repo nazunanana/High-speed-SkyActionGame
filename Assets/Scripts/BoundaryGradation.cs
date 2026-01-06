@@ -3,11 +3,12 @@ using UnityEngine.UI;
 
 public class BoundaryGradation : MonoBehaviour
 {
-    [SerializeField] private float threshold;
-    [SerializeField] private float limit;
+    [SerializeField] private float gradRange;
     [SerializeField] private Image leftImg;
     [SerializeField] private Image rightImg;
     private PlayerMovement _player;
+    private float limit;
+    private float threshold;
 
     void Start()
     {
@@ -21,7 +22,8 @@ public class BoundaryGradation : MonoBehaviour
 
         leftImg.enabled = true;
         rightImg.enabled = true;
-
+        limit = _player.GetLimitRange();
+        threshold = limit - gradRange;
 
         // Volume volume = this.GetComponent<Volume>();
         // if (volume.profile.TryGet(out vig) && volume.profile.TryGet(out blo))

@@ -135,7 +135,7 @@ PrefabInstance:
     - target: {fileID: 1939689998401467165, guid: ba08deae472ff8b4bbe23844aa2d3e81,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3852635329677234443, guid: ba08deae472ff8b4bbe23844aa2d3e81,
         type: 3}
@@ -439,7 +439,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &415600661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -484,7 +484,7 @@ GameObject:
   - component: {fileID: 430228073}
   m_Layer: 8
   m_Name: upper_wall
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -592,7 +592,7 @@ GameObject:
   - component: {fileID: 430810512}
   m_Layer: 8
   m_Name: bottom_wall
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -807,7 +807,6 @@ MonoBehaviour:
   playerObj: {fileID: 1939689998401467165, guid: ba08deae472ff8b4bbe23844aa2d3e81,
     type: 3}
   _camera: {fileID: 1391029259}
-  _gaze: {fileID: 926340741}
 --- !u!4 &532515552
 Transform:
   m_ObjectHideFlags: 0
@@ -958,7 +957,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &806934799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1108,6 +1107,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _param: {fileID: 11400000, guid: 94e1f2de96599574fbdfcffbb16c5329, type: 2}
+  _player: {fileID: 0}
+  plPos: {x: 0, y: 0, z: 0}
+  plRot: {x: 0, y: 0, z: 0}
+  _speed: {x: 0, y: 0}
 --- !u!1 &985014429
 GameObject:
   m_ObjectHideFlags: 0
@@ -1137,8 +1140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 018aad90c6a2573408bf7bd9186dab4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  threshold: 7
-  limit: 10
+  gradRange: 3
   leftImg: {fileID: 1083026492}
   rightImg: {fileID: 741573090}
 --- !u!4 &985014431
@@ -1454,7 +1456,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _scrollSpeedY: 1.4
-  _scrollSpeedX: 0
+  _scrollSpeedX: 0.2
   _camera: {fileID: 1391029259}
 --- !u!4 &1354925530
 Transform:
@@ -1636,11 +1638,11 @@ GameObject:
   - component: {fileID: 1462455153}
   m_Layer: 8
   m_Name: right_wall
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!65 &1462455153
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1744,11 +1746,11 @@ GameObject:
   - component: {fileID: 1589119045}
   m_Layer: 8
   m_Name: left_wall
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!65 &1589119045
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -7,9 +7,13 @@ public class PlayerParam : ScriptableObject
     [SerializeField] private float rotAngleX;
     public float RotAngleX => rotAngleX;
 
-    // アバタの向き
-    [SerializeField] private float direction;
-    public float Direction => direction;
+    // アバタのY向き
+    [SerializeField] private float directionY;
+    public float DirectionY => directionY;
+
+    // アバタのX向き
+    [SerializeField] private float directionX;
+    public float DirectionX => directionX;
 
     // X軸方向の初期最大スピード
     [SerializeField] private float maxSpeedX;
@@ -18,10 +22,6 @@ public class PlayerParam : ScriptableObject
     // Y軸方向の初期最大スピード
     [SerializeField] private float maxSpeedY;
     public float MaxSpeedY => maxSpeedY;
-
-    // // 移動加速度
-    // [SerializeField] private float movAcceleration;
-    // public float MovAcceleration => movAcceleration;
 
     // 移動するときの補間値
     [SerializeField] private float movLerpRate;
@@ -34,4 +34,8 @@ public class PlayerParam : ScriptableObject
     // Y軸方向の初期最大回転量
     [SerializeField] private float maxRotAngleY;
     public float MaxRotAngleY => maxRotAngleY;
+
+    // 水平方向の移動制限範囲
+    [SerializeField] private float limitRange;
+    public float LimitRange => limitRange;
 }

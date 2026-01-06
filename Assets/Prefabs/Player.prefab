@@ -2142,6 +2142,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _param: {fileID: 11400000, guid: d97d529eceb956e4f9ba8ec7007aded5, type: 2}
+  damageColor: {r: 0.5031446, g: 0.11550168, b: 0.17708974, a: 0.67058825}
 --- !u!114 &8552966569282179849
 MonoBehaviour:
   m_ObjectHideFlags: 0

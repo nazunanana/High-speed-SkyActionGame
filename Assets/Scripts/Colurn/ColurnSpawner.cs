@@ -5,12 +5,9 @@ using System.Collections.Generic;
 // 柱(障害物)を生成するスクリプト
 public class ColurnSpawner : MonoBehaviour
 {
-    [SerializeField]private GameObject colurnPrefab;
+    [SerializeField] private GameObject colurnPrefab;
     [SerializeField] private ColurnParam _param;
-    //private GameObject[] prefabs;
-    //private bool reuseWhenFull = false;
-    //private Transform parentTransform;
-    //private Vector3 spawnOffset = Vector3.zero;
+    private float prevPosX;
 
     List<GameObject> activeList = new List<GameObject>();
 
@@ -25,8 +22,8 @@ public class ColurnSpawner : MonoBehaviour
 
         if (PoolManager.Instance != null && colurnPrefab != null)
         {
-                // スタート時にプレハブを上限分生成しておく
-                PoolManager.Instance.Preload(colurnPrefab, _param.MaxActive);
+            // スタート時にプレハブを上限分生成しておく
+            PoolManager.Instance.Preload(colurnPrefab, _param.MaxActive);
         }
 
         StartCoroutine(SpawnLoop());
@@ -57,8 +54,25 @@ public class ColurnSpawner : MonoBehaviour
 
         obj.transform.SetParent(transform, worldPositionStays: false); // ColurnSpawnerオブジェクトの子になるようにする
 
+        float tempPosX;
+        while (true)
+        {
+            // 全範囲から抽選
+            tempPosX = Random.Range(-1 * _param.InitPosXRange, _param.InitPosXRange);
+
+            // 禁止範囲（prevPos ± smallRange）の外側かどうかを判定
+            // prevPos - smallRange < pos < prevPos + smallRange 以外ならOK
+            if (tempPosX < prevPosX - _param.ExceptionRange || tempPosX > prevPosX + _param.ExceptionRange)
+            {
+                break; // 範囲外ならループを抜ける
+            }
+        }
+
         // スポーン前に初期位置に移動させる
-        Vector3 initPos = new Vector3(Random.Range(-1 * _param.InitPosXRange, _param.InitPosXRange), _param.InitPosY, _param.InitPosZ);
+        Vector3 initPos = new Vector3(tempPosX, _param.InitPosY, _param.InitPosZ);
+
+        prevPosX = tempPosX; // 次フレームのために保存
+
         obj.transform.position = initPos; // 初期位置設定
 
         // スポーン時の初期化処理

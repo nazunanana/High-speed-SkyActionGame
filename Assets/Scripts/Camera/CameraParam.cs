@@ -16,6 +16,6 @@ public class CameraParam : ScriptableObject
     public float MaxAngleX => maxAngleX;
 
     // イージングの最小割合
-    [SerializeField] private float minEasingRate;
-    public float MinEasingRate => minEasingRate;
+    [SerializeField] private float decelerationRate;
+    public float DecelerationRate => decelerationRate;
 }

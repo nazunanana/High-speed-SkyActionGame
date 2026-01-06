@@ -1,27 +1,31 @@
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using DG.Tweening;
+using UniVRM10;
 
 // プレイヤーの移動スクリプト
 
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private PlayerParam _param;
+    //[SerializeField] private Color defaultColor;
+    [SerializeField] private Color damageColor;
     private CameraMovement _camera;
     private Rigidbody _rb; // リジットボディコンポーネント
-    //private Vector3 plPos; // プレイヤーの位置座標
+    private Renderer[] renderers;
     private Vector2 _speed; // X座標方向, Y座標方向の現在スピード
     private float _maxSpeedX; // X座標方向の最大スピード(可変)
-    private float _rotAngleY;
-    //private float _rotAngleX;
     private Vector2 lastPos;
     private Vector2 delta;
+    public bool IsLimit { get; private set; }
 
     public void Initialize(CameraMovement cameraMovement)
     {
         // コンポーネント取得
         _rb = GetComponent<Rigidbody>();
         _camera = cameraMovement;
+        renderers = GetComponentsInChildren<Renderer>();
 
         PositionInit();
     }
@@ -65,16 +69,24 @@ public class PlayerMovement : MonoBehaviour
         Vector3 force = new Vector3(_speed.x, _speed.y, 0.0f);
         // 移動させる
         _rb.linearVelocity = force * Time.fixedDeltaTime;
+        // 横の移動制限を超えないようにする
+        if(Mathf.Abs(_rb.position.x) >= _param.LimitRange)
+        {
+            _rb.position = new Vector3(Mathf.Clamp(_rb.position.x, -_param.LimitRange, _param.LimitRange), _rb.position.y, _rb.position.z);
+            IsLimit = true;
+        }
+        else
+            IsLimit = false;
 
         Vector2 plPos = _rb.position;
         delta = new Vector2(plPos.x - lastPos.x, plPos.y - lastPos.y);
-        //Debug.Log("_speedX : " + _speed.x + ", transform : " + plPos.x);
+        //Debug.Log("plPos.x" + plPos.x + ", isWall : " + IsLimit);
         lastPos = plPos;
     }
 
     private void Rotate()
     {
-        _rb.transform.rotation = Quaternion.Euler(_param.RotAngleX, _camera.GetRotation(), 0f);
+        _rb.transform.rotation = Quaternion.Euler(_param.RotAngleX, _camera.GetRotation() + _param.DirectionY, 0f);
     }
 
     void OnTriggerEnter(Collider other)
@@ -82,7 +94,21 @@ public class PlayerMovement : MonoBehaviour
         if (other.gameObject.CompareTag("column"))
         {
             Debug.Log("障害物と衝突");
+            Damaged();
             GameManager.Instance.ChangeSpeed(-0.2f);
+        }
+    }
+
+    private void Damaged()
+    {
+        foreach (var renderer in renderers)
+        {
+            foreach (var mat in renderer.materials)
+            {
+                // 現在のGlobalColorから赤へ一瞬で変え、0.2秒で白(元)に戻す
+                mat.SetColor("_Color", damageColor);
+                mat.DOColor(Color.white, "_Color", 0.4f);
+            }
         }
     }
 
@@ -101,24 +127,28 @@ public class PlayerMovement : MonoBehaviour
         return _rb.transform.eulerAngles;
     }
 
-    public float GetDirection()
+    public float GetDirectionX()
     {
-        return _param.Direction;
+        return _param.DirectionX;
+    }
+
+    public float GetLimitRange()
+    {
+        return _param.LimitRange;
     }
 
     private void PositionInit()
     {
         _rb.transform.position = Vector3.zero;
-        _rb.transform.rotation = Quaternion.Euler(_param.RotAngleX, 0, 0);
+        _rb.transform.rotation = Quaternion.Euler(_param.RotAngleX, _param.DirectionY, -2);
         _rb.linearVelocity = Vector3.zero; // いらなかったら消す
         _rb.angularVelocity = Vector3.zero; // いらなかったら消す
 
-        //plPos = _rb.transform.position;
         lastPos = GetPosition();
         delta = Vector2.zero;
         _speed.x = 0.0f;
         _speed.y = 0.0f;
         _maxSpeedX = _param.MaxSpeedX;
-        _rotAngleY = 0.0f;
+        IsLimit = false;
     }
 }
