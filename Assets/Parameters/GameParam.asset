@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: GameParam
   m_EditorClassIdentifier: 
   forwardSpeed: 1
-  maxSpeed: 0.2
-  minSpeed: 1.6
+  maxSpeed: 1.8
+  minSpeed: 0.2

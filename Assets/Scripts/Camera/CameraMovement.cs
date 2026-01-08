@@ -31,7 +31,8 @@ public class CameraMovement : MonoBehaviour
         plRot = _player.GetRotation();
         float plPosX = plPos.x;
 
-        float maxDiff = _param.Distance * Mathf.Tan(_param.MaxAngleX * Mathf.Deg2Rad); // MaxAngleXは変動
+        float maxAngleX = _param.MaxAngleX * Mathf.Max(1, GameManager.Instance.Speed);
+        float maxDiff = _param.Distance * Mathf.Tan(maxAngleX * Mathf.Deg2Rad); // MaxAngleXは変動
         float target = plPosX;
 
         diff = target - transform.position.x;
@@ -63,7 +64,6 @@ public class CameraMovement : MonoBehaviour
         transform.rotation = Quaternion.Euler(camAngle, 0, 0f); // GetRotation()/2
 
         // Debug.Log("diff : " + diff + ", maxDiff : " + maxDiff);
-        // Debug.Log("t : " + t + ", maxSpeed : " + maxSpeed + ", _speed : " + _speed);
     }
 
     void LateUpdate()
@@ -78,7 +78,7 @@ public class CameraMovement : MonoBehaviour
 
     public float GetRotation()
     {
-        return Mathf.Atan2(diff, _param.Distance) * Mathf.Rad2Deg;
+        return Mathf.Atan2(diff, _param.Distance) * Mathf.Rad2Deg * 1.4f;
     }
 
     private void PositionInit()

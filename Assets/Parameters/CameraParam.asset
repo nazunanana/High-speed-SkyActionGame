@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   distance: 2.5
   height: 1.5
-  maxAngleX: 10
+  maxAngleX: 8
   decelerationRate: 0.8

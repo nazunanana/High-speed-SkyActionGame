@@ -46,4 +46,8 @@ public class PlayerParam : ScriptableObject
     // 減少速度
     [SerializeField] private float decreaseSpeed;
     public float DecreaseSpeed => decreaseSpeed;
+
+    // パーティクル持続時間
+    [SerializeField] private float particleDuration;
+    public float ParticleDuration => particleDuration;
 }

@@ -8,6 +8,8 @@ public class FeatherSpawner : MonoBehaviour
     [SerializeField] private GameObject featherPrefab;
     [SerializeField] private FeatherParam _param;
     private float prevPosX;
+    private float _minInterval;
+    private float _maxInterval;
 
     List<GameObject> activeList = new List<GameObject>();
 
@@ -23,6 +25,8 @@ public class FeatherSpawner : MonoBehaviour
             // スタート時にプレハブを上限分生成しておく
             PoolManager.Instance.Preload(featherPrefab, _param.MaxActive);
         }
+        _minInterval = _param.MinInterval;
+        _maxInterval = _param.MaxInterval;
 
         StartCoroutine(SpawnLoop());
     }
@@ -31,6 +35,16 @@ public class FeatherSpawner : MonoBehaviour
     {
         while (true) // TODO: ゲーム中のみ実行されるようにする
         {
+            if(GameManager.Instance.Speed > 1)
+            {
+                _minInterval *= 1.5f;
+                _maxInterval *= 1.5f;
+            }
+            else
+            {
+                _minInterval = _param.MinInterval;
+                _maxInterval = _param.MaxInterval;
+            }
             float wait = Random.Range(_param.MinInterval, _param.MaxInterval);
             yield return new WaitForSeconds(wait);
 

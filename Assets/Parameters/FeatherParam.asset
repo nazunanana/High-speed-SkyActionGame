@@ -21,6 +21,6 @@ MonoBehaviour:
   returnPosZ: -0.5
   minInterval: 6
   maxInterval: 12
-  maxActive: 2
+  maxActive: 4
   blinkColor: {r: 0.59074, g: 0.6949265, b: 0.7484276, a: 1}
   blinkDuration: 0.5

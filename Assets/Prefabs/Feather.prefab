@@ -97,7 +97,6 @@ GameObject:
   m_Component:
   - component: {fileID: 580299068377023803}
   - component: {fileID: 9061335954035864400}
-  - component: {fileID: 5330007781713193125}
   m_Layer: 7
   m_Name: FeatherBace
   m_TagString: Untagged
@@ -175,19 +174,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &5330007781713193125
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2148039230009275956}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a64fb504b8263084e8f68502484301e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _param: {fileID: 11400000, guid: c567c648f8c2f8f4193c458fe1d4196f, type: 2}
 --- !u!1 &4507785571160369693
 GameObject:
   m_ObjectHideFlags: 0
@@ -264,12 +250,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -2
-  m_Sprite: {fileID: 21300000, guid: e8bac088d548dec4aaab62dd9a58e71c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4ac97a42426945349b0e1d54bd034b19, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 5.34, y: 5.34}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -352,7 +338,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_Sprite: {fileID: 21300000, guid: a069d2087bf750546907dec31b3fe698, type: 3}
-  m_Color: {r: 0.670998, g: 0.7458368, b: 0.8113208, a: 1}
+  m_Color: {r: 0.6905185, g: 0.7817559, b: 0.8679245, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -438,12 +424,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -1
-  m_Sprite: {fileID: 21300000, guid: fb7be20fa6f7ed843b3bf9862387d0e8, type: 3}
-  m_Color: {r: 0.5815236, g: 0.61502576, b: 0.6226415, a: 0.7294118}
+  m_Sprite: {fileID: 21300000, guid: ada92507983e861489ac5fc5b6c9f7a7, type: 3}
+  m_Color: {r: 0.6404414, g: 0.7646458, b: 0.7924528, a: 0.23921569}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 5.34, y: 5.34}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -460,6 +446,7 @@ GameObject:
   - component: {fileID: 491266038526956324}
   - component: {fileID: 8363725129179866945}
   - component: {fileID: 5662566580238616308}
+  - component: {fileID: 8849417855710082952}
   m_Layer: 7
   m_Name: Feather
   m_TagString: feather
@@ -523,3 +510,18 @@ CapsuleCollider:
   m_Height: 1
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8849417855710082952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7561606798772515682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a64fb504b8263084e8f68502484301e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _param: {fileID: 11400000, guid: c567c648f8c2f8f4193c458fe1d4196f, type: 2}
+  frame_in: {fileID: 6454835092242003369}
+  frame_out: {fileID: 4507785571160369693}

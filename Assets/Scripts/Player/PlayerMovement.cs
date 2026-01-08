@@ -9,14 +9,15 @@ using UniVRM10;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private PlayerParam _param;
-    //[SerializeField] private Color defaultColor;
+    [SerializeField] private ParticleSystem speedLine;
     [SerializeField] private Color speedUpColor;
     [SerializeField] private Color damageColor;
     private CameraMovement _camera;
     private Rigidbody _rb; // リジットボディコンポーネント
     private Renderer[] renderers;
     private Vector2 _speed; // X座標方向, Y座標方向の現在スピード
-    private float _maxSpeedX; // X座標方向の最大スピード(可変)
+    private float _maxSpeedX; // X座標方向の最大スピード
+    private float _maxSpeedY; // X座標方向の最大スピード
     private Vector2 lastPos;
     private Vector2 delta;
     public bool IsLimit { get; private set; }
@@ -27,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
         _rb = GetComponent<Rigidbody>();
         _camera = cameraMovement;
         renderers = GetComponentsInChildren<Renderer>();
+        speedLine.Stop();
 
         PositionInit();
     }
@@ -40,6 +42,8 @@ public class PlayerMovement : MonoBehaviour
     private void Move()
     {
         float targetSpeed;
+        _maxSpeedX = _param.MaxSpeedX * Mathf.Max(1, GameManager.Instance.Speed * 0.8f);
+        _maxSpeedY = _param.MaxSpeedY * Mathf.Max(1, GameManager.Instance.Speed * 0.8f);
         // X方向のスピード算出
         if (InputHandler.Instance.plMoveX == 0)
         {
@@ -60,7 +64,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            targetSpeed = _param.MaxSpeedY * InputHandler.Instance.plMoveY;
+            targetSpeed = _maxSpeedY * InputHandler.Instance.plMoveY;
             _speed.y = EasingCul.FloatCubicEasing(_speed.y, targetSpeed, _param.MovLerpRate);
             //_speed.y = Mathf.Clamp(_speed.y + _param.MovAcceleration, 0, _param.MaxSpeedY);
 
@@ -94,15 +98,16 @@ public class PlayerMovement : MonoBehaviour
     {
         if (other.gameObject.CompareTag("column"))
         {
-            Debug.Log("障害物と衝突");
             ChangeColor(damageColor);
             GameManager.Instance.ChangeSpeed(_param.DecreaseSpeed);
+            Debug.Log("Speed : " + GameManager.Instance.Speed);
         }
         if (other.gameObject.CompareTag("feather"))
         {
-            Debug.Log("羽と衝突");
             ChangeColor(speedUpColor);
+            PlayParticle(_param.ParticleDuration, speedLine);
             GameManager.Instance.ChangeSpeed(_param.IncreasedSpeed);
+            Debug.Log("Speed : " + GameManager.Instance.Speed);
         }
     }
 
@@ -117,6 +122,12 @@ public class PlayerMovement : MonoBehaviour
                 mat.DOColor(Color.white, "_Color", 0.4f);
             }
         }
+    }
+
+    private void PlayParticle(float duration, ParticleSystem particle)
+    {
+        particle.Play();
+        DOVirtual.DelayedCall(duration, () => particle.Stop());
     }
 
     public Vector2 GetPlSpeed()
@@ -156,6 +167,7 @@ public class PlayerMovement : MonoBehaviour
         _speed.x = 0.0f;
         _speed.y = 0.0f;
         _maxSpeedX = _param.MaxSpeedX;
+        _maxSpeedY = _param.MaxSpeedY;
         IsLimit = false;
     }
 }

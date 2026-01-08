@@ -53,8 +53,9 @@ public class GameManager : MonoBehaviour
     // 前進スピード変更
     public void ChangeSpeed(float amount)
     {
-        if (amount < 0 && Speed <= _param.MinSpeed)
+        if (amount < 0 && Speed > _param.MinSpeed || amount > 0 && !IsMaxSpeed())
             Speed += amount;
+            Speed = Mathf.Min(_param.MaxSpeed, Speed);
     }
 
     public bool IsMaxSpeed()

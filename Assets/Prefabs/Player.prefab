@@ -2143,6 +2143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _param: {fileID: 11400000, guid: d97d529eceb956e4f9ba8ec7007aded5, type: 2}
+  speedLine: {fileID: 3381399565793466575}
   speedUpColor: {r: 0.5122423, g: 0.80910426, b: 0.9308176, a: 0.654902}
   damageColor: {r: 0.5031446, g: 0.11550168, b: 0.17708974, a: 0.67058825}
 --- !u!114 &8552966569282179849
@@ -7033,7 +7034,7 @@ GameObject:
   - component: {fileID: 3381399565793466575}
   - component: {fileID: 734574362922935324}
   m_Layer: 6
-  m_Name: Particle System
+  m_Name: SpeedLine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
