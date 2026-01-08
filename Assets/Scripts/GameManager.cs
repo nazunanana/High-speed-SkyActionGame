@@ -51,7 +51,16 @@ public class GameManager : MonoBehaviour
     }
 
     // 前進スピード変更
-    public void ChangeSpeed(float amount) => Speed += amount;
+    public void ChangeSpeed(float amount)
+    {
+        if (amount < 0 && Speed <= _param.MinSpeed)
+            Speed += amount;
+    }
+
+    public bool IsMaxSpeed()
+    {
+        return Speed >= _param.MaxSpeed;
+    }
 
     // public void PositionInit()
     // {

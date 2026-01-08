@@ -12,9 +12,6 @@ public class ColurnMovement : MonoBehaviour
 
     void Awake()
     {
-        //_rb = GetComponent<Rigidbody>();
-        //col = GetComponent<Collider>();
-
         Initialize();
     }
 
@@ -23,25 +20,10 @@ public class ColurnMovement : MonoBehaviour
         _speed = _param.InitMaxSpeed;
     }
 
-    public void OnSpawn()
-    {
-        // 物理をリセット
-        // _rb.linearVelocity = Vector3.zero;
-        // _rb.Sleep();
-    }
-
-    public void OnReturn()
-    {
-        // 物理を停止して無効化する
-        // _rb.linearVelocity = Vector3.zero;
-        // _rb.Sleep();
-    }
-
     void FixedUpdate()
     {
         if (transform.position.z <= _param.ReturnPosZ)
         {
-            //OnReturn();
             ownerSpawner?.Despawn(gameObject);
             return;
         }
@@ -54,8 +36,7 @@ public class ColurnMovement : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("プレイヤーと衝突");
-            //OnReturn();
+            Debug.Log("スピードDOWN");
             ownerSpawner?.Despawn(gameObject);
         }
     }

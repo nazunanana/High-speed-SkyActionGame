@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 122192054248367220}
   - component: {fileID: 8546830225566415846}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtSide1_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64,7 +64,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8696937451562277290}
   - component: {fileID: 4893440801385822947}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -118,7 +118,7 @@ GameObject:
   m_Component:
   - component: {fileID: 275919912198430426}
   - component: {fileID: 190494817685343814}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_06
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -172,7 +172,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4955061729969728803}
   - component: {fileID: 8292568223798296714}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtBack2_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -226,7 +226,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6317218593385709811}
   - component: {fileID: 3221194750069033321}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_08
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -280,7 +280,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3684031951290824489}
   - component: {fileID: 508691507600259679}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtSide2_end_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -335,7 +335,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7319786278957535219}
   - component: {fileID: 7116402993298949254}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtSide2_end_01_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -388,7 +388,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8197959151700114882}
   - component: {fileID: 8804495928224583155}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Hand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -445,7 +445,7 @@ GameObject:
   - component: {fileID: 2894238074581859492}
   - component: {fileID: 3020186173744214816}
   - component: {fileID: 2392840769427630987}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_LowerArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -546,7 +546,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4574622677771310337}
   - component: {fileID: 8433552454914591280}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_10_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -599,7 +599,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7500583653443980580}
   - component: {fileID: 5887797441521165589}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair1_12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -653,7 +653,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5325123455271469867}
   - component: {fileID: 7324645414108607025}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_02_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -705,7 +705,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3603746053964964422}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Ring1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -737,7 +737,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2551015280103187065}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtSide0_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -770,7 +770,7 @@ GameObject:
   m_Component:
   - component: {fileID: 503753040320569616}
   - component: {fileID: 7265666833490294870}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -823,7 +823,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1679416642979743274}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtFront0_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -856,7 +856,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6840775188883398058}
   - component: {fileID: 3230487965741963332}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtSide1_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -910,7 +910,7 @@ GameObject:
   m_Component:
   - component: {fileID: 518745208378194314}
   - component: {fileID: 4761835794440489519}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1121,7 +1121,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8201423451041889739}
   - component: {fileID: 1950526464032643703}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_C_Spine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1171,7 +1171,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1940608741155867743}
   - component: {fileID: 4016368515531798694}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_13_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1224,7 +1224,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1732909283960151305}
   - component: {fileID: 1214266376741620058}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair1_13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1278,7 +1278,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3106181411673338011}
   - component: {fileID: 6637304027049154774}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair1_11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1331,7 +1331,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6911008107694947822}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Thumb3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1362,7 +1362,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3907991745281672254}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_ToeBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1393,7 +1393,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2326415734816282751}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Shoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1425,7 +1425,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2348758884593262615}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Middle2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1458,7 +1458,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5882617931750314447}
   - component: {fileID: 651931159549214838}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtFront2_end_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1512,7 +1512,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6881928163950908807}
   - component: {fileID: 5758295192877058773}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: R_FootRig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1559,7 +1559,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3029340558939474637}
   - component: {fileID: 5872389512780407923}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_12_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1620,7 +1620,7 @@ GameObject:
   - component: {fileID: 8552966569282179849}
   - component: {fileID: 3141256187582904039}
   - component: {fileID: 7724803486484814464}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -2142,6 +2142,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _param: {fileID: 11400000, guid: d97d529eceb956e4f9ba8ec7007aded5, type: 2}
+  speedUpColor: {r: 0.5122423, g: 0.80910426, b: 0.9308176, a: 0.654902}
   damageColor: {r: 0.5031446, g: 0.11550168, b: 0.17708974, a: 0.67058825}
 --- !u!114 &8552966569282179849
 MonoBehaviour:
@@ -2220,7 +2221,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6195921737832608428}
   - component: {fileID: 4694224160225886115}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Offset
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2272,7 +2273,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1485930163434592685}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Thumb1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2305,7 +2306,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6528418401003554816}
   - component: {fileID: 5745410058030387248}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair1_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2359,7 +2360,7 @@ GameObject:
   m_Component:
   - component: {fileID: 472550198730560701}
   - component: {fileID: 6490454602349077346}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2568,7 +2569,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7382340788272005615}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Little2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2600,7 +2601,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6266559679509761100}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Middle1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2633,7 +2634,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2549963309318125743}
   - component: {fileID: 3353394531180870237}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtBack2_end_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2686,7 +2687,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6338319491630963893}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Little2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2719,7 +2720,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1526858436454990662}
   - component: {fileID: 3538857672772626196}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2776,7 +2777,7 @@ GameObject:
   - component: {fileID: 760712126928155569}
   - component: {fileID: 6940692510757309232}
   - component: {fileID: 3537720543667299782}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_UpperArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2861,7 +2862,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6899129066067418235}
   - component: {fileID: 7848845517859801655}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2915,7 +2916,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1575551415208826209}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Ring2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2948,7 +2949,7 @@ GameObject:
   m_Component:
   - component: {fileID: 570526505950338454}
   - component: {fileID: 2752554918811814310}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair1_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3002,7 +3003,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3342883055926214276}
   - component: {fileID: 6480985262842951132}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Hand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3056,7 +3057,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6061655657477139851}
   - component: {fileID: 8396802864624446469}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtFront2_end_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3110,7 +3111,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8045756745024673300}
   - component: {fileID: 1712320848605505210}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_06
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3163,7 +3164,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4926472478212331827}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtBack0_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3196,7 +3197,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2917939735835834908}
   - component: {fileID: 5435285732436102649}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_05_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3249,7 +3250,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7468783000640066778}
   - component: {fileID: 8339578548799330522}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtBack2_end_01_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3302,7 +3303,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6737265860362217681}
   - component: {fileID: 6186774250162981913}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtSide2_end_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3355,7 +3356,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7416112396677379746}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Thumb2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3387,7 +3388,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2284209823909553799}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Index3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3419,7 +3420,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4769084174077119695}
   - component: {fileID: 498196538140252851}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3473,7 +3474,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4767263919436475793}
   - component: {fileID: 9150340432792353670}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3527,7 +3528,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8743678545589894772}
   - component: {fileID: 1758895653462300077}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair1_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3580,7 +3581,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4400669947686988059}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Thumb1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3613,7 +3614,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9111435845657364090}
   - component: {fileID: 6690159158348970242}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtFront1_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3667,7 +3668,7 @@ GameObject:
   m_Component:
   - component: {fileID: 315066564346944937}
   - component: {fileID: 5185692398831344480}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3722,7 +3723,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8435239533242132024}
   - component: {fileID: 2717893238569945336}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_09_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3774,7 +3775,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2259220820089462561}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Index1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3806,7 +3807,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2180151784525143212}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3839,7 +3840,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5757525477149674927}
   - component: {fileID: 4132597745718262596}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_11_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3892,7 +3893,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2117770327650557144}
   - component: {fileID: 8134973974767260013}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtBack1_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3946,7 +3947,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4962873574160820828}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Index2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3978,7 +3979,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6597458639934295591}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Little3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4010,7 +4011,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3627378432540651737}
   - component: {fileID: 5035045540405902889}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_Bust2_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4062,7 +4063,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6338950229237027162}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Adj_R_FaceEye
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4097,7 +4098,7 @@ GameObject:
   - component: {fileID: 1178097714803757442}
   - component: {fileID: 8646303332008247090}
   - component: {fileID: 4566051837481234050}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_LowerArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4200,7 +4201,7 @@ GameObject:
   - component: {fileID: 3977897724977947268}
   - component: {fileID: 3302530729188812827}
   - component: {fileID: 2655567296399531368}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_UpperLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4286,7 +4287,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6874016049586315749}
   - component: {fileID: 5164407947179585801}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4340,7 +4341,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7380642379729254468}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Shoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4373,7 +4374,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7617802408146117740}
   - component: {fileID: 565434739503058468}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtBack2_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4426,7 +4427,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9140838465770935747}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Middle2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4458,7 +4459,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3466835304544270403}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Little1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4491,7 +4492,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7251250378755717916}
   - component: {fileID: 575954450913751355}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtSide2_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4544,7 +4545,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2832413602618011749}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Little1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4576,7 +4577,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7986043538700619586}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_C_Chest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4609,7 +4610,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6518017762088318903}
   - component: {fileID: 5128289951700702778}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair1_06
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4663,7 +4664,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2830790230197913087}
   - component: {fileID: 470738694485618827}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4717,7 +4718,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6201813820868133574}
   - component: {fileID: 1718942901694754663}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4771,7 +4772,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5842291347969070339}
   - component: {fileID: 5254108550779961972}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: R_SkirtBackRig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4818,7 +4819,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2024622572693467160}
   - component: {fileID: 6327370970319330270}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair1_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4871,7 +4872,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7739692397970345751}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Middle3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4902,7 +4903,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7536865191165325353}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Adj_L_FaceEye
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4934,7 +4935,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6050601857586652828}
   - component: {fileID: 6719164157645866418}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Offset
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4987,7 +4988,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3875359920187826103}
   - component: {fileID: 5815483824045080869}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_07_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5040,7 +5041,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3253375650963335045}
   - component: {fileID: 5564752741464234145}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5093,7 +5094,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6849417549060545154}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Ring1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5125,7 +5126,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8720240250953456646}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Little3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5157,7 +5158,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5088468497995318346}
   - component: {fileID: 1294641334156186034}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5371,7 +5372,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8123165038785312829}
   - component: {fileID: 3013289666944262854}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_C_Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5438,7 +5439,7 @@ GameObject:
   - component: {fileID: 9159500077733617596}
   - component: {fileID: 3277790764138382462}
   - component: {fileID: 2823796361545572594}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_C_UpperChest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5526,7 +5527,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2695027975704330441}
   - component: {fileID: 4763232077666716255}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair1_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5580,7 +5581,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7388194961463632409}
   - component: {fileID: 2474433039324185711}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_Bust2_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5632,7 +5633,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4357286169828774002}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Foot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5665,7 +5666,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1558881695963646450}
   - component: {fileID: 7393972749726662862}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_Bust2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5718,7 +5719,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2340332763056715264}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_LowerLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5751,7 +5752,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6424513099611958471}
   - component: {fileID: 7801050990855866354}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_Bust1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5805,7 +5806,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4791156732672241743}
   - component: {fileID: 3440824948627808008}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_08_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5858,7 +5859,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5732763763416450628}
   - component: {fileID: 5057187257943598548}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_03_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5910,7 +5911,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4901227824898740830}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Ring3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5942,7 +5943,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6228885627804598663}
   - component: {fileID: 3576146881634752212}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtSide2_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5998,7 +5999,7 @@ GameObject:
   - component: {fileID: 3398036109265468025}
   - component: {fileID: 1208453489986476641}
   - component: {fileID: 5710623478401443917}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_UpperArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6082,7 +6083,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8749630362636876129}
   - component: {fileID: 2990268635164829988}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: L_FootRig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6128,7 +6129,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8247689079976419496}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_ToeBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6160,7 +6161,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2915036243606792821}
   - component: {fileID: 7020212615201677457}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_01_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6213,7 +6214,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3841841789963656828}
   - component: {fileID: 1321909520985143407}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_08
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6267,7 +6268,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8927588539436084757}
   - component: {fileID: 2079191906714593861}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair1_09
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6320,7 +6321,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3628767154485364175}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_LowerLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6353,7 +6354,7 @@ GameObject:
   m_Component:
   - component: {fileID: 108735068938457971}
   - component: {fileID: 7733536526780310824}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6418,7 +6419,7 @@ GameObject:
   - component: {fileID: 4838853635464539307}
   - component: {fileID: 4275416410450929628}
   - component: {fileID: 1764611280043848784}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: secondary
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6646,7 +6647,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4434209428452395746}
   - component: {fileID: 1125639997038366026}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: L_SkirtBackRig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6693,7 +6694,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4600999160100455771}
   - component: {fileID: 6549349174343375939}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_06_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6745,7 +6746,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7500984172516441626}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Index1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6781,7 +6782,7 @@ GameObject:
   - component: {fileID: 9084437260105653644}
   - component: {fileID: 6202747860026860265}
   - component: {fileID: 6536818763643923738}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_UpperLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6867,7 +6868,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5161872388142046804}
   - component: {fileID: 7485079604648168154}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtFront2_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6921,7 +6922,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6191390471835062653}
   - component: {fileID: 3118137955217409575}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair1_07
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6975,7 +6976,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1532057112840612811}
   - component: {fileID: 1808524428920552136}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtBack1_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7029,7 +7030,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6097144221512134369}
   - component: {fileID: 2356302463792731130}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7084,7 +7085,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5975973457432676961}
   - component: {fileID: 7178025077447923905}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_09
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7138,7 +7139,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2074248835702477340}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtFront0_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7171,7 +7172,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8555080011255268021}
   - component: {fileID: 4601917818678356344}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SpineRig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7218,7 +7219,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5894875349127705990}
   - component: {fileID: 3667986588333826413}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair1_08
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7271,7 +7272,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8044049952722939278}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Index3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7302,7 +7303,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7122143228595086179}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Foot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7334,7 +7335,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2152362873331248796}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Index2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7367,7 +7368,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1687698780857420188}
   - component: {fileID: 2592883131816923632}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtFront1_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7420,7 +7421,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5740963400733060195}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Middle3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7451,7 +7452,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1364083308476689284}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Ring3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7483,7 +7484,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8072829753381161657}
   - component: {fileID: 1734747046232642275}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7537,7 +7538,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8076006916243485008}
   - component: {fileID: 4126102328111301484}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_04_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7590,7 +7591,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3296677665856880450}
   - component: {fileID: 6185250256060501840}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7644,7 +7645,7 @@ GameObject:
   m_Component:
   - component: {fileID: 354999788002678918}
   - component: {fileID: 1408283767630578149}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_07
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7697,7 +7698,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3404825577211263047}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Middle1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7730,7 +7731,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9049546663166237259}
   - component: {fileID: 4186836596252423364}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtSide2_end_01_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7783,7 +7784,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4152263869360278055}
   - component: {fileID: 6910054348337314102}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtBack2_end_01_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7835,7 +7836,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4095602223091180523}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Thumb2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7867,7 +7868,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4578806439299479318}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtBack0_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7900,7 +7901,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3591634810056766813}
   - component: {fileID: 644677301953598690}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_C_Neck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7950,7 +7951,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3790758042438513453}
   - component: {fileID: 2961056556669680628}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtBack2_end_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8004,7 +8005,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5751687423107492939}
   - component: {fileID: 519486084737241512}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair2_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8059,7 +8060,7 @@ GameObject:
   m_Component:
   - component: {fileID: 496878470777251433}
   - component: {fileID: 5581395421306599073}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_SkirtFront2_end_01_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8112,7 +8113,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6882572849650006854}
   - component: {fileID: 1796860389751700989}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Offset
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8165,7 +8166,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5307360178705631339}
   - component: {fileID: 2124809996680690282}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtFront2_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8219,7 +8220,7 @@ GameObject:
   m_Component:
   - component: {fileID: 303640113177116769}
   - component: {fileID: 353673031825812967}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtFront2_end_01_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8272,7 +8273,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5835031013430516982}
   - component: {fileID: 8478215422223892219}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_Bust2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8326,7 +8327,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3089199703120164980}
   - component: {fileID: 7824548299239424389}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair1_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8379,7 +8380,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 686611504244385258}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_L_SkirtSide0_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8411,7 +8412,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6340109263786585200}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_R_Thumb3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8442,7 +8443,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1661935822124053216}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_C_Hips
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8479,7 +8480,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5800428844358135188}
   - component: {fileID: 3976572297226147013}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Offset
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8531,7 +8532,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3401136927168249007}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Bip_L_Ring2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8564,7 +8565,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7989080937038517965}
   - component: {fileID: 6516146818058026129}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_R_Bust1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8618,7 +8619,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7285017447714148081}
   - component: {fileID: 1507087690087618233}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Offset
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8671,7 +8672,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6790989225583813735}
   - component: {fileID: 7165392108900233569}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: J_Sec_Hair3_07
   m_TagString: Untagged
   m_Icon: {fileID: 0}

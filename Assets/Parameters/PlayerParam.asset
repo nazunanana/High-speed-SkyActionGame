@@ -21,3 +21,5 @@ MonoBehaviour:
   rotLerpRate: 0.2
   maxRotAngleY: 20
   limitRange: 9.5
+  increasedSpeed: 0.4
+  decreaseSpeed: -0.2

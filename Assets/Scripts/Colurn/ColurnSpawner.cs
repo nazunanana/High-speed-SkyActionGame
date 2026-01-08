@@ -18,8 +18,6 @@ public class ColurnSpawner : MonoBehaviour
             Debug.LogError("PoolManagerインスタンスが存在しません");
         }
 
-        //prefabs = new GameObject[_param.MaxActive];
-
         if (PoolManager.Instance != null && colurnPrefab != null)
         {
             // スタート時にプレハブを上限分生成しておく

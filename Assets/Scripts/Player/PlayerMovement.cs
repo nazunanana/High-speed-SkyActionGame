@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private PlayerParam _param;
     //[SerializeField] private Color defaultColor;
+    [SerializeField] private Color speedUpColor;
     [SerializeField] private Color damageColor;
     private CameraMovement _camera;
     private Rigidbody _rb; // リジットボディコンポーネント
@@ -70,7 +71,7 @@ public class PlayerMovement : MonoBehaviour
         // 移動させる
         _rb.linearVelocity = force * Time.fixedDeltaTime;
         // 横の移動制限を超えないようにする
-        if(Mathf.Abs(_rb.position.x) >= _param.LimitRange)
+        if (Mathf.Abs(_rb.position.x) >= _param.LimitRange)
         {
             _rb.position = new Vector3(Mathf.Clamp(_rb.position.x, -_param.LimitRange, _param.LimitRange), _rb.position.y, _rb.position.z);
             IsLimit = true;
@@ -94,19 +95,25 @@ public class PlayerMovement : MonoBehaviour
         if (other.gameObject.CompareTag("column"))
         {
             Debug.Log("障害物と衝突");
-            Damaged();
-            GameManager.Instance.ChangeSpeed(-0.2f);
+            ChangeColor(damageColor);
+            GameManager.Instance.ChangeSpeed(_param.DecreaseSpeed);
+        }
+        if (other.gameObject.CompareTag("feather"))
+        {
+            Debug.Log("羽と衝突");
+            ChangeColor(speedUpColor);
+            GameManager.Instance.ChangeSpeed(_param.IncreasedSpeed);
         }
     }
 
-    private void Damaged()
+    private void ChangeColor(Color color)
     {
         foreach (var renderer in renderers)
         {
             foreach (var mat in renderer.materials)
             {
-                // 現在のGlobalColorから赤へ一瞬で変え、0.2秒で白(元)に戻す
-                mat.SetColor("_Color", damageColor);
+                // 現在のGlobalColorから指定色へ一瞬で変え、0.4秒で白(元)に戻す
+                mat.SetColor("_Color", color);
                 mat.DOColor(Color.white, "_Color", 0.4f);
             }
         }

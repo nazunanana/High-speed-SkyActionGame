@@ -38,4 +38,12 @@ public class PlayerParam : ScriptableObject
     // 水平方向の移動制限範囲
     [SerializeField] private float limitRange;
     public float LimitRange => limitRange;
+
+    // 上昇速度
+    [SerializeField] private float increasedSpeed;
+    public float IncreasedSpeed => increasedSpeed;
+
+    // 減少速度
+    [SerializeField] private float decreaseSpeed;
+    public float DecreaseSpeed => decreaseSpeed;
 }
