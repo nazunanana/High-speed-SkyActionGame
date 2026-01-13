@@ -15,3 +15,4 @@ MonoBehaviour:
   forwardSpeed: 1
   maxSpeed: 1.8
   minSpeed: 0.2
+  limitRangeX: 9.5

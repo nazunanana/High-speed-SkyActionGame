@@ -12,15 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9524397dcb42e16418c047c175ec407d, type: 3}
   m_Name: PlayerParam
   m_EditorClassIdentifier: 
-  rotAngleX: -45
+  directionX: -45
   directionY: 5
-  directionX: 155
   maxSpeedX: 220
   maxSpeedY: 20
   movLerpRate: 0.3
   rotLerpRate: 0.2
   maxRotAngleY: 20
-  limitRange: 9.5
   increasedSpeed: 0.4
   decreaseSpeed: -0.2
-  particleDuration: 2
+  colorDuration: 0.4
+  speedLineDuration: 2
+  damageColor: {r: 0.6037736, g: 0.14239934, b: 0.14239934, a: 0.79607844}
+  speedUpColor: {r: 0.039337788, g: 0.5635163, b: 0.735849, a: 0.7137255}

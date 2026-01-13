@@ -6,7 +6,7 @@ public class BoundaryGradation : MonoBehaviour
     [SerializeField] private float gradRange;
     [SerializeField] private Image leftImg;
     [SerializeField] private Image rightImg;
-    private PlayerMovement _player;
+    private PlayerManager _player;
     private float limit;
     private float threshold;
 
@@ -18,11 +18,11 @@ public class BoundaryGradation : MonoBehaviour
             Debug.LogError("プレイヤーオブジェクトが見当たりません。");
             return;
         }
-        _player = playerObj.GetComponent<PlayerMovement>();
+        _player = playerObj.GetComponent<PlayerManager>();
 
         leftImg.enabled = true;
         rightImg.enabled = true;
-        limit = _player.GetLimitRange();
+        limit = GameManager.Instance._param.LimitRangeX;
         threshold = limit - gradRange;
 
         // Volume volume = this.GetComponent<Volume>();

@@ -3,7 +3,7 @@ using UnityEngine;
 public class CameraMovement : MonoBehaviour
 {
     [SerializeField] private CameraParam _param;
-    private PlayerMovement _player;
+    private PlayerManager _player;
     private Vector3 plPos;
     private Vector3 plRot;
     private float camAngle;
@@ -11,15 +11,15 @@ public class CameraMovement : MonoBehaviour
     private float maxSpeed;
     private float diff;
     private float height;
-    public void Initialize(PlayerMovement playerMovement)
+    public void Initialize(PlayerManager playerController)
     {
-        _player = playerMovement;
+        _player = playerController;
         PositionInit();
     }
 
     void FixedUpdate()
     {
-        if (_player.IsLimit) // プレイヤーが壁に衝突している時
+        if (_player.GetIsLimit()) // プレイヤーが壁に衝突している時
         {
             _speed = 0;
             return;
@@ -86,7 +86,7 @@ public class CameraMovement : MonoBehaviour
         plPos = _player.GetPosition();
         plRot = _player.GetRotation();
         //_speed = Vector2.zero;
-        camAngle = _player.GetDirectionX() + (Mathf.Repeat(plRot.x + 180, 360) - 180) - 90;
+        camAngle = _param.Angle;
         height = _param.Height + plPos.y;
         transform.position = new Vector3(plPos.x, height, -1 * _param.Distance);
         _speed = 0;

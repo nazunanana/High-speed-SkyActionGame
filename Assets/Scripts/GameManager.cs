@@ -4,11 +4,11 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
-    [SerializeField] GameParam _param;
-    public GameObject playerObj;
-    public CameraMovement _camera;
+    [SerializeField] public GameParam _param;
+    [SerializeField] private GameObject playerObj;
+    [SerializeField] private CameraMovement _camera;
     //public GazeMovement _gaze;
-    private PlayerMovement _player;
+    private PlayerManager _player;
     public float Speed { get; private set; } // 前進スピード
 
     public void Awake()
@@ -33,7 +33,7 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
 
         // コンポーネントの初期化
-        _player = Instantiate(playerObj).GetComponent<PlayerMovement>();
+        _player = Instantiate(playerObj).GetComponent<PlayerManager>();
         _player.Initialize(_camera);
         //_gaze.Initialize(_player);
         _camera.Initialize(_player);
@@ -62,11 +62,4 @@ public class GameManager : MonoBehaviour
     {
         return Speed >= _param.MaxSpeed;
     }
-
-    // public void PositionInit()
-    // {
-    //     _player.PositionInit();
-    //     _gaze.PositionInit();
-    //     _camera.PositionInit();
-    // }
 }

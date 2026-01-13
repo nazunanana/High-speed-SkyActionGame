@@ -1616,10 +1616,14 @@ GameObject:
   - component: {fileID: 3941654644646120740}
   - component: {fileID: -2022923848487367921}
   - component: {fileID: 7847064168034703564}
-  - component: {fileID: -921343534541670363}
   - component: {fileID: 8552966569282179849}
   - component: {fileID: 3141256187582904039}
   - component: {fileID: 7724803486484814464}
+  - component: {fileID: 5594801988925165953}
+  - component: {fileID: 2058972766646219481}
+  - component: {fileID: 7979334291833150092}
+  - component: {fileID: 1392084143391798766}
+  - component: {fileID: 3184271391960889413}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -2130,22 +2134,6 @@ CapsuleCollider:
   m_Height: 1
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &-921343534541670363
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1939689998401467165}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a6de2634f604984882f286d286bd2ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _param: {fileID: 11400000, guid: d97d529eceb956e4f9ba8ec7007aded5, type: 2}
-  speedLine: {fileID: 3381399565793466575}
-  speedUpColor: {r: 0.5122423, g: 0.80910426, b: 0.9308176, a: 0.654902}
-  damageColor: {r: 0.5031446, g: 0.11550168, b: 0.17708974, a: 0.67058825}
 --- !u!114 &8552966569282179849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2213,6 +2201,72 @@ MonoBehaviour:
   - {fileID: 6195921737832608428}
   - {fileID: 6050601857586652828}
   _param: {fileID: 11400000, guid: f97bb2bab4ecdcd4fb5479c9d86658d2, type: 2}
+--- !u!114 &5594801988925165953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939689998401467165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 486e7d02b2e085a49a9f7c1e37052d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _param: {fileID: 11400000, guid: d97d529eceb956e4f9ba8ec7007aded5, type: 2}
+  _movement: {fileID: 2058972766646219481}
+  _rotation: {fileID: 7979334291833150092}
+  _visuals: {fileID: 1392084143391798766}
+  _collision: {fileID: 3184271391960889413}
+--- !u!114 &2058972766646219481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939689998401467165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a6de2634f604984882f286d286bd2ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7979334291833150092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939689998401467165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4efa45a467437b64eb6776597355df51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1392084143391798766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939689998401467165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5ec9032a7ea9b44fbae4390859d49a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _speedLine: {fileID: 3381399565793466575}
+--- !u!114 &3184271391960889413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939689998401467165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 706f68178443c1449b35550b259b3975, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1980652171751712983
 GameObject:
   m_ObjectHideFlags: 0
@@ -7892,7 +7946,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 60
+      scalar: 80
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -11830,7 +11884,7 @@ ParticleSystemRenderer:
   m_MaxParticleSize: 0.5
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
-  m_LengthScale: 12
+  m_LengthScale: 15
   m_SortingFudge: 0
   m_NormalDirection: 1
   m_ShadowBias: 0

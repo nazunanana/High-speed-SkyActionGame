@@ -11,6 +11,10 @@ public class CameraParam : ScriptableObject
     [SerializeField] private float height;
     public float Height => height;
 
+    // カメラ角度
+    [SerializeField] private float angle;
+    public float Angle => angle;
+
     // X軸方向の初期最大ずれ角度
     [SerializeField] private float maxAngleX;
     public float MaxAngleX => maxAngleX;

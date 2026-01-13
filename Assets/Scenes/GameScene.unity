@@ -127,11 +127,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -921343534541670363, guid: ba08deae472ff8b4bbe23844aa2d3e81,
-        type: 3}
-      propertyPath: speedLine
-      value: 
-      objectReference: {fileID: 1397791382}
     - target: {fileID: 1939689998401467165, guid: ba08deae472ff8b4bbe23844aa2d3e81,
         type: 3}
       propertyPath: m_Name
@@ -191,11 +186,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6901664160965375896, guid: ba08deae472ff8b4bbe23844aa2d3e81,
-        type: 3}
-      propertyPath: m_Name
-      value: SpeedLine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -340,7 +330,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &366652293
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1097,7 +1087,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &891658236
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1340,7 +1330,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1000550478
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1415,7 +1405,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1058834288
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1943,12 +1933,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _param: {fileID: 11400000, guid: 290897ce216502b4d8853a410b9a6f0d, type: 2}
---- !u!198 &1397791382 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 3381399565793466575, guid: ba08deae472ff8b4bbe23844aa2d3e81,
-    type: 3}
-  m_PrefabInstance: {fileID: 141257422}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1462455152
 GameObject:
   m_ObjectHideFlags: 0

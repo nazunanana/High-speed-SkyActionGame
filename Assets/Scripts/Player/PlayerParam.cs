@@ -4,16 +4,12 @@ using UnityEngine;
 public class PlayerParam : ScriptableObject
 {
     // アバタX軸回転
-    [SerializeField] private float rotAngleX;
-    public float RotAngleX => rotAngleX;
+    [SerializeField] private float directionX;
+    public float DirectionX => directionX;
 
     // アバタのY向き
     [SerializeField] private float directionY;
     public float DirectionY => directionY;
-
-    // アバタのX向き
-    [SerializeField] private float directionX;
-    public float DirectionX => directionX;
 
     // X軸方向の初期最大スピード
     [SerializeField] private float maxSpeedX;
@@ -35,10 +31,6 @@ public class PlayerParam : ScriptableObject
     [SerializeField] private float maxRotAngleY;
     public float MaxRotAngleY => maxRotAngleY;
 
-    // 水平方向の移動制限範囲
-    [SerializeField] private float limitRange;
-    public float LimitRange => limitRange;
-
     // 上昇速度
     [SerializeField] private float increasedSpeed;
     public float IncreasedSpeed => increasedSpeed;
@@ -47,7 +39,19 @@ public class PlayerParam : ScriptableObject
     [SerializeField] private float decreaseSpeed;
     public float DecreaseSpeed => decreaseSpeed;
 
+    // 色変更持続時間
+    [SerializeField] private float colorDuration;
+    public float ColorDuration => colorDuration;
+
     // パーティクル持続時間
-    [SerializeField] private float particleDuration;
-    public float ParticleDuration => particleDuration;
+    [SerializeField] private float speedLineDuration;
+    public float SpeedLineDuration => speedLineDuration;
+
+    // 被ダメ時の色
+    [SerializeField] private Color damageColor;
+    public Color DamageColor => damageColor;
+
+    // スピードアップ時の色
+    [SerializeField] private Color speedUpColor;
+    public Color SpeedUpColor => speedUpColor;
 }

@@ -14,4 +14,8 @@ public class GameParam : ScriptableObject
     // 最小スピード
     [SerializeField] private float minSpeed;
     public float MinSpeed => minSpeed;
+
+    // X方向の移動範囲
+    [SerializeField] private float limitRangeX;
+    public float LimitRangeX => limitRangeX;
 }
