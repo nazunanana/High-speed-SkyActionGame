@@ -92,7 +92,6 @@ public class CameraMovement : MonoBehaviour
         while(Mathf.Repeat(transform.eulerAngles.x + 180, 360) - 180 >_param.LookUpLimit)
         {
             lookUpAngle += -0.5f;
-            Debug.Log("angle : " + Mathf.Repeat(transform.eulerAngles.x + 180, 360));
             yield return null;
         }
 

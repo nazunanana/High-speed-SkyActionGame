@@ -11,17 +11,17 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: a4c891745ef88c64f8c2d942495d7845,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 500
+      value: 400
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a4c891745ef88c64f8c2d942495d7845,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 900
+      value: 800
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a4c891745ef88c64f8c2d942495d7845,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 500
+      value: 400
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a4c891745ef88c64f8c2d942495d7845,
         type: 3}
@@ -31,12 +31,12 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: a4c891745ef88c64f8c2d942495d7845,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -54
+      value: -48
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a4c891745ef88c64f8c2d942495d7845,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.37
+      value: 39.2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a4c891745ef88c64f8c2d942495d7845,
         type: 3}
@@ -144,7 +144,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.006
+  m_Radius: 0.0055
   m_Height: 0.04
   m_Direction: 1
   m_Center: {x: 0.000002910383, y: 0.06, z: -0.000004513189}

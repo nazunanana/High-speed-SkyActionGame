@@ -38,6 +38,8 @@ public class ColurnSpawner : MonoBehaviour
             float wait;
             if (GameManager.Instance.Speed > 1.0f)
                 wait = Random.Range(_param.MinInterval / GameManager.Instance.Speed, _param.MaxInterval / GameManager.Instance.Speed);
+            else if (GameManager.Instance.Speed < 0.6f)
+                wait = Random.Range(_param.MinInterval / 0.6f, _param.MaxInterval / 0.6f);
             else
                 wait = Random.Range(_param.MinInterval, _param.MaxInterval);
             yield return new WaitForSeconds(wait);

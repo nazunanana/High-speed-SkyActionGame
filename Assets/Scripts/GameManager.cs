@@ -1,5 +1,4 @@
 using System.Threading;
-using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 
 // ゲームシーン全体のマネージャー

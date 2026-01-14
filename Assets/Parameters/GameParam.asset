@@ -16,4 +16,4 @@ MonoBehaviour:
   maxSpeed: 2.2
   minSpeed: 0.2
   limitRangeX: 9.5
-  limitTime: 10
+  limitTime: 90
