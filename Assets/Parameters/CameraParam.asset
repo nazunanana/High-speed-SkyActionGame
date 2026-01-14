@@ -17,3 +17,4 @@ MonoBehaviour:
   angle: 20
   maxAngleX: 8
   decelerationRate: 0.8
+  lookUpLimit: -30

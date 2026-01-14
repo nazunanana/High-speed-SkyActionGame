@@ -1,4 +1,8 @@
 using UnityEngine;
+using System.Collections;
+using System;
+using UnityEngine.Scripting.APIUpdating;
+using UnityEngine.UIElements;
 
 public class CameraMovement : MonoBehaviour
 {
@@ -11,6 +15,7 @@ public class CameraMovement : MonoBehaviour
     private float maxSpeed;
     private float diff;
     private float height;
+    private float lookUpAngle;
     public void Initialize(PlayerManager playerController)
     {
         _player = playerController;
@@ -18,6 +23,12 @@ public class CameraMovement : MonoBehaviour
     }
 
     void FixedUpdate()
+    {
+        Move();
+        Rotate();
+    }
+
+    private void Move()
     {
         if (_player.GetIsLimit()) // プレイヤーが壁に衝突している時
         {
@@ -48,7 +59,7 @@ public class CameraMovement : MonoBehaviour
         }
 
         float plSpeedX = _player.GetPlSpeed().x;
-        if(plSpeedX * maxSpeed < 0) maxSpeed = 0; // プレイヤーが逆方向に進む時
+        if(plSpeedX * maxSpeed < 0 && Mathf.Abs(diff) < 0.1f) maxSpeed = 0; // プレイヤーが逆方向に進む時
         if (input != 0 && Mathf.Abs(plSpeedX) >= Mathf.Abs(maxSpeed))
         {
             maxSpeed = plSpeedX; // maxSpeed更新
@@ -58,17 +69,34 @@ public class CameraMovement : MonoBehaviour
             _speed = Mathf.Lerp(0, maxSpeed * _param.DecelerationRate, t);
         else
             _speed = Mathf.Lerp(0, maxSpeed, t);
-        //_speed.y = Mathf.Lerp(0, maxSpeed.y, EasingCul.EaseInOutSine(t.y));
 
         transform.position += new Vector3(_speed, 0, 0);
-        transform.rotation = Quaternion.Euler(camAngle, 0, 0f); // GetRotation()/2
 
-        // Debug.Log("diff : " + diff + ", maxDiff : " + maxDiff);
+        // Debug.Log("---------------------------------");
+        // Debug.Log("plSpeed : " + plSpeedX + ", maxSpeed : " + maxSpeed);
+        // Debug.Log("_speed : " + _speed + ", diff : " + diff + ", maxDiff : " + maxDiff);
     }
 
-    void LateUpdate()
+    private void Rotate()
     {
-        //transform.LookAt(_gaze.transform.position);
+        transform.rotation = Quaternion.Euler(camAngle + lookUpAngle, 0, 0f); // GetRotation()/2
+    }
+
+    internal void LookUp(Action onComplete)
+    {
+        StartCoroutine(LoopRotation(onComplete));
+    }
+
+    private IEnumerator LoopRotation(Action onComplete)
+    {
+        while(Mathf.Repeat(transform.eulerAngles.x + 180, 360) - 180 >_param.LookUpLimit)
+        {
+            lookUpAngle += -0.5f;
+            Debug.Log("angle : " + Mathf.Repeat(transform.eulerAngles.x + 180, 360));
+            yield return null;
+        }
+
+        onComplete?.Invoke();
     }
 
     public float GetCamSpeedX()
@@ -88,10 +116,11 @@ public class CameraMovement : MonoBehaviour
         //_speed = Vector2.zero;
         camAngle = _param.Angle;
         height = _param.Height + plPos.y;
-        transform.position = new Vector3(plPos.x, height, -1 * _param.Distance);
+        transform.position = new Vector3(0, height, -1 * _param.Distance);
         _speed = 0;
         maxSpeed = 0;
         diff = 0;
+        lookUpAngle = 0;
         //transform.LookAt(_gaze.transform.position);
         transform.rotation = Quaternion.Euler(camAngle, 0f, 0f);
     }

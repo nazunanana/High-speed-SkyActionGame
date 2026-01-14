@@ -22,4 +22,8 @@ public class CameraParam : ScriptableObject
     // イージングの最小割合
     [SerializeField] private float decelerationRate;
     public float DecelerationRate => decelerationRate;
+
+    // クリア時のカメラ回転の制限
+    [SerializeField] private float lookUpLimit;
+    public float LookUpLimit => lookUpLimit;
 }

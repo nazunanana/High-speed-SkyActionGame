@@ -33,6 +33,27 @@ public class PlayerManager : MonoBehaviour
         _collision.Initialize(_param);
     }
 
+    internal void Disabled()
+    {
+        _movement.enabled = false;
+        _rotation.enabled = false;
+        _visuals.enabled = false;
+        _collision.enabled = false;
+    }
+
+    internal void Enabled()
+    {
+        _movement.enabled = true;
+        _rotation.enabled = true;
+        _visuals.enabled = true;
+        _collision.enabled = true;
+    }
+
+    internal void Stop()
+    {
+        _rb.linearVelocity = Vector3.zero;
+    }
+
     // Getメソッド
     public Vector3 GetPosition() => _rb.position;
     public Vector3 GetRotation() => _rb.transform.eulerAngles;

@@ -18,4 +18,8 @@ public class GameParam : ScriptableObject
     // X方向の移動範囲
     [SerializeField] private float limitRangeX;
     public float LimitRangeX => limitRangeX;
+
+    // 制限時間
+    [SerializeField] private float limitTime;
+    public float LimitTime => limitTime;
 }

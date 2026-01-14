@@ -23,21 +23,29 @@ public class ColurnSpawner : MonoBehaviour
             // スタート時にプレハブを上限分生成しておく
             PoolManager.Instance.Preload(colurnPrefab, _param.MaxActive);
         }
+    }
 
+    internal void Enabled()
+    {
+        this.enabled = true;
         StartCoroutine(SpawnLoop());
     }
 
     IEnumerator SpawnLoop()
     {
-        while (true) // TODO: ゲーム中のみ実行されるようにする
+        while (GameManager.Instance.IsStart)
         {
-            float wait = Random.Range(_param.MinInterval, _param.MaxInterval);
+            float wait;
+            if (GameManager.Instance.Speed > 1.0f)
+                wait = Random.Range(_param.MinInterval / GameManager.Instance.Speed, _param.MaxInterval / GameManager.Instance.Speed);
+            else
+                wait = Random.Range(_param.MinInterval, _param.MaxInterval);
             yield return new WaitForSeconds(wait);
 
             while (activeList.Count >= _param.MaxActive) // すでに上限分アクティブになってる場合は待機
                 yield return null;
-
-            Spawn();
+            if(GameManager.Instance.IsStart)
+                Spawn();
         }
     }
 
@@ -90,5 +98,13 @@ public class ColurnSpawner : MonoBehaviour
     {
         PoolManager.Instance.Return(obj, colurnPrefab);
         activeList.Remove(obj);
+    }
+
+    internal void DespawnAll()
+    {
+        for(int i = activeList.Count - 1; i >= 0; i--)
+        {
+            Despawn(activeList[i]);
+        }
     }
 }

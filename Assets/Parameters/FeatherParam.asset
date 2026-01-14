@@ -17,7 +17,7 @@ MonoBehaviour:
   minInitPosY: -0.5
   maxInitPosY: 0.8
   exceptionRange: 1.5
-  initMaxSpeed: 0.2
+  initMaxSpeed: 0.4
   returnPosZ: -0.5
   minInterval: 6
   maxInterval: 12

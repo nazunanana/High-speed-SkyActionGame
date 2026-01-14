@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: GameParam
   m_EditorClassIdentifier: 
   forwardSpeed: 1
-  maxSpeed: 1.8
+  maxSpeed: 2.2
   minSpeed: 0.2
   limitRangeX: 9.5
+  limitTime: 10

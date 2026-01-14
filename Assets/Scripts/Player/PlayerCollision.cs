@@ -21,12 +21,14 @@ public class PlayerCollision : MonoBehaviour
         {
             _visuals.ChangeColor(_param.DamageColor);
             GameManager.Instance.ChangeSpeed(_param.DecreaseSpeed);
+            Debug.Log("SpeedDown  speed : " + GameManager.Instance.Speed);
         }
         if (other.gameObject.CompareTag("feather")) // 衝突したのが羽の場合
         {
             _visuals.ChangeColor(_param.SpeedUpColor);
             _visuals.PlaySpeedLine();
             GameManager.Instance.ChangeSpeed(_param.IncreasedSpeed);
+            Debug.Log("SpeedUp  speed : " + GameManager.Instance.Speed);
         }
     }
 }

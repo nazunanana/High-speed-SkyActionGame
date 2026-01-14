@@ -89,7 +89,7 @@
             "id": "fdb6a672-a6ef-4a23-bf0c-6bec6f6ca561",
             "actions": [
                 {
-                    "name": "New action",
+                    "name": "Confirm",
                     "type": "Button",
                     "id": "7dbca728-62ff-4560-9b50-ffe075ffbf03",
                     "expectedControlType": "",
@@ -102,11 +102,22 @@
                 {
                     "name": "",
                     "id": "02b78ac7-613e-4a19-920d-a82d4a70634e",
-                    "path": "",
+                    "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "New action",
+                    "action": "Confirm",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "181e8e3a-9708-4246-a976-e2a2df6c14bc",
+                    "path": "<Keyboard>/z",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Confirm",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

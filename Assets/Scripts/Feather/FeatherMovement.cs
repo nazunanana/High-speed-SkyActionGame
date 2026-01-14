@@ -33,7 +33,6 @@ public class FeatherMovement : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("スピードUP");
             ownerSpawner?.Despawn(gameObject);
         }
     }

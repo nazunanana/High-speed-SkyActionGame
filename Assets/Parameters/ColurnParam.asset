@@ -20,4 +20,4 @@ MonoBehaviour:
   returnPosZ: 2
   minInterval: 1
   maxInterval: 2.5
-  maxActive: 4
+  maxActive: 6

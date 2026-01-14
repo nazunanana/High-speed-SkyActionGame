@@ -36,7 +36,6 @@ public class ColurnMovement : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("スピードDOWN");
             ownerSpawner?.Despawn(gameObject);
         }
     }

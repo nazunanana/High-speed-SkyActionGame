@@ -27,13 +27,17 @@ public class FeatherSpawner : MonoBehaviour
         }
         _minInterval = _param.MinInterval;
         _maxInterval = _param.MaxInterval;
+    }
 
+    internal void Enabled()
+    {
+        this.enabled = true;
         StartCoroutine(SpawnLoop());
     }
 
     IEnumerator SpawnLoop()
     {
-        while (true) // TODO: ゲーム中のみ実行されるようにする
+        while (GameManager.Instance.IsStart)
         {
             if(GameManager.Instance.Speed > 1)
             {
@@ -51,7 +55,8 @@ public class FeatherSpawner : MonoBehaviour
             while (activeList.Count >= _param.MaxActive && !GameManager.Instance.IsMaxSpeed()) // すでに上限分アクティブになってる場合は待機
                 yield return null;
 
-            Spawn();
+            if(GameManager.Instance.IsStart)
+                Spawn();
         }
     }
 
@@ -105,5 +110,13 @@ public class FeatherSpawner : MonoBehaviour
     {
         PoolManager.Instance.Return(obj, featherPrefab);
         activeList.Remove(obj);
+    }
+
+    internal void DespawnAll()
+    {
+        for(int i = activeList.Count - 1; i >= 0; i--)
+        {
+            Despawn(activeList[i]);
+        }
     }
 }

@@ -24,26 +24,6 @@ public class BoundaryGradation : MonoBehaviour
         rightImg.enabled = true;
         limit = GameManager.Instance._param.LimitRangeX;
         threshold = limit - gradRange;
-
-        // Volume volume = this.GetComponent<Volume>();
-        // if (volume.profile.TryGet(out vig) && volume.profile.TryGet(out blo))
-        // {
-        //     if (vig == null)
-        //     {
-        //         Debug.LogError("vignetteが見当たりません。");
-        //         return;
-        //     }
-        //     if (blo == null)
-        //     {
-        //         Debug.LogError("bloomが見当たりません。");
-        //         return;
-        //     }
-        //     // 初期状態はオフに近い値にしておく
-        //     vig.intensity.overrideState = true;
-        //     blo.intensity.overrideState = true;
-        // }
-        // limit = 15;
-        // threshold = 12;
     }
 
     void Update()
@@ -72,6 +52,12 @@ public class BoundaryGradation : MonoBehaviour
         {
             SetAlpha(leftImg, 0);
         }
+    }
+
+    internal void Stop()
+    {
+        SetAlpha(rightImg, 0);
+        SetAlpha(leftImg, 0);
     }
 
         private void SetAlpha(Image img, float alpha)
