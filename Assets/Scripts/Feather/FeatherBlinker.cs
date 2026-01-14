@@ -21,7 +21,7 @@ public class FeatherBlinker : MonoBehaviour
         {
             if (renderer == null) continue;
             // 無限ループ
-            renderer.material.DOFade(0f, _param.BlinkDuration)
+            renderer.material.DOFade(0f, "_BaseColor", _param.BlinkDuration)
                 .SetLoops(-1, LoopType.Yoyo)
                 .SetEase(Ease.InOutQuad); // 滑らかな点滅にする
         }

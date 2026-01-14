@@ -30,8 +30,8 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         float targetSpeed;
-        float _maxSpeedX = _param.MaxSpeedX * Mathf.Max(1, GameManager.Instance.Speed * 0.8f);
-        float _maxSpeedY = _param.MaxSpeedY * Mathf.Max(1, GameManager.Instance.Speed * 0.8f);
+        float _maxSpeedX = _param.MaxSpeedX * Mathf.Max(1, GameManager.Instance.Speed * 0.5f + 0.5f);
+        float _maxSpeedY = _param.MaxSpeedY * Mathf.Max(1, GameManager.Instance.Speed * 0.5f + 0.5f);
         // X方向のスピード算出
         if (InputHandler.Instance.plMoveX == 0)
         {

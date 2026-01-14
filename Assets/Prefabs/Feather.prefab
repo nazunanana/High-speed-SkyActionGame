@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6505633037328516780}
   - component: {fileID: 2441217877747291846}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: FeatherGrow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 1213876199921736209}
   serializedVersion: 2
   m_LocalRotation: {x: 0.17364816, y: -0, z: -0, w: 0.9848078}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.02}
   m_LocalScale: {x: 0.11, y: 0.110000014, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -55,7 +55,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: 9ef38c6a350619a44abfa0d81c8d89ec, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -75,7 +75,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -2
+  m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: ce28da69ec9d2d044a288d791d1008b3, type: 3}
   m_Color: {r: 0.35635442, g: 0.8526341, b: 0.9685534, a: 0.6431373}
   m_FlipX: 0
@@ -97,7 +97,7 @@ GameObject:
   m_Component:
   - component: {fileID: 580299068377023803}
   - component: {fileID: 9061335954035864400}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: FeatherBace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184,7 +184,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3812124619516913411}
   - component: {fileID: 1291879198323738795}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: LightFrame_out
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -200,7 +200,7 @@ Transform:
   m_GameObject: {fileID: 4507785571160369693}
   serializedVersion: 2
   m_LocalRotation: {x: 0.17364816, y: -0, z: -0, w: 0.9848078}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.02}
   m_LocalScale: {x: 0.13, y: 0.13000001, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -249,7 +249,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -2
+  m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 4ac97a42426945349b0e1d54bd034b19, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -271,7 +271,7 @@ GameObject:
   m_Component:
   - component: {fileID: 515853176288460460}
   - component: {fileID: 8546613014908876669}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: FeatherColor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -287,7 +287,7 @@ Transform:
   m_GameObject: {fileID: 4878705664298584717}
   serializedVersion: 2
   m_LocalRotation: {x: 0.17364816, y: -0, z: -0, w: 0.9848078}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.01}
   m_LocalScale: {x: 0.099999994, y: 0.10000001, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -316,7 +316,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: 9ef38c6a350619a44abfa0d81c8d89ec, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -336,7 +336,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: a069d2087bf750546907dec31b3fe698, type: 3}
   m_Color: {r: 0.6905185, g: 0.7817559, b: 0.8679245, a: 1}
   m_FlipX: 0
@@ -358,7 +358,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1341013530596809664}
   - component: {fileID: 155748509868628896}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Frame_in
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -374,7 +374,7 @@ Transform:
   m_GameObject: {fileID: 6454835092242003369}
   serializedVersion: 2
   m_LocalRotation: {x: 0.17364816, y: -0, z: -0, w: 0.9848078}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.01}
   m_LocalScale: {x: 0.13, y: 0.13000001, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -403,7 +403,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: 9ef38c6a350619a44abfa0d81c8d89ec, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -423,7 +423,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: ada92507983e861489ac5fc5b6c9f7a7, type: 3}
   m_Color: {r: 0.6404414, g: 0.7646458, b: 0.7924528, a: 0.23921569}
   m_FlipX: 0
@@ -447,7 +447,7 @@ GameObject:
   - component: {fileID: 8363725129179866945}
   - component: {fileID: 5662566580238616308}
   - component: {fileID: 8849417855710082952}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Feather
   m_TagString: feather
   m_Icon: {fileID: 0}
