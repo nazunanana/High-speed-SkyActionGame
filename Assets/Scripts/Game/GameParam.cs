@@ -22,4 +22,24 @@ public class GameParam : ScriptableObject
     // 制限時間
     [SerializeField] private float limitTime;
     public float LimitTime => limitTime;
+
+    // 基準速度
+    [SerializeField] private float basisSpeed;
+    public float BasisSpeed => basisSpeed;
+
+    // 初期速度割合
+    [SerializeField] private float firstSpeedRate;
+    public float FirstSpeedRate => firstSpeedRate;
+
+    // 最終速度割合
+    [SerializeField] private float endSpeedRate;
+    public float EndSpeedRate => endSpeedRate;
+
+    // フェード時間
+    [SerializeField] private float fadeTime;
+    public float FadeTime => fadeTime;
+
+    // 最大スコア
+    [SerializeField] private float maxScore;
+    public float MaxScore => maxScore;
 }

@@ -24,7 +24,7 @@ public class FeatherMovement : MonoBehaviour
             ownerSpawner?.Despawn(gameObject);
             return;
         }
-        _speed = _param.InitMaxSpeed * GameManager.Instance.Speed;
+        _speed = _param.InitMaxSpeed * Mathf.Max(0.8f, GameManager.Instance.Speed);
         transform.Translate(0, 0, _speed * -1);
     }
 

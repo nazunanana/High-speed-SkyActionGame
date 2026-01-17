@@ -9,7 +9,7 @@ public class ColurnSpawner : MonoBehaviour
     [SerializeField] private ColurnParam _param;
     private float prevPosX;
 
-    List<GameObject> activeList = new List<GameObject>();
+    internal List<GameObject> activeList = new List<GameObject>();
 
     void Start()
     {
@@ -37,7 +37,7 @@ public class ColurnSpawner : MonoBehaviour
         {
             float wait;
             if (GameManager.Instance.Speed > 1.0f)
-                wait = Random.Range(_param.MinInterval / GameManager.Instance.Speed, _param.MaxInterval / GameManager.Instance.Speed);
+                wait = Random.Range(_param.MinInterval / GameManager.Instance.Speed / 1.2f, _param.MaxInterval / GameManager.Instance.Speed / 1.2f);
             else if (GameManager.Instance.Speed < 0.6f)
                 wait = Random.Range(_param.MinInterval / 0.6f, _param.MaxInterval / 0.6f);
             else

@@ -49,14 +49,8 @@ public class PlayerManager : MonoBehaviour
         _collision.enabled = true;
     }
 
-    internal void Stop()
-    {
-        _rb.linearVelocity = Vector3.zero;
-    }
-
     // Getメソッド
     public Vector3 GetPosition() => _rb.position;
     public Vector3 GetRotation() => _rb.transform.eulerAngles;
     public Vector2 GetPlSpeed() => _movement.GetPlSpeed();
-    public bool GetIsLimit() => _movement.GetIsLimit();
 }

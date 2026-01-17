@@ -1,21 +1,23 @@
-using System.Threading;
 using UnityEngine;
 
 // ゲームシーン全体のマネージャー
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
-    [SerializeField] private GameUIController _ui;
-    [SerializeField] public GameParam _param;
+    [SerializeField] internal GameUIController ui;
+    [SerializeField] internal GameParam param;
     [SerializeField] private GameObject playerObj;
     [SerializeField] private CameraMovement _camera;
     [SerializeField] private SkyBoxScroller _scroll;
     [SerializeField] private ColurnSpawner _colurn;
-    [SerializeField] private BoundaryGradation _gradation;
+    [SerializeField] private WallController _wall;
     [SerializeField] private FeatherSpawner _feather;
     private float _timer;
     private PlayerManager _player;
-    private bool isClear;
+    private bool isEnd;
+    private float _playerScore;
+    private float _enemyScore;
+    private float _enemySpeed;
     public bool IsStart { get; private set; }
     public float Speed { get; private set; } // 前進スピード
 
@@ -54,13 +56,13 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (InputHandler.Instance.IsConfirm && isClear)
+        if (InputHandler.Instance.IsConfirm && isEnd) // リトライ
         {
             PositionInit();
-            isClear = false;
+            isEnd = false;
             return;
         }
-        else if (InputHandler.Instance.IsConfirm && !IsStart)
+        else if (InputHandler.Instance.IsConfirm && !IsStart) // スタート
         {
             InputHandler.Instance.SetInGameInput();
             IsStart = true;
@@ -69,8 +71,6 @@ public class GameManager : MonoBehaviour
             _scroll.enabled = true;
             _colurn.Enabled();
             _feather.Enabled();
-            _gradation.enabled = true;
-            Debug.Log("Start!");
         }
         else if (!IsStart)
             return;
@@ -78,31 +78,65 @@ public class GameManager : MonoBehaviour
         /* スタート後の処理 */
         // カウントダウン
         _timer -= Time.deltaTime;
-        _ui.DisplayInGameUI(_timer);
-        // 時間が経ったらクリア
-        if (_timer < 0)
+        // 敵速度上昇
+        float t = 1 - (_timer / param.LimitTime);
+        _enemySpeed = Mathf.Lerp(param.FirstSpeedRate, param.EndSpeedRate, t);
+        // 飛距離計算
+        _playerScore += param.BasisSpeed * Speed;
+        _enemyScore += param.BasisSpeed * _enemySpeed;
+        // UI表示
+        ui.DisplayInGameUI(_timer, _playerScore, _enemyScore);
+        Debug.Log("pl : " + _playerScore + ", enemy : " + _enemyScore);
+
+        // 敵に追い付かれたらゲームオーバー
+        if(_playerScore < _enemyScore)
         {
-            _ui.DisplayInGameUI(0.0f);
+            ui.DisplayInGameUI(_timer, _playerScore, _enemyScore);
+            InputHandler.Instance.SetSelectInput();
             IsStart = false;
             // Updateを止める
             _colurn.enabled = false;
             _feather.enabled = false;
-            // 停止する
-            _player.Stop();
-            _gradation.Stop();
-            // 柱、羽根を消す
+            // 柱、羽根、壁を消す
             _colurn.DespawnAll();
             _feather.DespawnAll();
-            // プレイヤーを動かす
+            _wall.Stop();
 
             // カメラを動かす
-            _camera.LookUp(() =>
+            _camera.Overtake(param.FadeTime);
+            // フェードイン
+            ui.DisplayToOverUI(_timer, _playerScore, param.FadeTime/2, () =>
             {
                 _player.Disabled();
                 _camera.enabled = false;
-                _gradation.enabled = false;
                 _scroll.enabled = false;
-                Clear();
+                isEnd = true;
+            });
+        }
+
+        // 時間が経ったらクリア
+        if (_timer < 0)
+        {
+            ui.DisplayInGameUI(0.0f, _playerScore, _enemyScore);
+            InputHandler.Instance.SetSelectInput();
+            IsStart = false;
+            // Updateを止める
+            _colurn.enabled = false;
+            _feather.enabled = false;
+            // 柱、羽根、壁を消す
+            _colurn.DespawnAll();
+            _feather.DespawnAll();
+            _wall.Stop();
+
+            // カメラを動かす
+            _camera.GetAway(param.FadeTime/2, () =>
+            {
+                // Updateを止める
+                _player.Disabled();
+                _camera.enabled = false;
+                _scroll.enabled = false;
+                isEnd = true;
+                ui.DisplayClearUI(_playerScore);
             });
         }
     }
@@ -110,23 +144,14 @@ public class GameManager : MonoBehaviour
     // 前進スピード変更
     public void ChangeSpeed(float amount)
     {
-        if (amount < 0 && Speed > _param.MinSpeed || amount > 0 && !IsMaxSpeed())
+        if (amount < 0 && Speed > param.MinSpeed || amount > 0 && !IsMaxSpeed())
             Speed += amount;
-        Speed = Mathf.Min(_param.MaxSpeed, Speed);
-    }
-
-    // クリア
-    private void Clear()
-    {
-        Debug.Log("Clear");
-        isClear = true;
-        _ui.DisplayClearUI();
-        InputHandler.Instance.SetSelectInput();
+        Speed = Mathf.Max(param.MinSpeed, Speed);
     }
 
     public bool IsMaxSpeed()
     {
-        return Speed >= _param.MaxSpeed;
+        return Speed >= param.MaxSpeed;
     }
 
     private void PositionInit()
@@ -136,18 +161,22 @@ public class GameManager : MonoBehaviour
         _player.Initialize(_camera);
         _camera.Initialize(_player);
         _scroll.Initialize();
+        ui.Initialize();
 
         _player.Disabled();
         _camera.enabled = false;
         _scroll.enabled = false;
         _colurn.enabled = false;
         _feather.enabled = false;
-        _gradation.enabled = false;
+        _wall.Initialize();
 
-        Speed = _param.ForwardSpeed;
-        _timer = _param.LimitTime;
+        _playerScore = 0;
+        _enemyScore = 0;
+        _enemySpeed = param.FirstSpeedRate;
+        Speed = param.ForwardSpeed;
+        _timer = param.LimitTime;
         IsStart = false;
-        isClear = false;
-        _ui.DisplayStartUI();
+        isEnd = false;
+        ui.DisplayStartUI();
     }
 }

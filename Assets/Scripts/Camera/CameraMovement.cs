@@ -1,8 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System;
-using UnityEngine.Scripting.APIUpdating;
-using UnityEngine.UIElements;
+using DG.Tweening;
 
 public class CameraMovement : MonoBehaviour
 {
@@ -30,11 +29,11 @@ public class CameraMovement : MonoBehaviour
 
     private void Move()
     {
-        if (_player.GetIsLimit()) // プレイヤーが壁に衝突している時
-        {
-            _speed = 0;
-            return;
-        }
+        // if (_player.GetIsLimit()) // プレイヤーが壁に衝突している時
+        // {
+        //     _speed = 0;
+        //     return;
+        // }
 
         float input = InputHandler.Instance.plMoveX;
 
@@ -82,20 +81,22 @@ public class CameraMovement : MonoBehaviour
         transform.rotation = Quaternion.Euler(camAngle + lookUpAngle, 0, 0f); // GetRotation()/2
     }
 
-    internal void LookUp(Action onComplete)
+    internal void GetAway(float duration, Action onComplete)
     {
-        StartCoroutine(LoopRotation(onComplete));
+        // 目標とする角度（X軸以外は現在の値を維持）
+    Vector3 targetRotation = new Vector3(_param.LookUpLimit, transform.eulerAngles.y, transform.eulerAngles.z);
+
+    // DORotate: 回転させる
+    transform.DORotate(targetRotation, duration)
+        .SetEase(Ease.Linear)
+        .OnComplete(() => onComplete?.Invoke());
     }
 
-    private IEnumerator LoopRotation(Action onComplete)
+    internal void Overtake(float duration)
     {
-        while(Mathf.Repeat(transform.eulerAngles.x + 180, 360) - 180 >_param.LookUpLimit)
-        {
-            lookUpAngle += -0.5f;
-            yield return null;
-        }
-
-        onComplete?.Invoke();
+        Vector3 targetPosition = new Vector3(transform.position.x, transform.position.y, 1.5f);
+        transform.DOMove(targetPosition, duration)
+            .SetEase(Ease.Linear);
     }
 
     public float GetCamSpeedX()

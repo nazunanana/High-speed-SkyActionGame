@@ -1,6 +1,5 @@
 using UnityEngine;
-// using UnityEngine.InputSystem;
-// using UniVRM10;
+using DG.Tweening;
 
 // プレイヤーの移動を制御するスクリプト
 public class PlayerMovement : MonoBehaviour
@@ -8,9 +7,10 @@ public class PlayerMovement : MonoBehaviour
     private PlayerParam _param;
     private Rigidbody _rb;
     private Vector2 _speed; // X座標方向, Y座標方向の現在スピード
+    private Vector2 _plPos;
     private Vector2 _lastPos; // 前フレームのスピード
     private Vector2 _delta; // 前フレームと現フレームの差
-    private bool _isLimit; // 移動制限を受けているか
+    //private bool _isLimit; // 移動制限を受けているか
 
     // 初期化メソッド
     internal void Initialize(Rigidbody rigidbody, PlayerParam playerParam)
@@ -20,15 +20,21 @@ public class PlayerMovement : MonoBehaviour
         _param = playerParam;
 
         // 変数の初期化
-        _lastPos = Vector2.zero;
+        _plPos = Vector2.zero;
+        _lastPos = _plPos;
         _delta = Vector2.zero;
         _speed.x = 0.0f;
         _speed.y = 0.0f;
-        _isLimit = false;
+        //_isLimit = false;
     }
 
     void FixedUpdate()
     {
+        if (!GameManager.Instance.IsStart)
+        {
+            Stop();
+            return;
+        }
         float targetSpeed;
         float _maxSpeedX = _param.MaxSpeedX * Mathf.Max(1, GameManager.Instance.Speed * 0.5f + 0.5f);
         float _maxSpeedY = _param.MaxSpeedY * Mathf.Max(1, GameManager.Instance.Speed * 0.5f + 0.5f);
@@ -60,21 +66,31 @@ public class PlayerMovement : MonoBehaviour
         // 移動させる
         _rb.linearVelocity = force * Time.fixedDeltaTime;
         // 横の移動制限を超えないようにする
-        float limitRangeX = GameManager.Instance._param.LimitRangeX;
+        float limitRangeX = GameManager.Instance.param.LimitRangeX;
         if (Mathf.Abs(_rb.position.x) >= limitRangeX)
         {
             _rb.position = new Vector3(Mathf.Clamp(_rb.position.x, -limitRangeX, limitRangeX), _rb.position.y, _rb.position.z);
-            _isLimit = true;
+            //_isLimit = true;
         }
         else
-            _isLimit = false;
+            //_isLimit = false;
 
-        Vector2 plPos = _rb.position;
-        _delta = new Vector2(plPos.x - _lastPos.x, plPos.y - _lastPos.y);
-        _lastPos = plPos;
+            _plPos = _rb.position;
+        _delta = new Vector2(_plPos.x - _lastPos.x, _plPos.y - _lastPos.y);
+        _lastPos = _plPos;
+    }
+
+    internal void Stop()
+    {
+        _rb.linearVelocity = Vector3.zero;
+        _speed.x = 0;
+        _speed.y = 0;
+        Vector3 targetPosition = new Vector3(_rb.position.x, 0, 0);
+        _rb.transform.DOMove(targetPosition, GameManager.Instance.param.FadeTime)
+            .SetEase(Ease.Linear);
     }
 
     // Getメソッド
     public Vector2 GetPlSpeed() => _delta;
-    public bool GetIsLimit() => _isLimit;
+    //public bool GetIsLimit() => _isLimit;
 }

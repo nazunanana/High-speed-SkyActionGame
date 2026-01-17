@@ -17,3 +17,8 @@ MonoBehaviour:
   minSpeed: 0.2
   limitRangeX: 9.5
   limitTime: 90
+  basisSpeed: 0.3
+  firstSpeedRate: 0.2
+  endSpeedRate: 2
+  fadeTime: 2
+  maxScore: 2500

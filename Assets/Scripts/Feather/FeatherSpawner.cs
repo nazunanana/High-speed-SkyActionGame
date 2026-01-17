@@ -41,8 +41,8 @@ public class FeatherSpawner : MonoBehaviour
         {
             if(GameManager.Instance.Speed > 1)
             {
-                _minInterval *= GameManager.Instance.Speed;
-                _maxInterval *= GameManager.Instance.Speed;
+                _minInterval *= GameManager.Instance.Speed + 1.4f;
+                _maxInterval *= GameManager.Instance.Speed + 1.4f;
             }
             else
             {
