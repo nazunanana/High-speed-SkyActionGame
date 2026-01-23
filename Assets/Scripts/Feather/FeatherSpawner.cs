@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 
 // 羽（アイテム）を生成するスクリプト
 public class FeatherSpawner : MonoBehaviour
@@ -37,7 +38,7 @@ public class FeatherSpawner : MonoBehaviour
 
     IEnumerator SpawnLoop()
     {
-        while (GameManager.Instance.IsStart)
+        while (this.enabled)
         {
             if(GameManager.Instance.Speed > 1)
             {
@@ -55,7 +56,7 @@ public class FeatherSpawner : MonoBehaviour
             while (activeList.Count >= _param.MaxActive && !GameManager.Instance.IsMaxSpeed()) // すでに上限分アクティブになってる場合は待機
                 yield return null;
 
-            if(GameManager.Instance.IsStart)
+            if(this.enabled)
                 Spawn();
         }
     }

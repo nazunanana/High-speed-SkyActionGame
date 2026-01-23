@@ -10,6 +10,7 @@ public class InputHandler : MonoBehaviour
     public float plMoveX => _moveInput.x;
     public float plMoveY => _moveInput.y;
     public bool IsConfirm { get; private set; }
+    public bool IsBack { get; private set; }
 
     void Awake()
     {
@@ -33,6 +34,8 @@ public class InputHandler : MonoBehaviour
         _input.Player.Move.canceled += OnMove;
         // Confirmインプット
         _input.UI.Confirm.started += ctx => IsConfirm = true;
+        // Backインプット
+        _input.UI.Back.started += ctx => IsBack = true;
     }
 
     private void Disable()
@@ -74,7 +77,8 @@ public class InputHandler : MonoBehaviour
         Disable();
         EnableUIInput
         (
-            _input.UI.Confirm
+            _input.UI.Confirm,
+            _input.UI.Back
         );
     }
 
@@ -86,5 +90,6 @@ public class InputHandler : MonoBehaviour
     private void LateUpdate()
     {
         IsConfirm = false;
+        IsBack = false;
     }
 }

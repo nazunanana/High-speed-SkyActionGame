@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine.UI;
 using System;
 using DG.Tweening;
-using System.Diagnostics;
 using System.Collections;
 
 public class GameUIController : MonoBehaviour
@@ -17,8 +16,8 @@ public class GameUIController : MonoBehaviour
     [SerializeField] private Color _timerNormalColor;
     [SerializeField] private Color _timerLastColor;
 
-    /* スタートUI */
-    [SerializeField] private Image _start;
+    // /* スタートUI */
+    // [SerializeField] private Image _start;
 
     /* クリアUI */
     [SerializeField] private GameObject _clear;
@@ -30,6 +29,9 @@ public class GameUIController : MonoBehaviour
     [SerializeField] private GameObject _over;
     [SerializeField] private Image _overPanel;
     [SerializeField] private TextMeshProUGUI _overScoreText;
+
+    /* フェード */
+    [SerializeField] private Image _fadeImg;
 
     private Material plMat;
 
@@ -52,20 +54,29 @@ public class GameUIController : MonoBehaviour
         _enemyGauge.material.SetFloat("_FillAmount", 0);
         _inGameUI.SetActive(false);
         _clear.SetActive(false);
-        _start.enabled = false;
+        //_start.enabled = false;
         SetAlpha(_overPanel, 0);
         _overPanel.enabled = false;
         _over.SetActive(false);
+
+        Color c = _fadeImg.color;
+        c.a = 1;
+        _fadeImg.color = c;
+        _fadeImg.enabled = true;
     }
 
-    internal void DisplayStartUI()
+    internal void DisplayStartUI(Action onComplete)
     {
-        _start.enabled = true;
+        _fadeImg.DOFade(0f, 1.0f)
+            .OnComplete(() =>
+            {
+                onComplete?.Invoke();
+            });
     }
 
     internal void DisplayInGameUI(float timer, float plScore, float enScore)
     {
-        _start.enabled = false;
+        //_start.enabled = false;
         _inGameUI.SetActive(true);
         // テキスト
         if (timer < 5.0f)
@@ -119,7 +130,7 @@ public class GameUIController : MonoBehaviour
         _clearRankText.rectTransform.anchoredPosition = _rankTextPreset[rankIndex].PositionOffset; // 位置調整
         _clearRankText.text = _rankTextPreset[rankIndex].Rank;
         _clear.SetActive(true);
-        _start.enabled = false;
+        //_start.enabled = false;
     }
 
     internal void DisplayToOverUI(float timer, float plScore, float duration, Action onComplete)
@@ -172,11 +183,11 @@ public class GameUIController : MonoBehaviour
 
     private int GetRank(float plScore)
     {
-        if(plScore > 2500f)
+        if (plScore > 2500f)
             return 0;
-        else if(plScore > 2200f)
+        else if (plScore > 2200f)
             return 1;
-        else if(plScore > 1900f)
+        else if (plScore > 1900f)
             return 2;
         else
             return 3;

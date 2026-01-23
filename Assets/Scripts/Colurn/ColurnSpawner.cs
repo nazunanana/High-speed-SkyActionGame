@@ -33,7 +33,7 @@ public class ColurnSpawner : MonoBehaviour
 
     IEnumerator SpawnLoop()
     {
-        while (GameManager.Instance.IsStart)
+        while (this.enabled)
         {
             float wait;
             if (GameManager.Instance.Speed > 1.0f)
@@ -46,7 +46,7 @@ public class ColurnSpawner : MonoBehaviour
 
             while (activeList.Count >= _param.MaxActive) // すでに上限分アクティブになってる場合は待機
                 yield return null;
-            if(GameManager.Instance.IsStart)
+            if(this.enabled)
                 Spawn();
         }
     }
