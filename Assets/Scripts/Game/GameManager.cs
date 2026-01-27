@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using DG.Tweening;
 
 // ゲームシーン全体のマネージャー
 public class GameManager : MonoBehaviour
@@ -13,12 +14,16 @@ public class GameManager : MonoBehaviour
     [SerializeField] private ColurnSpawner _colurn;
     [SerializeField] private WallController _wall;
     [SerializeField] private FeatherSpawner _feather;
+    [SerializeField] private InGameAudio _se;
+    private AudioSource _audio;
     private float _timer;
     private PlayerManager _player;
     private bool isEnd;
     private float _playerScore;
     private float _enemyScore;
     private float _enemySpeed;
+    private bool _isFadeIn; // BGM
+    private bool _isFadeOut; // BGM
     public bool IsStart { get; private set; }
     public float Speed { get; private set; } // 前進スピード
 
@@ -43,6 +48,11 @@ public class GameManager : MonoBehaviour
         if (isExistObj != null) // 既に存在する場合は削除して生成しなおす
             Destroy(gameObject);
 
+        _audio = GetComponent<AudioSource>();
+        _audio.volume = 0;
+        _isFadeIn = false;
+        _isFadeOut = false;
+
         PositionInit();
         InputHandler.Instance.SetSelectInput();
     }
@@ -56,12 +66,15 @@ public class GameManager : MonoBehaviour
     {
         if (InputHandler.Instance.IsConfirm && isEnd) // クリア/ゲームオーバー画面 → タイトル
         {
-            SceneManager.LoadScene("TitleScene");
+            ui.DisplayToTitleUI(() =>
+            {
+                SceneManager.LoadScene("TitleScene");
+            });
             return;
         }
         else if (!IsStart && !isEnd) // スタート
         {
-            ui.DisplayStartUI(() =>
+            ui.DisplayStartUI(_se, () => 
             {
                 if (!IsStart)
                 {
@@ -78,6 +91,14 @@ public class GameManager : MonoBehaviour
         else if (!IsStart)
             return;
 
+        // BGMをフェードインさせる
+        if (!_isFadeIn)
+        {
+            _isFadeIn = true;
+            _audio.DOKill();
+            _audio.DOFade(endValue: 1f, duration: 1.0f);
+        }
+
         /* スタート後の処理 */
         // カウントダウン
         _timer -= Time.deltaTime;
@@ -88,13 +109,20 @@ public class GameManager : MonoBehaviour
         _playerScore += param.BasisSpeed * Speed;
         _enemyScore += param.BasisSpeed * _enemySpeed;
         // UI表示
-        ui.DisplayInGameUI(_timer, _playerScore, _enemyScore);
+        ui.DisplayInGameUI(_timer, _playerScore, _enemyScore, _se);
         //Debug.Log("pl : " + _playerScore + ", enemy : " + _enemyScore);
 
         // 敵に追い付かれたらゲームオーバー
         if (_playerScore < _enemyScore)
         {
-            ui.DisplayInGameUI(_timer, _playerScore, _enemyScore);
+            _se.OverSE();
+            if (!_isFadeOut)
+            {
+                _isFadeOut = true;
+                _audio.DOKill();
+                _audio.DOFade(endValue: 0f, duration: 2.0f);
+            }
+            ui.DisplayInGameUI(_timer, _playerScore, _enemyScore, _se);
             InputHandler.Instance.SetSelectInput();
             IsStart = false;
             isEnd = true;
@@ -120,7 +148,13 @@ public class GameManager : MonoBehaviour
         // 時間が経ったらクリア
         if (_timer < 0)
         {
-            ui.DisplayInGameUI(0.0f, _playerScore, _enemyScore);
+            if (!_isFadeOut)
+            {
+                _isFadeOut = true;
+                _audio.DOKill();
+                _audio.DOFade(endValue: 0f, duration: 2.0f);
+            }
+            ui.DisplayInGameUI(-1f, _playerScore, _enemyScore, _se);
             InputHandler.Instance.SetSelectInput();
             IsStart = false;
             isEnd = true;
@@ -135,6 +169,7 @@ public class GameManager : MonoBehaviour
             // カメラを動かす
             _camera.GetAway(param.FadeTime / 2, () =>
             {
+                _se.ClearSE();
                 // Updateを止める
                 _player.Disabled();
                 _camera.enabled = false;

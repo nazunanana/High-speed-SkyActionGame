@@ -27,7 +27,7 @@ public class SkyBoxScroller : MonoBehaviour
     {
         // オフセット計算
         offsetX += _camera.GetCamSpeedX() * _scrollSpeedX * GameManager.Instance.Speed;
-        offsetY += _scrollSpeedY * Time.deltaTime;
+        offsetY += _scrollSpeedY * Time.deltaTime * GameManager.Instance.Speed;
 
         // オフセットを更新
         skyboxMaterial.SetVector("_cloudOffset", new Vector4(offsetX, offsetY, 0, 0));

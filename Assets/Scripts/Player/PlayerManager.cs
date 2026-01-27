@@ -8,6 +8,7 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] private PlayerRotation _rotation;
     [SerializeField] private PlayerVisuals _visuals;
     [SerializeField] private PlayerCollision _collision;
+    [SerializeField] private PlayerSE _se;
     private CameraMovement _camera;
     private Rigidbody _rb;
     private Renderer[] _renderers;
@@ -31,6 +32,7 @@ public class PlayerManager : MonoBehaviour
         _rotation.Initialize(_rb, _param, _camera);
         _visuals.Initialize(_renderers, _param);
         _collision.Initialize(_param);
+        _se.Initialize();
     }
 
     internal void Disabled()
@@ -39,6 +41,7 @@ public class PlayerManager : MonoBehaviour
         _rotation.enabled = false;
         _visuals.enabled = false;
         _collision.enabled = false;
+        _se.enabled = false;
     }
 
     internal void Enabled()
@@ -47,10 +50,12 @@ public class PlayerManager : MonoBehaviour
         _rotation.enabled = true;
         _visuals.enabled = true;
         _collision.enabled = true;
+        _se.enabled = true;
     }
 
     // Getメソッド
     public Vector3 GetPosition() => _rb.position;
     public Vector3 GetRotation() => _rb.transform.eulerAngles;
     public Vector2 GetPlSpeed() => _movement.GetPlSpeed();
+    public bool GetIsLimit() => _movement.GetIsLimit();
 }

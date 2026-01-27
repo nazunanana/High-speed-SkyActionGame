@@ -10,7 +10,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 _plPos;
     private Vector2 _lastPos; // 前フレームのスピード
     private Vector2 _delta; // 前フレームと現フレームの差
-    //private bool _isLimit; // 移動制限を受けているか
+    private bool _isLimit; // 移動制限を受けているか
 
     // 初期化メソッド
     internal void Initialize(Rigidbody rigidbody, PlayerParam playerParam)
@@ -25,7 +25,7 @@ public class PlayerMovement : MonoBehaviour
         _delta = Vector2.zero;
         _speed.x = 0.0f;
         _speed.y = 0.0f;
-        //_isLimit = false;
+        _isLimit = false;
     }
 
     void FixedUpdate()
@@ -70,10 +70,10 @@ public class PlayerMovement : MonoBehaviour
         if (Mathf.Abs(_rb.position.x) >= limitRangeX)
         {
             _rb.position = new Vector3(Mathf.Clamp(_rb.position.x, -limitRangeX, limitRangeX), _rb.position.y, _rb.position.z);
-            //_isLimit = true;
+            _isLimit = true;
         }
         else
-            //_isLimit = false;
+            _isLimit = false;
 
             _plPos = _rb.position;
         _delta = new Vector2(_plPos.x - _lastPos.x, _plPos.y - _lastPos.y);
@@ -87,10 +87,11 @@ public class PlayerMovement : MonoBehaviour
         _speed.y = 0;
         Vector3 targetPosition = new Vector3(_rb.position.x, 0, 0);
         _rb.transform.DOMove(targetPosition, GameManager.Instance.param.FadeTime)
-            .SetEase(Ease.Linear);
+            .SetEase(Ease.Linear)
+            .OnComplete(() => _rb.transform.DOKill());
     }
 
     // Getメソッド
     public Vector2 GetPlSpeed() => _delta;
-    //public bool GetIsLimit() => _isLimit;
+    public bool GetIsLimit() => _isLimit;
 }

@@ -16,8 +16,9 @@ public class GameUIController : MonoBehaviour
     [SerializeField] private Color _timerNormalColor;
     [SerializeField] private Color _timerLastColor;
 
-    // /* スタートUI */
-    // [SerializeField] private Image _start;
+    /* スタートUI */
+    [SerializeField] private Image _startImg;
+    [SerializeField] private RectTransform _startTransform;
 
     /* クリアUI */
     [SerializeField] private GameObject _clear;
@@ -34,6 +35,9 @@ public class GameUIController : MonoBehaviour
     [SerializeField] private Image _fadeImg;
 
     private Material plMat;
+    private bool _isDisplayingStartUI;
+    private bool _isDenger;
+    private float lastTimer;
 
     void Awake()
     {
@@ -54,7 +58,6 @@ public class GameUIController : MonoBehaviour
         _enemyGauge.material.SetFloat("_FillAmount", 0);
         _inGameUI.SetActive(false);
         _clear.SetActive(false);
-        //_start.enabled = false;
         SetAlpha(_overPanel, 0);
         _overPanel.enabled = false;
         _over.SetActive(false);
@@ -63,27 +66,59 @@ public class GameUIController : MonoBehaviour
         c.a = 1;
         _fadeImg.color = c;
         _fadeImg.enabled = true;
+
+        c = _startImg.color;
+        c.a = 0;
+        _startImg.color = c;
+        _startTransform.localPosition = new Vector3(0, 0, 0);
+        _startImg.enabled = true;
+
+        _isDisplayingStartUI = false;
+        _isDenger = false;
+        lastTimer = 5f;
     }
 
-    internal void DisplayStartUI(Action onComplete)
+    internal void DisplayStartUI(InGameAudio se, Action onComplete)
     {
-        _fadeImg.DOFade(0f, 1.0f)
+        if (_isDisplayingStartUI) return;
+        _isDisplayingStartUI = true;
+
+        _inGameUI.SetActive(true);
+        _fadeImg.DOKill();
+        _startImg.DOKill();
+        _startTransform.DOKill();
+        Sequence seq = DOTween.Sequence();
+        seq.Append(_fadeImg.DOFade(0f, 1.0f))
+            .AppendCallback(() => se.StartSE())
+            .Append(_startImg.DOFade(1f, 0.5f))
+            .Join(_startTransform.DOLocalMove(new Vector3(0f, 20f, 0f), 0.5f))
+            .AppendInterval(0.5f)
+            .AppendCallback(() => _startTransform.DOKill())
+            .Append(_startImg.DOFade(0f, 0.5f))
             .OnComplete(() =>
             {
                 onComplete?.Invoke();
             });
     }
 
-    internal void DisplayInGameUI(float timer, float plScore, float enScore)
+    internal void DisplayInGameUI(float timer, float plScore, float enScore, InGameAudio se)
     {
-        //_start.enabled = false;
-        _inGameUI.SetActive(true);
+        _fadeImg.enabled = false;
+        _startImg.enabled = false;
+        //_inGameUI.SetActive(true);
         // テキスト
         if (timer < 5.0f)
+        {
+            if(Mathf.Floor(timer) < lastTimer && timer > 0)
+            {
+                se.CountSE();
+                lastTimer = Mathf.Floor(timer);
+            }
             _timerText.color = _timerLastColor;
+        }
         else
             _timerText.color = _timerNormalColor;
-        _timerText.text = Mathf.Floor(timer).ToString();
+        _timerText.text = Mathf.Floor(timer+1).ToString();
         _scoreText.text = String.Format("{0:#,0}", Mathf.Floor(plScore));
 
         // ゲージ進捗
@@ -96,8 +131,9 @@ public class GameUIController : MonoBehaviour
         {
             return;
         }
-        bool isDenger = plScore > 900f && Mathf.Abs(plScore - enScore) < 200f;
-        if (isDenger)
+        if(!_isDenger && plScore > 900f && Mathf.Abs(plScore - enScore) < 200f) se.DengerSE();
+        _isDenger = plScore > 900f && Mathf.Abs(plScore - enScore) < 200f;
+        if (_isDenger)
         {
             _playerGauge.material.SetFloat("_BlendIntensity", 0.7f);
             if (!DOTween.IsTweening("DengerEmission"))
@@ -144,9 +180,21 @@ public class GameUIController : MonoBehaviour
             .SetEase(Ease.Linear)
             .OnComplete(() =>
             {
+                _overPanel.DOKill();
                 _inGameUI.SetActive(false);
                 _overScoreText.text = String.Format("{0:#,0}", Mathf.Floor(plScore));
                 _over.SetActive(true);
+                onComplete?.Invoke();
+            });
+    }
+
+    internal void DisplayToTitleUI(Action onComplete)
+    {
+        _fadeImg.enabled = true;
+        _fadeImg.DOKill();
+        _fadeImg.DOFade(1f, 1.0f)
+            .OnComplete(() =>
+            {
                 onComplete?.Invoke();
             });
     }

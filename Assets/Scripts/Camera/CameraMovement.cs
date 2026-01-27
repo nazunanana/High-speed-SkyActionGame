@@ -29,11 +29,11 @@ public class CameraMovement : MonoBehaviour
 
     private void Move()
     {
-        // if (_player.GetIsLimit()) // プレイヤーが壁に衝突している時
-        // {
-        //     _speed = 0;
-        //     return;
-        // }
+        if (_player.GetIsLimit()) // プレイヤーが壁に衝突している時
+        {
+            _speed = 0;
+            return;
+        }
 
         float input = InputHandler.Instance.plMoveX;
 
@@ -86,17 +86,22 @@ public class CameraMovement : MonoBehaviour
         // 目標とする角度（X軸以外は現在の値を維持）
     Vector3 targetRotation = new Vector3(_param.LookUpLimit, transform.eulerAngles.y, transform.eulerAngles.z);
 
-    // DORotate: 回転させる
+    // 回転させる
     transform.DORotate(targetRotation, duration)
         .SetEase(Ease.Linear)
-        .OnComplete(() => onComplete?.Invoke());
+        .OnComplete(() => 
+        {
+            transform.DOKill();
+            onComplete?.Invoke();
+        });
     }
 
     internal void Overtake(float duration)
     {
         Vector3 targetPosition = new Vector3(transform.position.x, transform.position.y, 1.5f);
         transform.DOMove(targetPosition, duration)
-            .SetEase(Ease.Linear);
+            .SetEase(Ease.Linear)
+            .OnComplete(() => transform.DOKill());
     }
 
     public float GetCamSpeedX()
@@ -106,7 +111,7 @@ public class CameraMovement : MonoBehaviour
 
     public float GetRotation()
     {
-        return Mathf.Atan2(diff, _param.Distance) * Mathf.Rad2Deg * 1.4f;
+        return Mathf.Atan2(diff, _param.Distance) * Mathf.Rad2Deg * 1.8f;
     }
 
     private void PositionInit()
