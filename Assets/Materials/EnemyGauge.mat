@@ -101,7 +101,7 @@ Material:
     - _DstBlendAlpha: 0
     - _EmissionIntensity: 0
     - _EnvironmentReflections: 1
-    - _FillAmount: 0.010783892
+    - _FillAmount: 0.032364715
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0

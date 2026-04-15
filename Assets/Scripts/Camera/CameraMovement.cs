@@ -15,9 +15,9 @@ public class CameraMovement : MonoBehaviour
     private float diff;
     private float height;
     private float lookUpAngle;
-    public void Initialize(PlayerManager playerController)
+    public void Initialize(PlayerManager playerManager)
     {
-        _player = playerController;
+        _player = playerManager;
         PositionInit();
     }
 
