@@ -3,12 +3,12 @@ using UnityEngine.SceneManagement;
 using DG.Tweening;
 
 // ゲームシーン全体のマネージャー
-public class GameManager : MonoBehaviour
+public class GameManager : MonoBehaviour, IInGameDataProvider
 {
     public static GameManager Instance { get; private set; }
-    [SerializeField] internal GameUIController ui;
-    [SerializeField] internal GameParam param;
-    [SerializeField] private GameObject playerObj;
+    [SerializeField] private GameUIController _ui;
+    [SerializeField] internal GameParam _param;
+    [SerializeField] private GameObject _playerObj;
     [SerializeField] private CameraMovement _camera;
     [SerializeField] private SkyBoxScroller _scroll;
     [SerializeField] private ColurnSpawner _colurn;
@@ -24,8 +24,10 @@ public class GameManager : MonoBehaviour
     private float _enemySpeed;
     private bool _isFadeIn; // BGM
     private bool _isFadeOut; // BGM
-    public bool IsStart { get; private set; }
-    public float Speed { get; private set; } // 前進スピード
+    private bool _isStart; // ゲーム中かどうか
+    private float _speed; // 前進スピード
+    public bool IsStart => _isStart;
+    public float Speed => _speed;
 
     public void Awake()
     {
@@ -66,17 +68,17 @@ public class GameManager : MonoBehaviour
     {
         if (InputHandler.Instance.IsConfirm && isEnd) // クリア/ゲームオーバー画面 → タイトル
         {
-            ui.DisplayToTitleUI(() =>
+            _ui.DisplayToTitleUI(() =>
             {
                 SceneManager.LoadScene("TitleScene");
             });
             return;
         }
-        else if (!IsStart && !isEnd) // スタート
+        else if (!_isStart && !isEnd) // スタート
         {
-            ui.DisplayStartUI(_se, () => 
+            _ui.DisplayStartUI(_se, () => 
             {
-                if (!IsStart)
+                if (!_isStart)
                 {
                     InputHandler.Instance.SetInGameInput();
                     _player.Enabled();
@@ -84,11 +86,11 @@ public class GameManager : MonoBehaviour
                     _colurn.Enabled();
                     _feather.Enabled();
                 }
-                IsStart = true;
+                _isStart = true;
             });
             return;
         }
-        else if (!IsStart)
+        else if (!_isStart)
             return;
 
         // BGMをフェードインさせる
@@ -103,13 +105,13 @@ public class GameManager : MonoBehaviour
         // カウントダウン
         _timer -= Time.deltaTime;
         // 敵速度上昇
-        float t = 1 - (_timer / param.LimitTime);
-        _enemySpeed = Mathf.Lerp(param.FirstSpeedRate, param.EndSpeedRate, t);
+        float t = 1 - (_timer / _param.LimitTime);
+        _enemySpeed = Mathf.Lerp(_param.FirstSpeedRate, _param.EndSpeedRate, t);
         // 飛距離計算
-        _playerScore += param.BasisSpeed * Speed;
-        _enemyScore += param.BasisSpeed * _enemySpeed;
+        _playerScore += _param.BasisSpeed * _speed;
+        _enemyScore += _param.BasisSpeed * _enemySpeed;
         // UI表示
-        ui.DisplayInGameUI(_timer, _playerScore, _enemyScore, _se);
+        _ui.DisplayInGameUI(_timer, _playerScore, _enemyScore, _se);
         //Debug.Log("pl : " + _playerScore + ", enemy : " + _enemyScore);
 
         // 敵に追い付かれたらゲームオーバー
@@ -122,9 +124,9 @@ public class GameManager : MonoBehaviour
                 _audio.DOKill();
                 _audio.DOFade(endValue: 0f, duration: 2.0f);
             }
-            ui.DisplayInGameUI(_timer, _playerScore, _enemyScore, _se);
+            _ui.DisplayInGameUI(_timer, _playerScore, _enemyScore, _se);
             InputHandler.Instance.SetSelectInput();
-            IsStart = false;
+            _isStart = false;
             isEnd = true;
             // Updateを止める
             _colurn.enabled = false;
@@ -135,9 +137,9 @@ public class GameManager : MonoBehaviour
             _wall.Stop();
 
             // カメラを動かす
-            _camera.Overtake(param.FadeTime);
+            _camera.Overtake(_param.FadeTime);
             // フェードイン
-            ui.DisplayToOverUI(_timer, _playerScore, param.FadeTime / 2, () =>
+            _ui.DisplayToOverUI(_timer, _playerScore, _param.FadeTime / 2, () =>
             {
                 _player.Disabled();
                 _camera.enabled = false;
@@ -154,9 +156,9 @@ public class GameManager : MonoBehaviour
                 _audio.DOKill();
                 _audio.DOFade(endValue: 0f, duration: 2.0f);
             }
-            ui.DisplayInGameUI(-1f, _playerScore, _enemyScore, _se);
+            _ui.DisplayInGameUI(-1f, _playerScore, _enemyScore, _se);
             InputHandler.Instance.SetSelectInput();
-            IsStart = false;
+            _isStart = false;
             isEnd = true;
             // Updateを止める
             _colurn.enabled = false;
@@ -167,14 +169,14 @@ public class GameManager : MonoBehaviour
             _wall.Stop();
 
             // カメラを動かす
-            _camera.GetAway(param.FadeTime / 2, () =>
+            _camera.GetAway(_param.FadeTime / 2, () =>
             {
                 _se.ClearSE();
                 // Updateを止める
                 _player.Disabled();
                 _camera.enabled = false;
                 _scroll.enabled = false;
-                ui.DisplayClearUI(_playerScore);
+                _ui.DisplayClearUI(_playerScore);
             });
         }
     }
@@ -182,25 +184,41 @@ public class GameManager : MonoBehaviour
     // 前進スピード変更
     public void ChangeSpeed(float amount)
     {
-        if (amount < 0 && Speed > param.MinSpeed || amount > 0 && !IsMaxSpeed())
-            Speed += amount;
-        Speed = Mathf.Max(param.MinSpeed, Speed);
+        if (amount < 0 && _speed > _param.MinSpeed || amount > 0 && !IsMaxSpeed())
+            _speed += amount;
+        _speed = Mathf.Max(_param.MinSpeed, _speed);
     }
 
     public bool IsMaxSpeed()
     {
-        return Speed >= param.MaxSpeed;
+        return _speed >= _param.MaxSpeed;
+    }
+
+    // ダメージを受けた時の処理
+    private void PlayerDamage()
+    {
+        ChangeSpeed(_param.DecreaseSpeed);
+        _ui.Damage();
+    }
+
+    // スピードアップしたときの処理
+    private void PlayerSpeedUp()
+    {
+        ChangeSpeed(_param.IncreasedSpeed);
+        _ui.SpeedUp();
     }
 
     private void PositionInit()
     {
         // コンポーネントの初期化
-        ui.Initialize();
-        if (_player == null) _player = Instantiate(playerObj).GetComponent<PlayerManager>();
-        _player.Initialize(_camera);
+        _ui.Initialize();
+        if (_player == null) _player = Instantiate(_playerObj).GetComponent<PlayerManager>();
+        _player.Initialize(this, _camera);
         _camera.Initialize(_player);
         _scroll.Initialize();
 
+        _player.OnDamage += PlayerDamage;
+        _player.OnSpeedUp += PlayerSpeedUp;
         _player.Disabled();
         _camera.enabled = false;
         _scroll.enabled = true;
@@ -210,11 +228,11 @@ public class GameManager : MonoBehaviour
 
         _playerScore = 0;
         _enemyScore = 0;
-        _enemySpeed = param.FirstSpeedRate;
-        Speed = param.ForwardSpeed;
-        _timer = param.LimitTime;
-        IsStart = false;
+        _enemySpeed = _param.FirstSpeedRate;
+        _speed = _param.ForwardSpeed;
+        _timer = _param.LimitTime;
+        _isStart = false;
         isEnd = false;
-        //ui.DisplayStartUI();
+        //_ui.DisplayStart_ui();
     }
 }

@@ -31,14 +31,6 @@ public class PlayerParam : ScriptableObject
     [SerializeField] private float maxRotAngleY;
     public float MaxRotAngleY => maxRotAngleY;
 
-    // 上昇速度
-    [SerializeField] private float increasedSpeed;
-    public float IncreasedSpeed => increasedSpeed;
-
-    // 減少速度
-    [SerializeField] private float decreaseSpeed;
-    public float DecreaseSpeed => decreaseSpeed;
-
     // 色変更持続時間
     [SerializeField] private float colorDuration;
     public float ColorDuration => colorDuration;

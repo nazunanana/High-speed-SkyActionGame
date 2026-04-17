@@ -5,6 +5,7 @@ using DG.Tweening;
 public class PlayerMovement : MonoBehaviour
 {
     private PlayerParam _param;
+    private IInGameDataProvider _gameData;
     private Rigidbody _rb;
     private Vector2 _speed; // X座標方向, Y座標方向の現在スピード
     private Vector2 _plPos;
@@ -13,9 +14,10 @@ public class PlayerMovement : MonoBehaviour
     private bool _isLimit; // 移動制限を受けているか
 
     // 初期化メソッド
-    internal void Initialize(Rigidbody rigidbody, PlayerParam playerParam)
+    internal void Initialize(IInGameDataProvider gameDataProvider, Rigidbody rigidbody, PlayerParam playerParam)
     {
         // コンポーネント取得
+        _gameData = gameDataProvider;
         _rb = rigidbody;
         _param = playerParam;
 
@@ -30,14 +32,14 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (!GameManager.Instance.IsStart)
+        if (!_gameData.IsStart)
         {
             Stop();
             return;
         }
         float targetSpeed;
-        float _maxSpeedX = _param.MaxSpeedX * Mathf.Max(1, GameManager.Instance.Speed * 0.5f + 0.5f);
-        float _maxSpeedY = _param.MaxSpeedY * Mathf.Max(1, GameManager.Instance.Speed * 0.5f + 0.5f);
+        float _maxSpeedX = _param.MaxSpeedX * Mathf.Max(1, _gameData.Speed * 0.5f + 0.5f);
+        float _maxSpeedY = _param.MaxSpeedY * Mathf.Max(1, _gameData.Speed * 0.5f + 0.5f);
         // X方向のスピード算出
         if (InputHandler.Instance.plMoveX == 0)
         {
@@ -66,7 +68,7 @@ public class PlayerMovement : MonoBehaviour
         // 移動させる
         _rb.linearVelocity = force * Time.fixedDeltaTime;
         // 横の移動制限を超えないようにする
-        float limitRangeX = GameManager.Instance.param.LimitRangeX;
+        float limitRangeX = GameManager.Instance._param.LimitRangeX;
         if (Mathf.Abs(_rb.position.x) >= limitRangeX)
         {
             _rb.position = new Vector3(Mathf.Clamp(_rb.position.x, -limitRangeX, limitRangeX), _rb.position.y, _rb.position.z);
@@ -86,7 +88,7 @@ public class PlayerMovement : MonoBehaviour
         _speed.x = 0;
         _speed.y = 0;
         Vector3 targetPosition = new Vector3(_rb.position.x, 0, 0);
-        _rb.transform.DOMove(targetPosition, GameManager.Instance.param.FadeTime)
+        _rb.transform.DOMove(targetPosition, GameManager.Instance._param.FadeTime)
             .SetEase(Ease.Linear)
             .OnComplete(() => _rb.transform.DOKill());
     }

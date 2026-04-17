@@ -1,7 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class ColurnMovement : MonoBehaviour
+public class ColurnMovement : MonoBehaviour, ICollisionEffect
 {
     //Rigidbody _rb;
     [SerializeField] private ColurnParam _param;
@@ -38,5 +38,11 @@ public class ColurnMovement : MonoBehaviour
         {
             ownerSpawner?.Despawn(gameObject);
         }
+    }
+
+    // 障害物の種類
+    public ObjectType GetObjectType()
+    {
+        return ObjectType.Damage;
     }
 }

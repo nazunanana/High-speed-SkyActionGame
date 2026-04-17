@@ -27,6 +27,14 @@ public class GameParam : ScriptableObject
     [SerializeField] private float basisSpeed;
     public float BasisSpeed => basisSpeed;
 
+    // 上昇速度
+    [SerializeField] private float increasedSpeed;
+    public float IncreasedSpeed => increasedSpeed;
+
+    // 減少速度
+    [SerializeField] private float decreaseSpeed;
+    public float DecreaseSpeed => decreaseSpeed;
+
     // 初期速度割合
     [SerializeField] private float firstSpeedRate;
     public float FirstSpeedRate => firstSpeedRate;

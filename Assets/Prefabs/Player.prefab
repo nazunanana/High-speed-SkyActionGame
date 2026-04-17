@@ -2283,7 +2283,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _featherSE: {fileID: 8300000, guid: 3b94017f33f649b4db4ffba7c2079d54, type: 3}
-  _colurnSE: {fileID: 8300000, guid: 176a784d9a9436147b5e46f39aea66e5, type: 3}
+  _damageSE: {fileID: 8300000, guid: 176a784d9a9436147b5e46f39aea66e5, type: 3}
   _speedUpSE: {fileID: 8300000, guid: 09912165cf1a6e14f9293d87eef6bcab, type: 3}
 --- !u!82 &8195937951976591235
 AudioSource:

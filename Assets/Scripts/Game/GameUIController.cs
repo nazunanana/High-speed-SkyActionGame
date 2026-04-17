@@ -122,7 +122,7 @@ public class GameUIController : MonoBehaviour
         _scoreText.text = String.Format("{0:#,0}", Mathf.Floor(plScore));
 
         // ゲージ進捗
-        float maxScore = GameManager.Instance.param.MaxScore;
+        float maxScore = GameManager.Instance._param.MaxScore;
         plMat.SetFloat("_FillAmount", Mathf.Clamp01(plScore / maxScore));
         _enemyGauge.material.SetFloat("_FillAmount", Mathf.Clamp01(enScore / maxScore));
 

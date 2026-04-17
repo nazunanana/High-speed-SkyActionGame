@@ -2,7 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class InputHandler : MonoBehaviour
+public class InputHandler : MonoBehaviour, IInputDataProvider
 {
     public static InputHandler Instance { get; private set; }
     private InputSystem _input;

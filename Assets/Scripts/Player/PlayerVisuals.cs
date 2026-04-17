@@ -5,15 +5,20 @@ using DG.Tweening;
 public class PlayerVisuals : MonoBehaviour
 {
     [SerializeField] private ParticleSystem _speedLine;
+    private PlayerManager _manager;
     private Renderer[] _renderers;
     private PlayerParam _param;
 
-    internal void Initialize(Renderer[] renderers, PlayerParam playerParam)
+    internal void Initialize(Renderer[] renderers, PlayerParam playerParam, PlayerManager manager)
     {
         // コンポーネント取得
+        _manager = manager;
         _renderers = renderers;
         _param = playerParam;
         _speedLine.Stop();
+
+        _manager.OnDamage += ApplyDamage;
+        _manager.OnSpeedUp += ApplySpeedUp;
     }
 
     // 指定した秒数だけ色を変更する
@@ -35,5 +40,18 @@ public class PlayerVisuals : MonoBehaviour
     {
         _speedLine.Play();
         DOVirtual.DelayedCall(_param.SpeedLineDuration, () => _speedLine.Stop());
+    }
+
+    // ダメージを受けた時の処理
+    private void ApplyDamage()
+    {
+        ChangeColor(_param.DamageColor);
+    }
+
+    // スピードアップする時の処理
+    private void ApplySpeedUp()
+    {
+        ChangeColor(_param.SpeedUpColor);
+        PlaySpeedLine();
     }
 }

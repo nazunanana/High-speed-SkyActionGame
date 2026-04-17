@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class FeatherMovement : MonoBehaviour
+public class FeatherMovement : MonoBehaviour, ICollisionEffect
 {
     [SerializeField] private FeatherParam _param;
     [System.NonSerialized] public FeatherSpawner ownerSpawner;
@@ -35,5 +35,11 @@ public class FeatherMovement : MonoBehaviour
         {
             ownerSpawner?.Despawn(gameObject);
         }
+    }
+
+    // 障害物の種類
+    public ObjectType GetObjectType()
+    {
+        return ObjectType.SpeedUp;
     }
 }

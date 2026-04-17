@@ -8,7 +8,7 @@ public class PlayerCollision : MonoBehaviour
     private PlayerVisuals _visuals;
     private PlayerSE _se;
     private float noDamageTimer; // 加速時の無敵時間
-    //public event Action OnCollitionWall;
+    public event Action<ObjectType> OnObstacle;
 
     // 初期化メソッド
     internal void Initialize(PlayerParam playerParam)
@@ -22,36 +22,18 @@ public class PlayerCollision : MonoBehaviour
 
     void Update()
     {
-        if(noDamageTimer > 0)
+        if (noDamageTimer > 0)
         {
             noDamageTimer -= Time.deltaTime;
-            if(noDamageTimer <= 0) noDamageTimer = 0;
+            if (noDamageTimer <= 0) noDamageTimer = 0;
         }
     }
 
-    // 衝突検知
-    void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider collider)
     {
-        if (other.CompareTag("column") && noDamageTimer <= 0) // 衝突したのが柱の場合
+        if (collider.gameObject.TryGetComponent<ICollisionEffect>(out var obj))
         {
-            _se.ColurnSE();
-            _visuals.ChangeColor(_param.DamageColor);
-            GameManager.Instance.ChangeSpeed(_param.DecreaseSpeed);
-            GameManager.Instance.ui.Damage();
+            OnObstacle?.Invoke(obj.GetObjectType());
         }
-        if (other.CompareTag("feather")) // 衝突したのが羽の場合
-        {
-            noDamageTimer = 0.3f;
-            _se.FeatherSE();
-            _se.SpeedUpSE();
-            _visuals.PlaySpeedLine();
-            _visuals.ChangeColor(_param.SpeedUpColor);
-            GameManager.Instance.ChangeSpeed(_param.IncreasedSpeed);
-            GameManager.Instance.ui.SpeedUp();
-        }
-        // if(other.gameObject.CompareTag("Wall"))
-        // {
-        //     OnCollitionWall?.Invoke();
-        // }
     }
 }

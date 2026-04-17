@@ -18,6 +18,8 @@ MonoBehaviour:
   limitRangeX: 9.5
   limitTime: 90
   basisSpeed: 0.3
+  increasedSpeed: 0.4
+  decreaseSpeed: -0.2
   firstSpeedRate: 0.2
   endSpeedRate: 2
   fadeTime: 2
