@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9524397dcb42e16418c047c175ec407d, type: 3}
+  m_Name: PlayerParam
+  m_EditorClassIdentifier: 
+  directionX: -45
+  directionY: 0
+  maxSpeedX: 240
+  maxSpeedY: 20
+  movLerpRate: 0.3
+  rotLerpRate: 0.2
+  maxRotAngleY: 20
+  colorDuration: 0.4
+  speedLineDuration: 2
+  damageColor: {r: 0.6037736, g: 0.14239934, b: 0.14239934, a: 0.79607844}
+  speedUpColor: {r: 0.039337788, g: 0.5635163, b: 0.735849, a: 0.7137255}

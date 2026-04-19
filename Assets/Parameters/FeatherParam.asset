@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d58bda6795f74b64c992d9b071cd614e, type: 3}
+  m_Name: FeatherParam
+  m_EditorClassIdentifier: 
+  initPosZ: 100
+  initPosXRange: 9
+  minInitPosY: -0.5
+  maxInitPosY: 0.8
+  exceptionRange: 1.5
+  initMaxSpeed: 0.4
+  returnPosZ: -0.5
+  minInterval: 5
+  maxInterval: 10
+  maxActive: 4
+  blinkColor: {r: 0.59074, g: 0.6949265, b: 0.7484276, a: 1}
+  blinkDuration: 0.5
