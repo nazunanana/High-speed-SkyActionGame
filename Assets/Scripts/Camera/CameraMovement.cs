@@ -121,7 +121,6 @@ public class CameraMovement : MonoBehaviour
         //_speed = Vector2.zero;
         camAngle = _param.Angle;
         height = _param.Height + plPos.y;
-        Debug.Log(height);
         transform.position = new Vector3(0, height, -1 * _param.Distance);
         _speed = 0;
         maxSpeed = 0;

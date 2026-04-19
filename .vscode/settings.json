@@ -51,5 +51,9 @@
         "temp/": true,
         "Temp/": true
     },
+<<<<<<< HEAD
     "dotnet.defaultSolution": "High-speed-SkyActionGame-main.slnx"
+=======
+    "dotnet.defaultSolution": "High-speed SkyActionGame.sln"
+>>>>>>> a1afba90be3d92b4485ec88a5c3ec7483731f178
 }

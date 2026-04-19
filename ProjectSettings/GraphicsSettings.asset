@@ -62,8 +62,11 @@ GraphicsSettings:
   m_RenderPipelineGlobalSettingsMap:
     UnityEngine.Rendering.Universal.UniversalRenderPipeline: {fileID: 11400000, guid: 18dc0cd2c080841dea60987a38ce93fa,
       type: 2}
+<<<<<<< HEAD
   m_ShaderBuildSettings:
     keywordDeclarationOverrides: []
+=======
+>>>>>>> a1afba90be3d92b4485ec88a5c3ec7483731f178
   m_LightsUseLinearIntensity: 1
   m_LightsUseColorTemperature: 1
   m_LogWhenShaderIsCompiled: 0

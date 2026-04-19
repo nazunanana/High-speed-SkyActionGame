@@ -81,9 +81,12 @@ MonoBehaviour:
   highQualityFiltering:
     m_OverrideState: 1
     m_Value: 0
+<<<<<<< HEAD
   filter:
     m_OverrideState: 1
     m_Value: 0
+=======
+>>>>>>> a1afba90be3d92b4485ec88a5c3ec7483731f178
   downscale:
     m_OverrideState: 1
     m_Value: 0

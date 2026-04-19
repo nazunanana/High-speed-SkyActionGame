@@ -135,7 +135,11 @@ Material:
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _bottomColor: {r: 0.92156863, g: 0.9538877, b: 1, a: 1}
     - _cloudColor: {r: 1, g: 0.9289959, b: 0.60784316, a: 1}
+<<<<<<< HEAD
     - _cloudOffset: {r: 0, g: 25.778639, b: 0, a: 0}
+=======
+    - _cloudOffset: {r: 0, g: 17.951921, b: 0, a: 0}
+>>>>>>> a1afba90be3d92b4485ec88a5c3ec7483731f178
     - _cloudShadowColor: {r: 0.38993704, g: 0.33381367, b: 0.096871085, a: 1}
     - _cloudTiling: {r: 1, g: 1, b: 0, a: 0}
     - _cloudTilling: {r: 0, g: 0, b: 0, a: 0}
@@ -146,7 +150,11 @@ Material:
     - _sunPosition: {r: 0, g: 0.1, b: 1, a: 0}
     - _topColor: {r: 0.05148118, g: 0.65795517, b: 0.8616352, a: 1}
     - _underCloudColor: {r: 0.6855345, g: 0.6379417, b: 0.59714794, a: 1}
+<<<<<<< HEAD
     - _underCloudOffset: {r: -0, g: -25.778639, b: 0, a: 0}
+=======
+    - _underCloudOffset: {r: -0, g: -17.951921, b: 0, a: 0}
+>>>>>>> a1afba90be3d92b4485ec88a5c3ec7483731f178
     - _underCloudShadowColor: {r: 0.36477977, g: 0.2244954, b: 0.024089178, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
@@ -162,4 +170,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+<<<<<<< HEAD
   version: 10
+=======
+  version: 9
+>>>>>>> a1afba90be3d92b4485ec88a5c3ec7483731f178

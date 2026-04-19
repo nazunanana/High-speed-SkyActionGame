@@ -12,5 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 247994e1f5a72c2419c26a37e9334c01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+<<<<<<< HEAD
   m_LastMaterialVersion: 10
   m_ProjectSettingFolderPath: URPDefaultResources
+=======
+  m_LastMaterialVersion: 9
+>>>>>>> a1afba90be3d92b4485ec88a5c3ec7483731f178

@@ -114,7 +114,11 @@ Material:
     - _DstBlendAlpha: 0
     - _EmissionIntensity: 0
     - _EnvironmentReflections: 1
+<<<<<<< HEAD
     - _FillAmount: 0.11148037
+=======
+    - _FillAmount: 0.062231366
+>>>>>>> a1afba90be3d92b4485ec88a5c3ec7483731f178
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
