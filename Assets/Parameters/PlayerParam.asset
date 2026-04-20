@@ -13,21 +13,12 @@ MonoBehaviour:
   m_Name: PlayerParam
   m_EditorClassIdentifier: 
   directionX: -45
-<<<<<<< HEAD
   directionY: 0
-=======
-  directionY: 5
->>>>>>> a1afba90be3d92b4485ec88a5c3ec7483731f178
   maxSpeedX: 240
   maxSpeedY: 20
   movLerpRate: 0.3
   rotLerpRate: 0.2
   maxRotAngleY: 20
-<<<<<<< HEAD
-=======
-  increasedSpeed: 0.4
-  decreaseSpeed: -0.2
->>>>>>> a1afba90be3d92b4485ec88a5c3ec7483731f178
   colorDuration: 0.4
   speedLineDuration: 2
   damageColor: {r: 0.6037736, g: 0.14239934, b: 0.14239934, a: 0.79607844}
