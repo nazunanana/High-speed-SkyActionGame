@@ -6,6 +6,8 @@ public class SkyBoxScroller : MonoBehaviour
     [SerializeField] private float _scrollSpeedY;
     [SerializeField] private float _scrollSpeedX;
     [SerializeField] private CameraMovement _camera;
+    [SerializeField] private ScriptableObject _gameDataProviderSO;
+    private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
     private Material skyboxMaterial;
     private float offsetX;
     private float offsetY;
@@ -26,8 +28,8 @@ public class SkyBoxScroller : MonoBehaviour
     void Update()
     {
         // オフセット計算
-        offsetX += _camera.GetCamSpeedX() * _scrollSpeedX * GameManager.Instance.Speed;
-        offsetY += _scrollSpeedY * Time.deltaTime * GameManager.Instance.Speed;
+        offsetX += _camera.GetCamSpeedX() * _scrollSpeedX * _gameData.Speed;
+        offsetY += _scrollSpeedY * Time.deltaTime * _gameData.Speed;
 
         // オフセットを更新
         skyboxMaterial.SetVector("_cloudOffset", new Vector4(offsetX, offsetY, 0, 0));

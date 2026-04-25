@@ -21,6 +21,11 @@ public class PlayerVisuals : MonoBehaviour
         _manager.OnSpeedUp += ApplySpeedUp;
     }
 
+    internal void Stop()
+    {
+        _speedLine.Stop();
+    }
+
     // 指定した秒数だけ色を変更する
     internal void ChangeColor(Color color)
     {

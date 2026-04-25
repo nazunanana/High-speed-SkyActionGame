@@ -5,6 +5,8 @@ public class ColurnMovement : MonoBehaviour, ICollisionEffect
 {
     //Rigidbody _rb;
     [SerializeField] private ColurnParam _param;
+    [SerializeField] private ScriptableObject _gameDataProviderSO;
+    private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
     [System.NonSerialized] public ColurnSpawner ownerSpawner;
     [System.NonSerialized] public GameObject originalPrefab;
     private float _speed;
@@ -27,7 +29,7 @@ public class ColurnMovement : MonoBehaviour, ICollisionEffect
             ownerSpawner?.Despawn(gameObject);
             return;
         }
-        _speed = _param.InitMaxSpeed * GameManager.Instance.Speed;
+        _speed = _param.InitMaxSpeed * _gameData.Speed;
         transform.Translate(0, 0, _speed * -1);
     }
 

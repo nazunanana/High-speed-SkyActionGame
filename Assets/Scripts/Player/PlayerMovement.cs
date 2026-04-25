@@ -4,20 +4,20 @@ using DG.Tweening;
 // プレイヤーの移動を制御するスクリプト
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField] private ScriptableObject _gameDataProviderSO;
+    private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
     private PlayerParam _param;
-    private IInGameDataProvider _gameData;
     private Rigidbody _rb;
     private Vector2 _speed; // X座標方向, Y座標方向の現在スピード
     private Vector2 _plPos;
     private Vector2 _lastPos; // 前フレームのスピード
     private Vector2 _delta; // 前フレームと現フレームの差
-    private bool _isLimit; // 移動制限を受けているか
+    //private bool _isLimit; // 移動制限を受けているか
 
     // 初期化メソッド
-    internal void Initialize(IInGameDataProvider gameDataProvider, Rigidbody rigidbody, PlayerParam playerParam)
+    internal void Initialize(Rigidbody rigidbody, PlayerParam playerParam)
     {
         // コンポーネント取得
-        _gameData = gameDataProvider;
         _rb = rigidbody;
         _param = playerParam;
 
@@ -27,16 +27,12 @@ public class PlayerMovement : MonoBehaviour
         _delta = Vector2.zero;
         _speed.x = 0.0f;
         _speed.y = 0.0f;
-        _isLimit = false;
+        //_isLimit = false;
     }
 
     void FixedUpdate()
     {
-        if (!_gameData.IsStart)
-        {
-            Stop();
-            return;
-        }
+        if (!_gameData.IsStart) return;
         float targetSpeed;
         float _maxSpeedX = _param.MaxSpeedX * Mathf.Max(1, _gameData.Speed * 0.5f + 0.5f);
         float _maxSpeedY = _param.MaxSpeedY * Mathf.Max(1, _gameData.Speed * 0.5f + 0.5f);
@@ -68,32 +64,32 @@ public class PlayerMovement : MonoBehaviour
         // 移動させる
         _rb.linearVelocity = force * Time.fixedDeltaTime;
         // 横の移動制限を超えないようにする
-        float limitRangeX = GameManager.Instance._param.LimitRangeX;
-        if (Mathf.Abs(_rb.position.x) >= limitRangeX)
-        {
-            _rb.position = new Vector3(Mathf.Clamp(_rb.position.x, -limitRangeX, limitRangeX), _rb.position.y, _rb.position.z);
-            _isLimit = true;
-        }
-        else
-            _isLimit = false;
+        // float limitRangeX = _gameData.LimitRangeX;
+        // if (Mathf.Abs(_rb.position.x) >= limitRangeX)
+        // {
+        //     _rb.position = new Vector3(Mathf.Clamp(_rb.position.x, -limitRangeX, limitRangeX), _rb.position.y, _rb.position.z);
+        //     _isLimit = true;
+        // }
+        // else
+        //     _isLimit = false;
 
-            _plPos = _rb.position;
+        _plPos = _rb.position;
         _delta = new Vector2(_plPos.x - _lastPos.x, _plPos.y - _lastPos.y);
         _lastPos = _plPos;
     }
 
-    internal void Stop()
+    internal void Stop(float fadeTime)
     {
         _rb.linearVelocity = Vector3.zero;
         _speed.x = 0;
         _speed.y = 0;
         Vector3 targetPosition = new Vector3(_rb.position.x, 0, 0);
-        _rb.transform.DOMove(targetPosition, GameManager.Instance._param.FadeTime)
+        _rb.transform.DOMove(targetPosition, fadeTime)
             .SetEase(Ease.Linear)
             .OnComplete(() => _rb.transform.DOKill());
     }
 
     // Getメソッド
     public Vector2 GetPlSpeed() => _delta;
-    public bool GetIsLimit() => _isLimit;
+    //public bool GetIsLimit() => _isLimit;
 }

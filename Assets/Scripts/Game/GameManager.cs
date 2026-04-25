@@ -3,11 +3,11 @@ using UnityEngine.SceneManagement;
 using DG.Tweening;
 
 // ゲームシーン全体のマネージャー
-public class GameManager : MonoBehaviour, IInGameDataProvider
+public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance { get; private set; }
     [SerializeField] private GameUIController _ui;
-    [SerializeField] internal GameParam _param;
+    [SerializeField] private GameParam _param;
+    [SerializeField] private GameDataProvider _gameData;
     [SerializeField] private GameObject _playerObj;
     [SerializeField] private CameraMovement _camera;
     [SerializeField] private SkyBoxScroller _scroll;
@@ -24,10 +24,6 @@ public class GameManager : MonoBehaviour, IInGameDataProvider
     private float _enemySpeed;
     private bool _isFadeIn; // BGM
     private bool _isFadeOut; // BGM
-    private bool _isStart; // ゲーム中かどうか
-    private float _speed; // 前進スピード
-    public bool IsStart => _isStart;
-    public float Speed => _speed;
 
     public void Awake()
     {
@@ -37,12 +33,12 @@ public class GameManager : MonoBehaviour, IInGameDataProvider
     public void Initialize()
     {
         // インスタンス生成
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        Instance = this;
+        // if (Instance != null && Instance != this)
+        // {
+        //     Destroy(gameObject);
+        //     return;
+        // }
+        // Instance = this;
         // DontDestroyOnLoad(this.gameObject);
 
         // プレイヤーオブジェクトの生成
@@ -74,11 +70,11 @@ public class GameManager : MonoBehaviour, IInGameDataProvider
             });
             return;
         }
-        else if (!_isStart && !isEnd) // スタート
+        else if (!_gameData.IsStart && !isEnd) // スタート
         {
             _ui.DisplayStartUI(_se, () => 
             {
-                if (!_isStart)
+                if (!_gameData.IsStart)
                 {
                     InputHandler.Instance.SetInGameInput();
                     _player.Enabled();
@@ -86,11 +82,11 @@ public class GameManager : MonoBehaviour, IInGameDataProvider
                     _colurn.Enabled();
                     _feather.Enabled();
                 }
-                _isStart = true;
+                _gameData.SetIsStart(true);
             });
             return;
         }
-        else if (!_isStart)
+        else if (!_gameData.IsStart)
             return;
 
         // BGMをフェードインさせる
@@ -108,10 +104,10 @@ public class GameManager : MonoBehaviour, IInGameDataProvider
         float t = 1 - (_timer / _param.LimitTime);
         _enemySpeed = Mathf.Lerp(_param.FirstSpeedRate, _param.EndSpeedRate, t);
         // 飛距離計算
-        _playerScore += _param.BasisSpeed * _speed;
+        _playerScore += _param.BasisSpeed * _gameData.Speed;
         _enemyScore += _param.BasisSpeed * _enemySpeed;
         // UI表示
-        _ui.DisplayInGameUI(_timer, _playerScore, _enemyScore, _se);
+        _ui.DisplayInGameUI(_timer, _param.MaxScore, _playerScore, _enemyScore, _se);
         //Debug.Log("pl : " + _playerScore + ", enemy : " + _enemyScore);
 
         // 敵に追い付かれたらゲームオーバー
@@ -124,9 +120,9 @@ public class GameManager : MonoBehaviour, IInGameDataProvider
                 _audio.DOKill();
                 _audio.DOFade(endValue: 0f, duration: 2.0f);
             }
-            _ui.DisplayInGameUI(_timer, _playerScore, _enemyScore, _se);
+            _ui.DisplayInGameUI(_timer, _param.MaxScore, _playerScore, _enemyScore, _se);
             InputHandler.Instance.SetSelectInput();
-            _isStart = false;
+            _gameData.SetIsStart(false);
             isEnd = true;
             // Updateを止める
             _colurn.enabled = false;
@@ -156,9 +152,9 @@ public class GameManager : MonoBehaviour, IInGameDataProvider
                 _audio.DOKill();
                 _audio.DOFade(endValue: 0f, duration: 2.0f);
             }
-            _ui.DisplayInGameUI(-1f, _playerScore, _enemyScore, _se);
+            _ui.DisplayInGameUI(-1f, _param.MaxScore, _playerScore, _enemyScore, _se);
             InputHandler.Instance.SetSelectInput();
-            _isStart = false;
+            _gameData.SetIsStart(false);
             isEnd = true;
             // Updateを止める
             _colurn.enabled = false;
@@ -167,6 +163,9 @@ public class GameManager : MonoBehaviour, IInGameDataProvider
             _colurn.DespawnAll();
             _feather.DespawnAll();
             _wall.Stop();
+
+            // プレイヤーを止める
+            _player.Stop(_param.FadeTime);
 
             // カメラを動かす
             _camera.GetAway(_param.FadeTime / 2, () =>
@@ -182,16 +181,10 @@ public class GameManager : MonoBehaviour, IInGameDataProvider
     }
 
     // 前進スピード変更
-    public void ChangeSpeed(float amount)
+    private void ChangeSpeed(float amount)
     {
-        if (amount < 0 && _speed > _param.MinSpeed || amount > 0 && !IsMaxSpeed())
-            _speed += amount;
-        _speed = Mathf.Max(_param.MinSpeed, _speed);
-    }
-
-    public bool IsMaxSpeed()
-    {
-        return _speed >= _param.MaxSpeed;
+        if (amount < 0 && _gameData.Speed > _param.MinSpeed || amount > 0 && !(_gameData.Speed >= _gameData.MaxSpeed))
+            _gameData.SetSpeed(Mathf.Max(_param.MinSpeed, _gameData.Speed + amount));
     }
 
     // ダメージを受けた時の処理
@@ -213,7 +206,7 @@ public class GameManager : MonoBehaviour, IInGameDataProvider
         // コンポーネントの初期化
         _ui.Initialize();
         if (_player == null) _player = Instantiate(_playerObj).GetComponent<PlayerManager>();
-        _player.Initialize(this, _camera);
+        _player.Initialize(_camera);
         _camera.Initialize(_player);
         _scroll.Initialize();
 
@@ -229,9 +222,9 @@ public class GameManager : MonoBehaviour, IInGameDataProvider
         _playerScore = 0;
         _enemyScore = 0;
         _enemySpeed = _param.FirstSpeedRate;
-        _speed = _param.ForwardSpeed;
+        _gameData.SetSpeed(_param.ForwardSpeed);
         _timer = _param.LimitTime;
-        _isStart = false;
+        _gameData.SetIsStart(false);
         isEnd = false;
         //_ui.DisplayStart_ui();
     }

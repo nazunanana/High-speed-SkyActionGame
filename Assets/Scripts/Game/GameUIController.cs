@@ -101,7 +101,7 @@ public class GameUIController : MonoBehaviour
             });
     }
 
-    internal void DisplayInGameUI(float timer, float plScore, float enScore, InGameAudio se)
+    internal void DisplayInGameUI(float timer, float maxScore,float plScore, float enScore, InGameAudio se)
     {
         _fadeImg.enabled = false;
         _startImg.enabled = false;
@@ -122,7 +122,6 @@ public class GameUIController : MonoBehaviour
         _scoreText.text = String.Format("{0:#,0}", Mathf.Floor(plScore));
 
         // ゲージ進捗
-        float maxScore = GameManager.Instance._param.MaxScore;
         plMat.SetFloat("_FillAmount", Mathf.Clamp01(plScore / maxScore));
         _enemyGauge.material.SetFloat("_FillAmount", Mathf.Clamp01(enScore / maxScore));
 

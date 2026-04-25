@@ -8,6 +8,8 @@ public class FeatherSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject featherPrefab;
     [SerializeField] private FeatherParam _param;
+    [SerializeField] private ScriptableObject _gameDataProviderSO;
+    private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
     private float prevPosX;
     private float _minInterval;
     private float _maxInterval;
@@ -40,10 +42,10 @@ public class FeatherSpawner : MonoBehaviour
     {
         while (this.enabled)
         {
-            if(GameManager.Instance.Speed > 1)
+            if (_gameData.Speed > 1)
             {
-                _minInterval *= GameManager.Instance.Speed + 1.4f;
-                _maxInterval *= GameManager.Instance.Speed + 1.4f;
+                _minInterval *= _gameData.Speed + 1.4f;
+                _maxInterval *= _gameData.Speed + 1.4f;
             }
             else
             {
@@ -53,10 +55,10 @@ public class FeatherSpawner : MonoBehaviour
             float wait = Random.Range(_param.MinInterval, _param.MaxInterval);
             yield return new WaitForSeconds(wait);
 
-            while (activeList.Count >= _param.MaxActive && !GameManager.Instance.IsMaxSpeed()) // すでに上限分アクティブになってる場合は待機
+            while (activeList.Count >= _param.MaxActive && !(_gameData.Speed >= _gameData.MaxSpeed)) // すでに上限分アクティブになってる場合は待機
                 yield return null;
 
-            if(this.enabled)
+            if (this.enabled)
                 Spawn();
         }
     }
@@ -115,7 +117,7 @@ public class FeatherSpawner : MonoBehaviour
 
     internal void DespawnAll()
     {
-        for(int i = activeList.Count - 1; i >= 0; i--)
+        for (int i = activeList.Count - 1; i >= 0; i--)
         {
             Despawn(activeList[i]);
         }

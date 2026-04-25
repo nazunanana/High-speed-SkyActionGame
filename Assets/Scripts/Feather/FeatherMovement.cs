@@ -5,6 +5,8 @@ public class FeatherMovement : MonoBehaviour, ICollisionEffect
     [SerializeField] private FeatherParam _param;
     [System.NonSerialized] public FeatherSpawner ownerSpawner;
     [System.NonSerialized] public GameObject originalPrefab;
+    [SerializeField] private ScriptableObject _gameDataProviderSO;
+    private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
     private float _speed;
 
     void Awake()
@@ -24,7 +26,7 @@ public class FeatherMovement : MonoBehaviour, ICollisionEffect
             ownerSpawner?.Despawn(gameObject);
             return;
         }
-        _speed = _param.InitMaxSpeed * Mathf.Max(0.8f, GameManager.Instance.Speed);
+        _speed = _param.InitMaxSpeed * Mathf.Max(0.8f, _gameData.Speed);
         transform.Translate(0, 0, _speed * -1);
     }
 

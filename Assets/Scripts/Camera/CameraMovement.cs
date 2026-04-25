@@ -6,6 +6,8 @@ using DG.Tweening;
 public class CameraMovement : MonoBehaviour
 {
     [SerializeField] private CameraParam _param;
+    [SerializeField] private ScriptableObject _gameDataProviderSO;
+    private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
     private PlayerManager _player;
     private Vector3 plPos;
     private Vector3 plRot;
@@ -15,6 +17,9 @@ public class CameraMovement : MonoBehaviour
     private float diff;
     private float height;
     private float lookUpAngle;
+    public bool IsPlayerColliding { get; private set; } // プレイヤーが壁に衝突しているか
+
+
     public void Initialize(PlayerManager playerManager)
     {
         _player = playerManager;
@@ -29,27 +34,26 @@ public class CameraMovement : MonoBehaviour
 
     private void Move()
     {
-        if (_player.GetIsLimit()) // プレイヤーが壁に衝突している時
-        {
-            _speed = 0;
-            return;
-        }
-
+        // プレイヤーの入力を取得
         float input = InputHandler.Instance.plMoveX;
 
+        // プレイヤーの位置と回転を取得
         plPos = _player.GetPosition();
         plRot = _player.GetRotation();
         float plPosX = plPos.x;
 
-        float maxAngleX = _param.MaxAngleX * Mathf.Max(1, GameManager.Instance.Speed);
+        // 最大ずれ具合を計算
+        float maxAngleX = _param.MaxAngleX * Mathf.Max(1, _gameData.Speed);
         float maxDiff = _param.Distance * Mathf.Tan(maxAngleX * Mathf.Deg2Rad); // MaxAngleXは変動
+        // カメラの移動先
         float target = plPosX;
-
+        // カメラの移動先との差
         diff = target - transform.position.x;
         float clampedDiff = Mathf.Clamp(Mathf.Abs(diff), 0, maxDiff);
-        //float t = EasingCul.EaseInOutSine(clampedDiff / maxDiff);
+        // 補間率
         float t = clampedDiff / maxDiff;
 
+        // プレイヤーが停止している&差が小さい場合はカメラスピード0
         if (input == 0 && Mathf.Abs(diff) < 0.001f)
         {
             _speed = 0;
@@ -57,18 +61,26 @@ public class CameraMovement : MonoBehaviour
             return;
         }
 
+        // プレイヤースピード取得
         float plSpeedX = _player.GetPlSpeed().x;
-        if(plSpeedX * maxSpeed < 0 && Mathf.Abs(diff) < 0.1f) maxSpeed = 0; // プレイヤーが逆方向に進む時
+        // 差が小さくプレイヤーが逆方向に進む時、カメラのmaxSpeedを初期化
+        if (plSpeedX * maxSpeed < 0 && Mathf.Abs(diff) < 0.1f) maxSpeed = 0;
+         // プレイヤースピードがカメラのmaxSpeedを超えるとき、maxSpeedを更新
         if (input != 0 && Mathf.Abs(plSpeedX) >= Mathf.Abs(maxSpeed))
         {
             maxSpeed = plSpeedX; // maxSpeed更新
         }
 
-        if (input == 0)
+        if(IsPlayerColliding)
+        {
+            _speed = Mathf.Lerp(0, maxSpeed * _param.DecelerationRate / 2, t);
+        }
+        else if (input == 0) // プレイヤーが入力していないときは速度が減衰していく
             _speed = Mathf.Lerp(0, maxSpeed * _param.DecelerationRate, t);
         else
             _speed = Mathf.Lerp(0, maxSpeed, t);
 
+        // カメラの位置を更新
         transform.position += new Vector3(_speed, 0, 0);
 
         // Debug.Log("---------------------------------");
@@ -84,16 +96,16 @@ public class CameraMovement : MonoBehaviour
     internal void GetAway(float duration, Action onComplete)
     {
         // 目標とする角度（X軸以外は現在の値を維持）
-    Vector3 targetRotation = new Vector3(_param.LookUpLimit, transform.eulerAngles.y, transform.eulerAngles.z);
+        Vector3 targetRotation = new Vector3(_param.LookUpLimit, transform.eulerAngles.y, transform.eulerAngles.z);
 
-    // 回転させる
-    transform.DORotate(targetRotation, duration)
-        .SetEase(Ease.Linear)
-        .OnComplete(() => 
-        {
-            transform.DOKill();
-            onComplete?.Invoke();
-        });
+        // 回転させる
+        transform.DORotate(targetRotation, duration)
+            .SetEase(Ease.Linear)
+            .OnComplete(() =>
+            {
+                transform.DOKill();
+                onComplete?.Invoke();
+            });
     }
 
     internal void Overtake(float duration)
@@ -104,6 +116,8 @@ public class CameraMovement : MonoBehaviour
             .OnComplete(() => transform.DOKill());
     }
 
+
+
     public float GetCamSpeedX()
     {
         return _speed;
@@ -112,6 +126,11 @@ public class CameraMovement : MonoBehaviour
     public float GetRotation()
     {
         return Mathf.Atan2(diff, _param.Distance) * Mathf.Rad2Deg * 1.8f;
+    }
+
+    private void HandleWallHit(bool isColliding)
+    {
+        IsPlayerColliding = isColliding;
     }
 
     private void PositionInit()
@@ -128,5 +147,7 @@ public class CameraMovement : MonoBehaviour
         lookUpAngle = 0;
         //transform.LookAt(_gaze.transform.position);
         transform.rotation = Quaternion.Euler(camAngle, 0f, 0f);
+
+        _player.OnWallHit += HandleWallHit;
     }
 }
