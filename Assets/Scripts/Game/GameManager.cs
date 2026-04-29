@@ -15,6 +15,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private WallController _wall;
     [SerializeField] private FeatherSpawner _feather;
     [SerializeField] private InGameAudio _se;
+    [SerializeField] private ScriptableObject _inputDataProviderSO;
+    private IInputDataProvider _inputData => _inputDataProviderSO as IInputDataProvider;
+    private IInputSetting _inputSetting;
     private AudioSource _audio;
     private float _timer;
     private PlayerManager _player;
@@ -32,15 +35,6 @@ public class GameManager : MonoBehaviour
 
     public void Initialize()
     {
-        // インスタンス生成
-        // if (Instance != null && Instance != this)
-        // {
-        //     Destroy(gameObject);
-        //     return;
-        // }
-        // Instance = this;
-        // DontDestroyOnLoad(this.gameObject);
-
         // プレイヤーオブジェクトの生成
         var isExistObj = GameObject.FindWithTag("Player");
         if (isExistObj != null) // 既に存在する場合は削除して生成しなおす
@@ -48,11 +42,17 @@ public class GameManager : MonoBehaviour
 
         _audio = GetComponent<AudioSource>();
         _audio.volume = 0;
+        _inputSetting = InputHandler.Instance as IInputSetting;
+        if (_inputSetting == null)
+        {
+            Debug.LogError("InputHandlerが見つかりません。GameInitializerでInputSystemプレハブが生成されているか確認してください。");
+            return;
+        }
         _isFadeIn = false;
         _isFadeOut = false;
 
         PositionInit();
-        InputHandler.Instance.SetSelectInput();
+        _inputSetting.SetSelectInput();
     }
 
     void Start()
@@ -62,7 +62,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (InputHandler.Instance.IsConfirm && isEnd) // クリア/ゲームオーバー画面 → タイトル
+        if (_inputData.IsConfirm && isEnd) // クリア/ゲームオーバー画面 → タイトル
         {
             _ui.DisplayToTitleUI(() =>
             {
@@ -72,11 +72,11 @@ public class GameManager : MonoBehaviour
         }
         else if (!_gameData.IsStart && !isEnd) // スタート
         {
-            _ui.DisplayStartUI(_se, () => 
+            _ui.DisplayStartUI(_se, () =>
             {
                 if (!_gameData.IsStart)
                 {
-                    InputHandler.Instance.SetInGameInput();
+                    _inputSetting.SetInGameInput();
                     _player.Enabled();
                     _camera.enabled = true;
                     _colurn.Enabled();
@@ -121,7 +121,7 @@ public class GameManager : MonoBehaviour
                 _audio.DOFade(endValue: 0f, duration: 2.0f);
             }
             _ui.DisplayInGameUI(_timer, _param.MaxScore, _playerScore, _enemyScore, _se);
-            InputHandler.Instance.SetSelectInput();
+            _inputSetting.SetSelectInput();
             _gameData.SetIsStart(false);
             isEnd = true;
             // Updateを止める
@@ -153,7 +153,7 @@ public class GameManager : MonoBehaviour
                 _audio.DOFade(endValue: 0f, duration: 2.0f);
             }
             _ui.DisplayInGameUI(-1f, _param.MaxScore, _playerScore, _enemyScore, _se);
-            InputHandler.Instance.SetSelectInput();
+            _inputSetting.SetSelectInput();
             _gameData.SetIsStart(false);
             isEnd = true;
             // Updateを止める

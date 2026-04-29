@@ -3,6 +3,8 @@ using System;
 
 public interface IInputDataProvider
 {
-    float plMoveX { get; }
-    float plMoveY { get; }
+    float PlMoveX { get; }
+    float PlMoveY { get; }
+    bool IsConfirm { get; }
+    bool IsBack { get; }
 }

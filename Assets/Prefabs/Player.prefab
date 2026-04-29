@@ -9831,7 +9831,6 @@ MonoBehaviour:
   _movement: {fileID: 459567978832361410}
   _rotation: {fileID: 7788113559704520328}
   _visuals: {fileID: 8593179423489830501}
-  _collision: {fileID: 9156359245669357140}
   _se: {fileID: 5664265095717794088}
 --- !u!114 &459567978832361410
 MonoBehaviour:
@@ -9845,6 +9844,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a6de2634f604984882f286d286bd2ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _gameDataProviderSO: {fileID: 11400000, guid: 399e328523d9bce4ca6c63d40de7c5a5,
+    type: 2}
+  _inputDataProviderSO: {fileID: 11400000, guid: defa99b8a62e1b243a0270d7ea00d44f,
+    type: 2}
 --- !u!114 &7788113559704520328
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -8,6 +8,8 @@ public class CameraMovement : MonoBehaviour
     [SerializeField] private CameraParam _param;
     [SerializeField] private ScriptableObject _gameDataProviderSO;
     private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
+    [SerializeField] private ScriptableObject _inputDataProviderSO;
+    private IInputDataProvider _inputData => _inputDataProviderSO as IInputDataProvider;
     private PlayerManager _player;
     private Vector3 plPos;
     private Vector3 plRot;
@@ -35,7 +37,7 @@ public class CameraMovement : MonoBehaviour
     private void Move()
     {
         // プレイヤーの入力を取得
-        float input = InputHandler.Instance.plMoveX;
+        float input = _inputData.PlMoveX;
 
         // プレイヤーの位置と回転を取得
         plPos = _player.GetPosition();
@@ -65,13 +67,13 @@ public class CameraMovement : MonoBehaviour
         float plSpeedX = _player.GetPlSpeed().x;
         // 差が小さくプレイヤーが逆方向に進む時、カメラのmaxSpeedを初期化
         if (plSpeedX * maxSpeed < 0 && Mathf.Abs(diff) < 0.1f) maxSpeed = 0;
-         // プレイヤースピードがカメラのmaxSpeedを超えるとき、maxSpeedを更新
+        // プレイヤースピードがカメラのmaxSpeedを超えるとき、maxSpeedを更新
         if (input != 0 && Mathf.Abs(plSpeedX) >= Mathf.Abs(maxSpeed))
         {
             maxSpeed = plSpeedX; // maxSpeed更新
         }
 
-        if(IsPlayerColliding)
+        if (IsPlayerColliding)
         {
             _speed = Mathf.Lerp(0, maxSpeed * _param.DecelerationRate / 2, t);
         }

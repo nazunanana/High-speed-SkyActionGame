@@ -125,6 +125,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _param: {fileID: 11400000, guid: b4da54cdb235e50488acf650a7ed5988, type: 2}
+  _gameDataProviderSO: {fileID: 11400000, guid: 399e328523d9bce4ca6c63d40de7c5a5,
+    type: 2}
 --- !u!136 &-4087670129200177039
 CapsuleCollider:
   m_ObjectHideFlags: 0

@@ -629,6 +629,8 @@ MonoBehaviour:
   featherPrefab: {fileID: 1713093393665662705, guid: 2ce9f0d97f90bfc4eb4f0bf2a8fe5800,
     type: 3}
   _param: {fileID: 11400000, guid: c567c648f8c2f8f4193c458fe1d4196f, type: 2}
+  _gameDataProviderSO: {fileID: 11400000, guid: 399e328523d9bce4ca6c63d40de7c5a5,
+    type: 2}
 --- !u!4 &369609778
 Transform:
   m_ObjectHideFlags: 0
@@ -826,6 +828,8 @@ MonoBehaviour:
   colurnPrefab: {fileID: 1826013974688410632, guid: 2690ec66d844c4745950f1571c2cdf61,
     type: 3}
   _param: {fileID: 11400000, guid: b4da54cdb235e50488acf650a7ed5988, type: 2}
+  _gameDataProviderSO: {fileID: 11400000, guid: 399e328523d9bce4ca6c63d40de7c5a5,
+    type: 2}
 --- !u!4 &415600662
 Transform:
   m_ObjectHideFlags: 0
@@ -1176,6 +1180,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _ui: {fileID: 532515553}
   _param: {fileID: 11400000, guid: b9252b4e62cc6c14d8985471df107653, type: 2}
+  _gameData: {fileID: 11400000, guid: 399e328523d9bce4ca6c63d40de7c5a5, type: 2}
   _playerObj: {fileID: 5426123667268604752, guid: 5f6b6b459340f6b489cf5448f418cc29,
     type: 3}
   _camera: {fileID: 1391029259}
@@ -1184,6 +1189,8 @@ MonoBehaviour:
   _wall: {fileID: 1400491776}
   _feather: {fileID: 369609777}
   _se: {fileID: 936273038}
+  _inputDataProviderSO: {fileID: 11400000, guid: defa99b8a62e1b243a0270d7ea00d44f,
+    type: 2}
 --- !u!4 &532515552
 Transform:
   m_ObjectHideFlags: 0
@@ -1344,7 +1351,7 @@ GameObject:
   - component: {fileID: 533815651}
   m_Layer: 8
   m_Name: right_wall
-  m_TagString: Wall
+  m_TagString: SideWall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1594,7 +1601,7 @@ GameObject:
   - component: {fileID: 781245819}
   m_Layer: 8
   m_Name: left_wall
-  m_TagString: Wall
+  m_TagString: SideWall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3353,6 +3360,8 @@ MonoBehaviour:
   _scrollSpeedY: 1.4
   _scrollSpeedX: 0
   _camera: {fileID: 1391029259}
+  _gameDataProviderSO: {fileID: 11400000, guid: 399e328523d9bce4ca6c63d40de7c5a5,
+    type: 2}
 --- !u!4 &1354925530
 Transform:
   m_ObjectHideFlags: 0
@@ -3519,6 +3528,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _param: {fileID: 11400000, guid: 290897ce216502b4d8853a410b9a6f0d, type: 2}
+  _gameDataProviderSO: {fileID: 11400000, guid: 399e328523d9bce4ca6c63d40de7c5a5,
+    type: 2}
+  _inputDataProviderSO: {fileID: 11400000, guid: defa99b8a62e1b243a0270d7ea00d44f,
+    type: 2}
 --- !u!1 &1400491775
 GameObject:
   m_ObjectHideFlags: 0

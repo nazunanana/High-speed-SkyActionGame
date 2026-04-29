@@ -6,6 +6,8 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private ScriptableObject _gameDataProviderSO;
     private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
+    [SerializeField] private ScriptableObject _inputDataProviderSO;
+    private IInputDataProvider _inputData => _inputDataProviderSO as IInputDataProvider;
     private PlayerParam _param;
     private Rigidbody _rb;
     private Vector2 _speed; // X座標方向, Y座標方向の現在スピード
@@ -37,25 +39,25 @@ public class PlayerMovement : MonoBehaviour
         float _maxSpeedX = _param.MaxSpeedX * Mathf.Max(1, _gameData.Speed * 0.5f + 0.5f);
         float _maxSpeedY = _param.MaxSpeedY * Mathf.Max(1, _gameData.Speed * 0.5f + 0.5f);
         // X方向のスピード算出
-        if (InputHandler.Instance.plMoveX == 0)
+        if (_inputData.PlMoveX == 0)
         {
             if (Mathf.Abs(_speed.x) <= 0.05f) _speed.x = 0.0f;
             _speed.x = EasingCul.FloatCubicEasing(_speed.x, 0, _param.MovLerpRate);
         }
         else
         {
-            targetSpeed = _maxSpeedX * InputHandler.Instance.plMoveX;
+            targetSpeed = _maxSpeedX * _inputData.PlMoveX;
             _speed.x = EasingCul.FloatCubicEasing(_speed.x, targetSpeed, _param.MovLerpRate);
         }
         // Y方向のスピード算出
-        if (InputHandler.Instance.plMoveY == 0)
+        if (_inputData.PlMoveY == 0)
         {
             if (Mathf.Abs(_speed.y) <= 0.05f) _speed.y = 0.0f;
             _speed.y = EasingCul.FloatCubicEasing(_speed.y, 0, _param.MovLerpRate);
         }
         else
         {
-            targetSpeed = _maxSpeedY * InputHandler.Instance.plMoveY;
+            targetSpeed = _maxSpeedY * _inputData.PlMoveY;
             _speed.y = EasingCul.FloatCubicEasing(_speed.y, targetSpeed, _param.MovLerpRate);
         }
 

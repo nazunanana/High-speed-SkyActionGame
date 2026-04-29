@@ -3,13 +3,16 @@ using DG.Tweening;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-public class TitleManager : MonoBehaviour
+public class TitleSceneManager : MonoBehaviour
 {
     [SerializeField] private TitleAudio _se;
     [SerializeField] private Image expo1Img;
     [SerializeField] private Image expo2Img;
     [SerializeField] private Image expo3Img;
     [SerializeField] private Image fadeImg;
+    [SerializeField] private ScriptableObject _inputDataProviderSO;
+    private IInputDataProvider _inputData => _inputDataProviderSO as IInputDataProvider;
+    private IInputSetting _inputSetting;
     private AudioSource _audio;
     private PreparationScene _scene;
     private bool _isStart;
@@ -17,7 +20,14 @@ public class TitleManager : MonoBehaviour
     {
         _audio = GetComponent<AudioSource>();
         _audio.volume = 0;
-        InputHandler.Instance.SetSelectInput();
+        _inputSetting = InputHandler.Instance as IInputSetting;
+        if (_inputSetting == null)
+        {
+            Debug.LogError("InputHandlerが見つかりません。GameInitializerでInputSystemプレハブが生成されているか確認してください。");
+            return;
+        }
+
+        _inputSetting.SetSelectInput();
         _scene = PreparationScene.Stand;
         expo1Img.enabled = false;
         expo2Img.enabled = false;
@@ -47,7 +57,7 @@ public class TitleManager : MonoBehaviour
                     .SetId("fadeOut");
             }
         }
-        if (InputHandler.Instance.IsConfirm && !_isStart)
+        if (_inputData.IsConfirm && !_isStart)
         {
             switch (_scene)
             {
@@ -66,7 +76,7 @@ public class TitleManager : MonoBehaviour
             }
         }
 
-        if (InputHandler.Instance.IsBack && !_isStart)
+        if (_inputData.IsBack && !_isStart)
         {
             switch (_scene)
             {

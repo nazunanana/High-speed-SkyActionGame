@@ -3,7 +3,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "GameDataProvider", menuName = "ScriptableObject/GameDataProvider")]
 public class GameDataProvider : ScriptableObject, IInGameDataProvider
 {
-    private static GameDataProvider _instance;
     [SerializeField] private float speed;
     [SerializeField] private bool isStart;
     [SerializeField] private float maxSpeed;

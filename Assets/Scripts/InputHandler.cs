@@ -1,41 +1,45 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class InputHandler : MonoBehaviour, IInputDataProvider
+public class InputHandler : MonoBehaviour, IInputSetting
 {
     public static InputHandler Instance { get; private set; }
+
+    [SerializeField] private InputDataProvider _inputData;
     private InputSystem _input;
-    private Vector2 _moveInput;
-    public float plMoveX => _moveInput.x;
-    public float plMoveY => _moveInput.y;
-    public bool IsConfirm { get; private set; }
-    public bool IsBack { get; private set; }
 
     void Awake()
-    {
-        Initialize();
-    }
-
-    public void Initialize()
     {
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
-        Instance = this;
-        DontDestroyOnLoad(this.gameObject);
 
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+        Initialize();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
+    public void Initialize()
+    {
         _input = new InputSystem();
 
         // Moveインプット
         _input.Player.Move.performed += OnMove;
         _input.Player.Move.canceled += OnMove;
         // Confirmインプット
-        _input.UI.Confirm.started += ctx => IsConfirm = true;
+        _input.UI.Confirm.started += ctx => _inputData.SetIsConfirm(true);
         // Backインプット
-        _input.UI.Back.started += ctx => IsBack = true;
+        _input.UI.Back.started += ctx => _inputData.SetIsBack(true);
     }
 
     private void Disable()
@@ -84,12 +88,12 @@ public class InputHandler : MonoBehaviour, IInputDataProvider
 
     private void OnMove(InputAction.CallbackContext context)
     {
-        _moveInput = context.ReadValue<Vector2>();
+        _inputData.SetMoveInput(context.ReadValue<Vector2>());
     }
 
     private void LateUpdate()
     {
-        IsConfirm = false;
-        IsBack = false;
+        _inputData.SetIsConfirm(false);
+        _inputData.SetIsBack(false);
     }
 }
