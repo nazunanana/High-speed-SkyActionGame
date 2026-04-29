@@ -3,8 +3,8 @@ using UnityEngine;
 public class FeatherMovement : MonoBehaviour, ICollisionEffect
 {
     [SerializeField] private FeatherParam _param;
-    [System.NonSerialized] public FeatherSpawner ownerSpawner;
-    [System.NonSerialized] public GameObject originalPrefab;
+    [System.NonSerialized] internal FeatherSpawner ownerSpawner;
+    [System.NonSerialized] internal GameObject originalPrefab;
     [SerializeField] private ScriptableObject _gameDataProviderSO;
     private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
     private float _speed;
@@ -39,9 +39,8 @@ public class FeatherMovement : MonoBehaviour, ICollisionEffect
         }
     }
 
-    // 障害物の種類
-    public ObjectType GetObjectType()
+    public void ApplyCollisionEffect(PlayerManager player)
     {
-        return ObjectType.SpeedUp;
+        player.ApplySpeedUp();
     }
 }

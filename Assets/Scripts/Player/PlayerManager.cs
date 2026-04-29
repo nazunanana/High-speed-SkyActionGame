@@ -73,22 +73,17 @@ public class PlayerManager : MonoBehaviour
     }
 
     // Getメソッド
-    public Vector3 GetPosition() => _rb.position;
-    public Vector3 GetRotation() => _rb.transform.eulerAngles;
-    public Vector2 GetPlSpeed() => _movement.GetPlSpeed();
+    internal Vector3 GetPosition() => _rb.position;
+    internal Vector3 GetRotation() => _rb.transform.eulerAngles;
+    internal Vector2 GetPlSpeed() => _movement.GetPlSpeed();
 
-    private void HandleObstacle(ObjectType type)
+    private void HandleObstacle(ICollisionEffect effect)
     {
-        switch (type)
-        {
-            case ObjectType.Damage:
-                OnDamage?.Invoke();
-                break;
-            case ObjectType.SpeedUp:
-                OnSpeedUp?.Invoke();
-                break;
-        }
+        effect.ApplyCollisionEffect(this);
     }
+
+    internal void ApplyDamage() => OnDamage?.Invoke();
+    internal void ApplySpeedUp() => OnSpeedUp?.Invoke();
 
     private void HandleWallHit(ObjectType type, bool isColliding)
     {

@@ -7,10 +7,9 @@ public class ColurnMovement : MonoBehaviour, ICollisionEffect
     [SerializeField] private ColurnParam _param;
     [SerializeField] private ScriptableObject _gameDataProviderSO;
     private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
-    [System.NonSerialized] public ColurnSpawner ownerSpawner;
-    [System.NonSerialized] public GameObject originalPrefab;
+    [System.NonSerialized] internal ColurnSpawner ownerSpawner;
+    [System.NonSerialized] internal GameObject originalPrefab;
     private float _speed;
-    //private Collider col;
 
     void Awake()
     {
@@ -42,9 +41,8 @@ public class ColurnMovement : MonoBehaviour, ICollisionEffect
         }
     }
 
-    // 障害物の種類
-    public ObjectType GetObjectType()
+    public void ApplyCollisionEffect(PlayerManager player)
     {
-        return ObjectType.Damage;
+        player.ApplyDamage();
     }
 }

@@ -8,7 +8,7 @@ public class PlayerCollision : MonoBehaviour
     private PlayerVisuals _visuals;
     private PlayerSE _se;
     private float noDamageTimer; // 加速時の無敵時間
-    public event Action<ObjectType> OnObstacle;
+    public event Action<ICollisionEffect> OnObstacle;
     public event Action<ObjectType, bool> OnWallHit;
 
     // 初期化メソッド
@@ -34,7 +34,7 @@ public class PlayerCollision : MonoBehaviour
     {
         if (collider.gameObject.TryGetComponent<ICollisionEffect>(out var obj))
         {
-            OnObstacle?.Invoke(obj.GetObjectType());
+            OnObstacle?.Invoke(obj);
         }
     }
 

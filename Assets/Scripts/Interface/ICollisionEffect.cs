@@ -10,5 +10,5 @@ public enum ObjectType
 
 public interface ICollisionEffect
 {
-    ObjectType GetObjectType();
+    void ApplyCollisionEffect(PlayerManager player);
 }

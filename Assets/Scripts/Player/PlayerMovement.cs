@@ -92,6 +92,6 @@ public class PlayerMovement : MonoBehaviour
     }
 
     // Getメソッド
-    public Vector2 GetPlSpeed() => _delta;
+    internal Vector2 GetPlSpeed() => _delta;
     //public bool GetIsLimit() => _isLimit;
 }

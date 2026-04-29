@@ -11,7 +11,7 @@ public class ColurnSpawner : MonoBehaviour
     private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
     private float prevPosX;
 
-    internal List<GameObject> activeList = new List<GameObject>();
+    private readonly List<GameObject> activeList = new List<GameObject>();
 
     void Start()
     {

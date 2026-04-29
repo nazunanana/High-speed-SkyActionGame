@@ -11,10 +11,10 @@ public class FeatherSpawner : MonoBehaviour
     [SerializeField] private ScriptableObject _gameDataProviderSO;
     private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
     private float prevPosX;
-    private float _minInterval;
-    private float _maxInterval;
+    // private float _minInterval;
+    // private float _maxInterval;
 
-    List<GameObject> activeList = new List<GameObject>();
+    private readonly List<GameObject> activeList = new List<GameObject>();
 
     void Start()
     {
@@ -28,8 +28,8 @@ public class FeatherSpawner : MonoBehaviour
             // スタート時にプレハブを上限分生成しておく
             PoolManager.Instance.Preload(featherPrefab, _param.MaxActive);
         }
-        _minInterval = _param.MinInterval;
-        _maxInterval = _param.MaxInterval;
+        // _minInterval = _param.MinInterval;
+        // _maxInterval = _param.MaxInterval;
     }
 
     internal void Enabled()
@@ -42,17 +42,16 @@ public class FeatherSpawner : MonoBehaviour
     {
         while (this.enabled)
         {
-            if (_gameData.Speed > 1)
+            float minInterval = _param.MinInterval;
+            float maxInterval = _param.MaxInterval;
+            if (_gameData.Speed > 1f)
             {
-                _minInterval *= _gameData.Speed + 1.4f;
-                _maxInterval *= _gameData.Speed + 1.4f;
+                // TODO: _gameData.DifficultyRate(現在は0.5f～1.5f)に応じて、生成間隔を0.75倍～1.25倍に変化させられるようにしたい
+                minInterval *= 1f + (_gameData.Speed - 1f) * 0.5f;
+                maxInterval *= 1f + (_gameData.Speed - 1f) * 0.5f;
             }
-            else
-            {
-                _minInterval = _param.MinInterval;
-                _maxInterval = _param.MaxInterval;
-            }
-            float wait = Random.Range(_param.MinInterval, _param.MaxInterval);
+
+            float wait = Random.Range(minInterval, maxInterval);
             yield return new WaitForSeconds(wait);
 
             while (activeList.Count >= _param.MaxActive && !(_gameData.Speed >= _gameData.MaxSpeed)) // すでに上限分アクティブになってる場合は待機

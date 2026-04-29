@@ -28,12 +28,12 @@ public class GameManager : MonoBehaviour
     private bool _isFadeIn; // BGM
     private bool _isFadeOut; // BGM
 
-    public void Awake()
+    private void Awake()
     {
         Initialize();
     }
 
-    public void Initialize()
+    private void Initialize()
     {
         // プレイヤーオブジェクトの生成
         var isExistObj = GameObject.FindWithTag("Player");
