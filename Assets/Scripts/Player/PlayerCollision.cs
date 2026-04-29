@@ -9,7 +9,7 @@ public class PlayerCollision : MonoBehaviour
     private PlayerSE _se;
     private float noDamageTimer; // 加速時の無敵時間
     public event Action<ICollisionEffect> OnObstacle;
-    public event Action<ObjectType, bool> OnWallHit;
+    public event Action<bool> OnWallHit;
 
     // 初期化メソッド
     internal void Initialize(PlayerParam playerParam)
@@ -42,7 +42,7 @@ public class PlayerCollision : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("SideWall"))
         {
-            OnWallHit?.Invoke(ObjectType.Wall, true);
+            OnWallHit?.Invoke(true);
         }
     }
 
@@ -50,7 +50,7 @@ public class PlayerCollision : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("SideWall"))
         {
-            OnWallHit?.Invoke(ObjectType.Wall, false);
+            OnWallHit?.Invoke(false);
         }
     }
 }

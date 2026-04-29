@@ -43,6 +43,7 @@ public class PlayerManager : MonoBehaviour
 
         _collision.OnObstacle += HandleObstacle;
         _collision.OnWallHit += HandleWallHit;
+        _collision.OnWallHit += HandleWallHit;
     }
 
     internal void Stop(float fadeTime)
@@ -85,9 +86,8 @@ public class PlayerManager : MonoBehaviour
     internal void ApplyDamage() => OnDamage?.Invoke();
     internal void ApplySpeedUp() => OnSpeedUp?.Invoke();
 
-    private void HandleWallHit(ObjectType type, bool isColliding)
+    internal void HandleWallHit(bool isColliding)
     {
-        if (type == ObjectType.Wall)
-            OnWallHit?.Invoke(isColliding);
+        OnWallHit?.Invoke(isColliding);
     }
 }

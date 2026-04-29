@@ -1,12 +1,11 @@
 using UnityEngine;
 using System;
 
-public enum ObjectType
-{
-    Damage,
-    SpeedUp,
-    Wall
-}
+// public enum ObjectType
+// {
+//     Damage,
+//     SpeedUp
+// }
 
 public interface ICollisionEffect
 {
