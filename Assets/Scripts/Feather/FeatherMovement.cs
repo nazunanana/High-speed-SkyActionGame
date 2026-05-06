@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class FeatherMovement : MonoBehaviour, ICollisionEffect
 {
-    [SerializeField] private FeatherParam _param;
-    [System.NonSerialized] internal FeatherSpawner ownerSpawner;
+    [SerializeField] private SpawnConfig _config;
+    [System.NonSerialized] internal SpawnerBase<FeatherMovement> ownerSpawner;
     [System.NonSerialized] internal GameObject originalPrefab;
     [SerializeField] private ScriptableObject _gameDataProviderSO;
     private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
@@ -16,17 +16,17 @@ public class FeatherMovement : MonoBehaviour, ICollisionEffect
 
     private void Initialize()
     {
-        _speed = _param.InitMaxSpeed;
+        _speed = _config.InitMaxSpeed;
     }
 
     void FixedUpdate()
     {
-        if (transform.position.z <= _param.ReturnPosZ)
+        if (transform.position.z <= _config.ReturnPosZ)
         {
             ownerSpawner?.Despawn(gameObject);
             return;
         }
-        _speed = _param.InitMaxSpeed * Mathf.Max(0.8f, _gameData.Speed);
+        _speed = _config.InitMaxSpeed * Mathf.Max(0.8f, _gameData.Speed);
         transform.Translate(0, 0, _speed * -1);
     }
 

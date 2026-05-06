@@ -3,7 +3,6 @@ using DG.Tweening;
 
 public class FeatherBlinker : MonoBehaviour
 {
-    [SerializeField] private FeatherParam _param;
     [SerializeField] private GameObject frame_in;
     [SerializeField] private GameObject frame_out;
     private MeshRenderer[] _renderers = new MeshRenderer[2];
@@ -21,7 +20,7 @@ public class FeatherBlinker : MonoBehaviour
         {
             if (renderer == null) continue;
             // 無限ループ
-            renderer.material.DOFade(0f, "_BaseColor", _param.BlinkDuration)
+            renderer.material.DOFade(0f, "_BaseColor", 0.5f)
                 .SetLoops(-1, LoopType.Yoyo)
                 .SetEase(Ease.InOutQuad); // 滑らかな点滅にする
         }

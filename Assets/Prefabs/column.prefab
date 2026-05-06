@@ -124,7 +124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce2f0cba1e5df2c44bbc992ab319e044, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _param: {fileID: 11400000, guid: b4da54cdb235e50488acf650a7ed5988, type: 2}
+  _config: {fileID: 11400000, guid: b503dc7340280f841ad827ed03d3d1af, type: 2}
   _gameDataProviderSO: {fileID: 11400000, guid: 399e328523d9bce4ca6c63d40de7c5a5,
     type: 2}
 --- !u!136 &-4087670129200177039

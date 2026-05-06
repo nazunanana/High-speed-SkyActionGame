@@ -4,10 +4,10 @@ using UnityEngine;
 public class ColurnMovement : MonoBehaviour, ICollisionEffect
 {
     //Rigidbody _rb;
-    [SerializeField] private ColurnParam _param;
+    [SerializeField] private SpawnConfig _config;
     [SerializeField] private ScriptableObject _gameDataProviderSO;
     private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
-    [System.NonSerialized] internal ColurnSpawner ownerSpawner;
+    [System.NonSerialized] internal SpawnerBase<ColurnMovement> ownerSpawner;
     [System.NonSerialized] internal GameObject originalPrefab;
     private float _speed;
 
@@ -18,17 +18,17 @@ public class ColurnMovement : MonoBehaviour, ICollisionEffect
 
     private void Initialize()
     {
-        _speed = _param.InitMaxSpeed;
+        _speed = _config.InitMaxSpeed;
     }
 
     void FixedUpdate()
     {
-        if (transform.position.z <= _param.ReturnPosZ)
+        if (transform.position.z <= _config.ReturnPosZ)
         {
             ownerSpawner?.Despawn(gameObject);
             return;
         }
-        _speed = _param.InitMaxSpeed * _gameData.Speed;
+        _speed = _config.InitMaxSpeed * _gameData.Speed;
         transform.Translate(0, 0, _speed * -1);
     }
 

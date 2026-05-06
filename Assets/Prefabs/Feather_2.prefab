@@ -73,7 +73,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a64fb504b8263084e8f68502484301e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _param: {fileID: 11400000, guid: c567c648f8c2f8f4193c458fe1d4196f, type: 2}
   frame_in: {fileID: 8554798980984348752}
   frame_out: {fileID: 6860885503893828532}
 --- !u!114 &8545164402274191610
@@ -88,7 +87,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c7bc1841265b044c9016bdde6f63616, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _param: {fileID: 11400000, guid: c567c648f8c2f8f4193c458fe1d4196f, type: 2}
+  _config: {fileID: 11400000, guid: 7b5346aa2bfe15f408ed9526a76d8d04, type: 2}
   _gameDataProviderSO: {fileID: 11400000, guid: 399e328523d9bce4ca6c63d40de7c5a5,
     type: 2}
 --- !u!1 &6860885503893828532
