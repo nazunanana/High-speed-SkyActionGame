@@ -5,11 +5,10 @@ using UnityEngine;
 public class PlayerManager : MonoBehaviour
 {
     [SerializeField] private PlayerParam _param;
-    [SerializeField] private PlayerMovement _movement;
-    [SerializeField] private PlayerRotation _rotation;
-    [SerializeField] private PlayerVisuals _visuals;
-    //[SerializeField] private PlayerCollision _collision;
-    private PlayerCollision _collision;
+    [SerializeField] private PlayerMovement _movement; // 移動
+    [SerializeField] private PlayerRotation _rotation; // 回転
+    [SerializeField] private PlayerVisuals _visuals; // エフェクト
+    private PlayerCollision _collision; // コライダー（子オブジェクトから取得）
     [SerializeField] private PlayerSE _se;
 
     public event Action OnDamage;
@@ -20,7 +19,7 @@ public class PlayerManager : MonoBehaviour
     private Renderer[] _renderers;
 
     // 初期化メソッド
-    internal void Initialize(CameraMovement cameraMovement)
+    public void Initialize(CameraMovement cameraMovement)
     {
         // コンポーネント取得
         _rb = GetComponent<Rigidbody>();
@@ -40,32 +39,34 @@ public class PlayerManager : MonoBehaviour
         _visuals.Initialize(_renderers, _param, this);
         _collision.Initialize(_param);
         _se.Initialize(this);
-
-        _collision.OnObstacle += HandleObstacle;
-        _collision.OnWallHit += HandleWallHit;
-        _collision.OnWallHit += HandleWallHit;
     }
 
-    internal void Stop(float fadeTime)
+    // 終了条件を満たしたときに動きを停止
+    public void Stop(float fadeTime)
     {
         _movement.Stop(fadeTime);
         _visuals.Stop();
     }
 
-    internal void Disabled()
+    public void Disabled()
     {
+        _collision.OnHitObject -= HandleHitObject;
+        _collision.OnWallHit -= HandleWallHit;
+
         _movement.enabled = false;
         _rotation.enabled = false;
         _visuals.enabled = false;
         _collision.enabled = false;
         _se.enabled = false;
-
-        // _collision.OnObstacle -= HandleObstacle;
-        // _collision.OnWallHit -= HandleWallHit;
     }
 
-    internal void Enabled()
+    public void Enabled()
     {
+        _collision.OnHitObject -= HandleHitObject;
+        _collision.OnWallHit -= HandleWallHit;
+        _collision.OnHitObject += HandleHitObject;
+        _collision.OnWallHit += HandleWallHit;
+
         _movement.enabled = true;
         _rotation.enabled = true;
         _visuals.enabled = true;
@@ -74,19 +75,18 @@ public class PlayerManager : MonoBehaviour
     }
 
     // Getメソッド
-    internal Vector3 GetPosition() => _rb.position;
-    internal Vector3 GetRotation() => _rb.transform.eulerAngles;
-    internal Vector2 GetPlSpeed() => _movement.GetPlSpeed();
+    public Vector3 GetPosition() => _rb.position;
+    public Vector2 GetPlSpeed() => _movement.GetPlSpeed();
 
-    private void HandleObstacle(ICollisionEffect effect)
+    private void HandleHitObject(ICollisionEffect effect)
     {
         effect.ApplyCollisionEffect(this);
     }
 
-    internal void ApplyDamage() => OnDamage?.Invoke();
-    internal void ApplySpeedUp() => OnSpeedUp?.Invoke();
+    public void ApplyDamage() => OnDamage?.Invoke();
+    public void ApplySpeedUp() => OnSpeedUp?.Invoke();
 
-    internal void HandleWallHit(bool isColliding)
+    public void HandleWallHit(bool isColliding)
     {
         OnWallHit?.Invoke(isColliding);
     }

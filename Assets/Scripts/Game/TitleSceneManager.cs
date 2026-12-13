@@ -5,14 +5,14 @@ using UnityEngine.SceneManagement;
 
 public class TitleSceneManager : MonoBehaviour
 {
-    [SerializeField] private TitleAudio _se;
-    [SerializeField] private Image expo1Img;
+    [SerializeField] private TitleAudio _se;// 効果音
+    [SerializeField] private Image expo1Img; // ルール説明画像
     [SerializeField] private Image expo2Img;
     [SerializeField] private Image expo3Img;
-    [SerializeField] private Image fadeImg;
+    [SerializeField] private Image fadeImg; // 黒フェード画像
     [SerializeField] private ScriptableObject _inputDataProviderSO;
     private IInputDataProvider _inputData => _inputDataProviderSO as IInputDataProvider;
-    private IInputSetting _inputSetting;
+    private IInputSetting _inputSetting; // 選択画面orインゲーム画面
     private AudioSource _audio;
     private PreparationScene _scene;
     private bool _isStart;
@@ -41,12 +41,13 @@ public class TitleSceneManager : MonoBehaviour
 
     void Update()
     {
+        // タイトル画面表示中
         if (_scene == PreparationScene.Stand)
         {
             Sequence seq = DOTween.Sequence();
             if (!DOTween.IsTweening("fadeOut"))
             {
-                seq.Append(fadeImg.DOFade(0f, 2.0f))
+                seq.Append(fadeImg.DOFade(0f, 2.0f)) // フェードアウト
                     .Join(_audio.DOFade(endValue: 1f, duration: 2.0f))
                     .OnComplete(() =>
                     {
@@ -57,6 +58,7 @@ public class TitleSceneManager : MonoBehaviour
                     .SetId("fadeOut");
             }
         }
+        // 画像切り替え
         if (_inputData.IsConfirm && !_isStart)
         {
             switch (_scene)
@@ -75,7 +77,6 @@ public class TitleSceneManager : MonoBehaviour
                     break;
             }
         }
-
         if (_inputData.IsBack && !_isStart)
         {
             switch (_scene)
@@ -93,6 +94,7 @@ public class TitleSceneManager : MonoBehaviour
         }
     }
 
+    // 画面切り替え時の処理
     private void HandlerTitle()
     {
         _se.NextSE();
@@ -131,7 +133,7 @@ public class TitleSceneManager : MonoBehaviour
         _se.GameStartSE();
         _isStart = true;
         Sequence seq = DOTween.Sequence();
-        seq.Append(fadeImg.DOFade(1.0f, 2.0f))
+        seq.Append(fadeImg.DOFade(1.0f, 2.0f)) // フェードイン
             .Join(_audio.DOFade(endValue: 0f, duration: 2.0f))
             .AppendCallback(() =>
             {
@@ -145,6 +147,7 @@ public class TitleSceneManager : MonoBehaviour
     }
 }
 
+// 画面状態
 enum PreparationScene
 {
     Stand,

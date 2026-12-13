@@ -608,7 +608,7 @@ GameObject:
   - component: {fileID: 369609778}
   - component: {fileID: 369609777}
   m_Layer: 0
-  m_Name: FeatherSpawner
+  m_Name: ItemSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -805,7 +805,7 @@ GameObject:
   - component: {fileID: 415600662}
   - component: {fileID: 415600661}
   m_Layer: 0
-  m_Name: ColumnSpawner
+  m_Name: ObstacleSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1187,9 +1187,9 @@ MonoBehaviour:
     type: 3}
   _camera: {fileID: 1391029259}
   _scroll: {fileID: 1354925529}
-  _colurn: {fileID: 415600661}
+  _obstacle: {fileID: 415600661}
+  _item: {fileID: 369609777}
   _wall: {fileID: 1400491776}
-  _feather: {fileID: 369609777}
   _se: {fileID: 936273038}
   _inputDataProviderSO: {fileID: 11400000, guid: defa99b8a62e1b243a0270d7ea00d44f,
     type: 2}

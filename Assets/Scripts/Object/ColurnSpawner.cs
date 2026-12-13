@@ -1,8 +1,7 @@
 using UnityEngine;
-using System.Collections;
 
 // 柱(障害物)を生成するスクリプト
-public class ColurnSpawner : SpawnerBase<ColurnMovement>
+public class ColurnSpawner : SpawnerBase
 {
     protected override float CalculateInterval()
     {
@@ -27,11 +26,5 @@ public class ColurnSpawner : SpawnerBase<ColurnMovement>
 
         prevPosX = tempPosX;
         return new Vector3(tempPosX, _config.MinInitPosY, _config.InitPosZ);
-    }
-
-    protected override void InitializeMovement(ColurnMovement movement)
-    {
-        movement.ownerSpawner = this;
-        movement.originalPrefab = prefab;
     }
 }

@@ -1,13 +1,10 @@
 using UnityEngine;
 using System;
 
-// public enum ObjectType
-// {
-//     Damage,
-//     SpeedUp
-// }
+// プレイヤーと接触時に効果を発動するオブジェクトのインターフェース
 
 public interface ICollisionEffect
 {
+    // 接触時にプレイヤーに効果を発動する
     void ApplyCollisionEffect(PlayerManager player);
 }

@@ -10,29 +10,30 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameDataProvider _gameData;
     [SerializeField] private GameObject _playerObj;
     [SerializeField] private CameraMovement _camera;
-    [SerializeField] private SkyBoxScroller _scroll;
-    [SerializeField] private ColurnSpawner _colurn;
-    [SerializeField] private WallController _wall;
-    [SerializeField] private FeatherSpawner _feather;
+    [SerializeField] private SkyBoxScroller _scroll; // スカイボックスのシェーダー操作
+    [SerializeField] private SpawnerBase _obstacle; // 障害物
+    [SerializeField] private SpawnerBase _item; // アイテム
+    [SerializeField] private WallController _wall; // 左右の半透明な壁
     [SerializeField] private InGameAudio _se;
     [SerializeField] private ScriptableObject _inputDataProviderSO;
     private IInputDataProvider _inputData => _inputDataProviderSO as IInputDataProvider;
-    private IInputSetting _inputSetting;
+    private IInputSetting _inputSetting; // 選択画面orインゲーム画面
     private AudioSource _audio;
-    private float _timer;
+    private float _timer; // 制限時間
     private PlayerManager _player;
-    private bool isEnd;
+    private bool _isEnd; // ゲームが終了条件を満たしたかどうか
     private float _playerScore;
     private float _enemyScore;
     private float _enemySpeed;
-    private bool _isFadeIn; // BGM
-    private bool _isFadeOut; // BGM
+    private bool _isFadeIn; // BGMをフェードインさせたかどうか
+    private bool _isFadeOut; // BGMをフェードアウトさせたかどうか
 
     private void Awake()
     {
         Initialize();
     }
 
+    // 初期化
     private void Initialize()
     {
         // プレイヤーオブジェクトの生成
@@ -40,19 +41,21 @@ public class GameManager : MonoBehaviour
         if (isExistObj != null) // 既に存在する場合は削除して生成しなおす
             Destroy(gameObject);
 
+        // BGM, SE設定
         _audio = GetComponent<AudioSource>();
         _audio.volume = 0;
+        _isFadeIn = false;
+        _isFadeOut = false;
+
         _inputSetting = InputHandler.Instance as IInputSetting;
         if (_inputSetting == null)
         {
             Debug.LogError("InputHandlerが見つかりません。GameInitializerでInputSystemプレハブが生成されているか確認してください。");
             return;
         }
-        _isFadeIn = false;
-        _isFadeOut = false;
 
-        PositionInit();
-        _inputSetting.SetSelectInput();
+        PositionInit(); // オブジェクトの位置初期化
+        _inputSetting.SetSelectInput(); // スタートするまでアバタの操作無効化
     }
 
     void Start()
@@ -62,7 +65,8 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (_inputData.IsConfirm && isEnd) // クリア/ゲームオーバー画面 → タイトル
+        // クリア/ゲームオーバー画面 → タイトル
+        if (_inputData.IsConfirm && _isEnd)
         {
             _ui.DisplayToTitleUI(() =>
             {
@@ -70,7 +74,8 @@ public class GameManager : MonoBehaviour
             });
             return;
         }
-        else if (!_gameData.IsStart && !isEnd) // スタート
+        // スタート演出
+        else if (!_gameData.IsStart && !_isEnd)
         {
             _ui.DisplayStartUI(_se, () =>
             {
@@ -79,8 +84,8 @@ public class GameManager : MonoBehaviour
                     _inputSetting.SetInGameInput();
                     _player.Enabled();
                     _camera.enabled = true;
-                    _colurn.Enabled();
-                    _feather.Enabled();
+                    _obstacle.Enabled();
+                    _item.Enabled();
                 }
                 _gameData.SetIsStart(true);
             });
@@ -89,15 +94,16 @@ public class GameManager : MonoBehaviour
         else if (!_gameData.IsStart)
             return;
 
-        // BGMをフェードインさせる
+        /* ゲーム中（_gameData.IsStartがTrue）*/
+
+        // スタート後、BGMをフェードインさせる
         if (!_isFadeIn)
         {
-            _isFadeIn = true;
+            _isFadeIn = true;// BGMをフェードインさせる
             _audio.DOKill();
             _audio.DOFade(endValue: 1f, duration: 1.0f);
         }
 
-        /* スタート後の処理 */
         // カウントダウン
         _timer -= Time.deltaTime;
         // 敵速度上昇
@@ -114,22 +120,24 @@ public class GameManager : MonoBehaviour
         if (_playerScore < _enemyScore)
         {
             _se.OverSE();
-            if (!_isFadeOut)
+            if (!_isFadeOut) // BGMをフェードアウトさせる
             {
                 _isFadeOut = true;
                 _audio.DOKill();
                 _audio.DOFade(endValue: 0f, duration: 2.0f);
             }
+            // スコアの更新を止める
             _ui.DisplayInGameUI(_timer, _param.MaxScore, _playerScore, _enemyScore, _se);
+            // アバタの操作無効化
             _inputSetting.SetSelectInput();
             _gameData.SetIsStart(false);
-            isEnd = true;
+            _isEnd = true;
             // Updateを止める
-            _colurn.enabled = false;
-            _feather.enabled = false;
+            _obstacle.enabled = false;
+            _item.enabled = false;
             // 柱、羽根、壁を消す
-            _colurn.DespawnAll();
-            _feather.DespawnAll();
+            _obstacle.DespawnAll();
+            _item.DespawnAll();
             _wall.Stop();
 
             // カメラを動かす
@@ -146,22 +154,24 @@ public class GameManager : MonoBehaviour
         // 時間が経ったらクリア
         if (_timer < 0)
         {
-            if (!_isFadeOut)
+            if (!_isFadeOut) // BGMをフェードアウトさせる
             {
                 _isFadeOut = true;
                 _audio.DOKill();
                 _audio.DOFade(endValue: 0f, duration: 2.0f);
             }
+            // スコアの更新を止める
             _ui.DisplayInGameUI(-1f, _param.MaxScore, _playerScore, _enemyScore, _se);
+            // アバタの操作無効化
             _inputSetting.SetSelectInput();
             _gameData.SetIsStart(false);
-            isEnd = true;
+            _isEnd = true;
             // Updateを止める
-            _colurn.enabled = false;
-            _feather.enabled = false;
+            _obstacle.enabled = false;
+            _item.enabled = false;
             // 柱、羽根、壁を消す
-            _colurn.DespawnAll();
-            _feather.DespawnAll();
+            _obstacle.DespawnAll();
+            _item.DespawnAll();
             _wall.Stop();
 
             // プレイヤーを止める
@@ -215,8 +225,8 @@ public class GameManager : MonoBehaviour
         _player.Disabled();
         _camera.enabled = false;
         _scroll.enabled = true;
-        _colurn.enabled = false;
-        _feather.enabled = false;
+        _obstacle.enabled = false;
+        _item.enabled = false;
         _wall.Initialize();
 
         _playerScore = 0;
@@ -225,7 +235,7 @@ public class GameManager : MonoBehaviour
         _gameData.SetSpeed(_param.ForwardSpeed);
         _timer = _param.LimitTime;
         _gameData.SetIsStart(false);
-        isEnd = false;
+        _isEnd = false;
         //_ui.DisplayStart_ui();
     }
 }

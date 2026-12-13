@@ -8,31 +8,31 @@ public class SkyBoxScroller : MonoBehaviour
     [SerializeField] private CameraMovement _camera;
     [SerializeField] private ScriptableObject _gameDataProviderSO;
     private IInGameDataProvider _gameData => _gameDataProviderSO as IInGameDataProvider;
-    private Material skyboxMaterial;
-    private float offsetX;
-    private float offsetY;
+    private Material _skyboxMaterial;
+    private float _offsetX;
+    private float _offsetY;
 
     void Start()
     {
         // 現在のスカイボックスのマテリアルを取得
-        skyboxMaterial = RenderSettings.skybox;
+        _skyboxMaterial = RenderSettings.skybox;
         Initialize();
     }
 
     internal void Initialize()
     {
-        offsetX = 0f;
-        offsetY = 0f;
+        _offsetX = 0f;
+        _offsetY = 0f;
     }
 
     void Update()
     {
         // オフセット計算
-        offsetX += _camera.GetCamSpeedX() * _scrollSpeedX * _gameData.Speed;
-        offsetY += _scrollSpeedY * Time.deltaTime * _gameData.Speed;
+        _offsetX += _camera.GetCamSpeedX() * _scrollSpeedX * _gameData.Speed;
+        _offsetY += _scrollSpeedY * Time.deltaTime * _gameData.Speed;
 
         // オフセットを更新
-        skyboxMaterial.SetVector("_cloudOffset", new Vector4(offsetX, offsetY, 0, 0));
-        skyboxMaterial.SetVector("_underCloudOffset", new Vector4(-1 * offsetX, -1 * offsetY, 0, 0));
+        _skyboxMaterial.SetVector("_cloudOffset", new Vector4(_offsetX, _offsetY, 0, 0));
+        _skyboxMaterial.SetVector("_underCloudOffset", new Vector4(-1 * _offsetX, -1 * _offsetY, 0, 0));
     }
 }

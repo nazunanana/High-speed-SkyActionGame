@@ -1,8 +1,7 @@
 using UnityEngine;
-using System.Collections;
 
 // 羽（アイテム）を生成するスクリプト
-public class FeatherSpawner : SpawnerBase<FeatherMovement>
+public class FeatherSpawner : SpawnerBase
 {
     protected override float CalculateInterval()
     {
@@ -29,11 +28,5 @@ public class FeatherSpawner : SpawnerBase<FeatherMovement>
         float tempPosY = Random.Range(_config.MinInitPosY, _config.MaxInitPosY);
         prevPosX = tempPosX;
         return new Vector3(tempPosX, tempPosY, _config.InitPosZ);
-    }
-
-    protected override void InitializeMovement(FeatherMovement movement)
-    {
-        movement.ownerSpawner = this;
-        movement.originalPrefab = prefab;
     }
 }

@@ -2,14 +2,16 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-public abstract class SpawnerBase<TMovement> : MonoBehaviour where TMovement : MonoBehaviour
+// 障害物やアイテムを生成する基底クラス
+public abstract class SpawnerBase : MonoBehaviour
 {
     [SerializeField] protected GameObject prefab;
     [SerializeField] protected SpawnConfig _config;
-    [SerializeField] protected ScriptableObject gameDataProviderSO;
+    [SerializeField] private ScriptableObject gameDataProviderSO;
     protected IInGameDataProvider gameData => gameDataProviderSO as IInGameDataProvider;
-
+    // アクティブ状態のオブジェクトのリスト
     protected readonly List<GameObject> activeList = new List<GameObject>();
+    // 前回のX座標スポーン位置
     protected float prevPosX;
 
     protected virtual void Start()
@@ -32,6 +34,7 @@ public abstract class SpawnerBase<TMovement> : MonoBehaviour where TMovement : M
         StartCoroutine(SpawnLoop());
     }
 
+    // ゲーム中定期的にスポーンさせる
     protected virtual IEnumerator SpawnLoop()
     {
         while (this.enabled)
@@ -47,26 +50,27 @@ public abstract class SpawnerBase<TMovement> : MonoBehaviour where TMovement : M
         }
     }
 
+    // 生成インターバルの計算
     protected abstract float CalculateInterval();
 
+    // スポーン処理
     protected virtual void Spawn()
     {
         if (prefab == null || activeList.Count >= _config.MaxActive) return;
 
         var obj = PoolManager.Instance.Get(prefab);
         if (obj == null) return;
-
+        
+        // プレハブをスポナーの子オブジェクトにする
         obj.transform.SetParent(transform, worldPositionStays: false);
 
+        // スポーン位置の算出
         Vector3 initPos = CalculateSpawnPosition();
         obj.transform.position = initPos;
 
-        // スポーン時の初期化処理
-        var movement = obj.GetComponent<TMovement>();
-        if (movement != null)
-        {
-            InitializeMovement(movement);
-        }
+        // 生成したオブジェクトのownerを設定
+        if (obj.TryGetComponent<ObjectBase>(out var o))
+            o.owner = this; 
 
         obj.SetActive(true);
         activeList.Add(obj);
@@ -74,15 +78,13 @@ public abstract class SpawnerBase<TMovement> : MonoBehaviour where TMovement : M
 
     protected abstract Vector3 CalculateSpawnPosition();
 
-    protected abstract void InitializeMovement(TMovement movement);
-
     public void Despawn(GameObject obj)
     {
         PoolManager.Instance.Return(obj, prefab);
         activeList.Remove(obj);
     }
 
-    internal void DespawnAll()
+    public void DespawnAll()
     {
         for (int i = activeList.Count - 1; i >= 0; i--)
         {

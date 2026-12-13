@@ -31,6 +31,7 @@ public class PoolManager : MonoBehaviour
         }
     }
 
+    // キューからプレハブを取得
     public GameObject Get(GameObject prefab)
     {
         if (prefab == null) return null;
@@ -42,14 +43,9 @@ public class PoolManager : MonoBehaviour
             return obj;
         }
         return null;
-        // else
-        // {
-        //     var obj = Instantiate(prefab, poolParent);
-        //     obj.SetActive(false);
-        //     return obj;
-        // }
     }
 
+    // キューに戻す
     public void Return(GameObject obj, GameObject prefab = null)
     {
         if (obj == null) return;
@@ -59,7 +55,6 @@ public class PoolManager : MonoBehaviour
 
         if (prefab == null)
         {
-            // try to infer prefab: if object has a component storing it, skip here.
             return;
         }
 

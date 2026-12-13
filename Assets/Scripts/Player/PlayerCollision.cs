@@ -7,8 +7,8 @@ public class PlayerCollision : MonoBehaviour
     private PlayerParam _param;
     private PlayerVisuals _visuals;
     private PlayerSE _se;
-    private float noDamageTimer; // 加速時の無敵時間
-    public event Action<ICollisionEffect> OnObstacle;
+    private float _noDamageTimer; // 加速時の無敵時間
+    public event Action<ICollisionEffect> OnHitObject;
     public event Action<bool> OnWallHit;
 
     // 初期化メソッド
@@ -18,28 +18,31 @@ public class PlayerCollision : MonoBehaviour
         _param = playerParam;
         _visuals = GetComponent<PlayerVisuals>();
         _se = GetComponent<PlayerSE>();
-        noDamageTimer = 0;
+        _noDamageTimer = 0;
     }
 
     void Update()
     {
-        if (noDamageTimer > 0)
+        // 無敵時間中の場合、カウントを減らす
+        if (_noDamageTimer > 0)
         {
-            noDamageTimer -= Time.deltaTime;
-            if (noDamageTimer <= 0) noDamageTimer = 0;
+            _noDamageTimer -= Time.deltaTime;
+            if (_noDamageTimer <= 0) _noDamageTimer = 0;
         }
     }
 
     private void OnTriggerEnter(Collider collider)
     {
+        // 接触したオブジェクトを取得し、イベント発火
         if (collider.gameObject.TryGetComponent<ICollisionEffect>(out var obj))
         {
-            OnObstacle?.Invoke(obj);
+            OnHitObject?.Invoke(obj);
         }
     }
 
     private void OnCollisionEnter(Collision collision)
     {
+        // 壁に接触中ならtrue
         if (collision.gameObject.CompareTag("SideWall"))
         {
             OnWallHit?.Invoke(true);
@@ -48,6 +51,7 @@ public class PlayerCollision : MonoBehaviour
 
     private void OnCollisionExit(Collision collision)
     {
+        // 壁から離れたならfalse
         if (collision.gameObject.CompareTag("SideWall"))
         {
             OnWallHit?.Invoke(false);
