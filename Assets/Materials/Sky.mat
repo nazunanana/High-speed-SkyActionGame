@@ -135,7 +135,7 @@ Material:
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _bottomColor: {r: 0.92156863, g: 0.9538877, b: 1, a: 1}
     - _cloudColor: {r: 1, g: 0.9289959, b: 0.60784316, a: 1}
-    - _cloudOffset: {r: 0, g: 2.126228, b: 0, a: 0}
+    - _cloudOffset: {r: 0, g: 18.244854, b: 0, a: 0}
     - _cloudShadowColor: {r: 0.38993704, g: 0.33381367, b: 0.096871085, a: 1}
     - _cloudTiling: {r: 1, g: 1, b: 0, a: 0}
     - _cloudTilling: {r: 0, g: 0, b: 0, a: 0}
@@ -146,7 +146,7 @@ Material:
     - _sunPosition: {r: 0, g: 0.1, b: 1, a: 0}
     - _topColor: {r: 0.05148118, g: 0.65795517, b: 0.8616352, a: 1}
     - _underCloudColor: {r: 0.6855345, g: 0.6379417, b: 0.59714794, a: 1}
-    - _underCloudOffset: {r: -0, g: -2.126228, b: 0, a: 0}
+    - _underCloudOffset: {r: -0, g: -18.244854, b: 0, a: 0}
     - _underCloudShadowColor: {r: 0.36477977, g: 0.2244954, b: 0.024089178, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
